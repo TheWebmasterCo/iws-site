@@ -1,0 +1,1 @@
+import{getContext as t,getElement as e,store as s}from"@wordpress/interactivity";s("iws/lite-video",{actions:{play(){const e=t();e.activeSrc=e.src}},callbacks:{focusPlayer(){const{activeSrc:s}=t();s&&e().ref.focus()}}});
