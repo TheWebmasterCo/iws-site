@@ -87,6 +87,15 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/hero` | Copy column holds normal blocks (eyebrow, H1, lead, buttons). Portrait loads eagerly with high fetch priority because it is the page's largest image. Optional nameplate and background texture. |
 | `iws/stat` | A number plus a label. Styles: Tile, Underline, Chip (on dark). |
 | `iws/lite-video` | YouTube or Vimeo. Shows a poster and loads the player only on click (~220 bytes of JS, Interactivity API). Optional gold offset frame and corner chip. |
+| `iws/review-badge` | Google stars, rating and review count, linked to the reviews. Styles: Inline, Chip. Reads the daily-cached value (see below); falls back to the block's own values until Google is connected. |
+| `iws/logo-strip` | "As seen on" row. Logos are recolored to one tone; styles On light / On dark. |
+| `iws/tagged-callout` | Short statement with a label tag. Styles: Gold rule, Dark. Body is normal paragraph/list blocks. |
+| `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
+| `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
+
+### Google reviews
+
+**Settings → IWS Reviews** takes a Google Cloud API key (with *Places API (New)* enabled, restricted to it) and the business's Place ID. The rating and count are fetched on save and then once a day by WP-Cron, and stored in an option. Pages only read the stored value, so Google is never called during a page view. If a refresh fails, the last good value stays and the error shows on the settings page.
 
 ### Adding a block
 

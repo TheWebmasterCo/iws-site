@@ -1,0 +1,54 @@
+.wp-block-iws-numbered-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	.iws-num__meta {
+		margin: 0;
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.iws-num__body > * {
+		margin-block: 0;
+	}
+
+	.iws-num__body > * + * {
+		margin-top: 8px;
+	}
+
+	.iws-num__body :is(h2, h3, h4) {
+		font-size: 20px;
+		line-height: 1.25;
+	}
+
+	.iws-num__body p {
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: 15px;
+	}
+
+	&.is-style-card,
+	&:not([class*="is-style-"]) {
+		padding: 26px;
+		border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		border-radius: var(--wp--custom--radius--card, 10px);
+
+		&:not(.has-background) {
+			background: var(--wp--preset--color--white, #fff);
+		}
+	}
+
+	&.is-style-plain {
+		padding-top: 14px;
+		border-top: 3px solid var(--wp--preset--color--gold, #bc9c22);
+	}
+
+	// On a dark section the label switches to Legacy Gold (Gold Ink fails there).
+	:where(.is-style-section-dark, .has-bedrock-background-color) & .iws-num__meta {
+		color: var(--wp--preset--color--gold, #bc9c22);
+	}
+}

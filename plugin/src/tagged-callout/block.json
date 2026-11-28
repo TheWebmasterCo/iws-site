@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/tagged-callout",
+	"version": "0.1.0",
+	"title": "Tagged Callout",
+	"category": "iws",
+	"icon": "megaphone",
+	"description": "A short highlighted statement with a label tag, such as \"Corporate Life\".",
+	"keywords": [ "callout", "highlight", "note", "tag", "aside" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"tag": { "type": "string", "default": "" }
+	},
+	"styles": [
+		{ "name": "gold", "label": "Gold rule", "isDefault": true },
+		{ "name": "dark", "label": "Dark" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"spacing": { "margin": true }
+	},
+	"example": {
+		"attributes": { "tag": "Corporate Life" },
+		"innerBlocks": [
+			{
+				"name": "core/paragraph",
+				"attributes": { "content": "<strong>You can't optimize a paycheck.</strong> A legal operating company gives you a structure to run income through and write expenses against." }
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

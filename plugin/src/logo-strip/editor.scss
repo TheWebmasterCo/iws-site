@@ -1,0 +1,15 @@
+// Inspector list of chosen logos.
+.iws-logo-strip__row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 8px;
+
+	img {
+		width: 80px;
+		height: 32px;
+		object-fit: contain;
+		background: #8b8b8b;
+		border-radius: 2px;
+	}
+}

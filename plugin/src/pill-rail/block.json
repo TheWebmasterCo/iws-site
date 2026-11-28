@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/pill-rail",
+	"version": "0.1.0",
+	"title": "Pill Rail",
+	"category": "iws",
+	"icon": "tag",
+	"description": "A row of short tags, such as the asset classes members invest in.",
+	"keywords": [ "tags", "chips", "pills", "list", "asset classes" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"items": { "type": "array", "default": [], "items": { "type": "string" } },
+		"label": { "type": "string", "default": "" }
+	},
+	"styles": [
+		{ "name": "on-light", "label": "On light", "isDefault": true },
+		{ "name": "on-dark", "label": "On dark" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": true },
+		"typography": { "textAlign": true },
+		"layout": false
+	},
+	"example": {
+		"attributes": { "items": [ "Real estate", "Oil & gas", "Storage units", "Cannabis", "Cryptocurrency" ] }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

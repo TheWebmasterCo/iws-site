@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/logo-strip",
+	"version": "0.1.0",
+	"title": "Logo Strip",
+	"category": "iws",
+	"icon": "images-alt2",
+	"description": "An \"As seen on\" row of press or partner logos, shown in one tone so they sit quietly.",
+	"keywords": [ "press", "as seen on", "logos", "media", "partners" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"label": { "type": "string", "default": "As seen on" },
+		"logos": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": { "type": "number" },
+					"url": { "type": "string" },
+					"alt": { "type": "string" }
+				}
+			}
+		},
+		"monochrome": { "type": "boolean", "default": true }
+	},
+	"styles": [
+		{ "name": "on-light", "label": "On light", "isDefault": true },
+		{ "name": "on-dark", "label": "On dark" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"example": {
+		"attributes": { "label": "As seen on" }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}
