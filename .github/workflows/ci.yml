@@ -74,6 +74,9 @@ jobs:
       # Append a normal commit to `release` (never force-push), so servers can
       # update with a plain `git pull`.
       - name: Push release branch
+        env:
+          RELEASE_NAME: ${{ github.event.head_commit.author.name }}
+          RELEASE_EMAIL: ${{ github.event.head_commit.author.email }}
         run: |
           set -euo pipefail
           remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
@@ -85,8 +88,9 @@ jobs:
           fi
           rsync -a --delete --exclude .git "$RUNNER_TEMP/release/" "$dest/"
           cd "$dest"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit as the author of the commit being released (falls back to the repo owner).
+          git config user.name "${RELEASE_NAME:-Patrick}"
+          git config user.email "${RELEASE_EMAIL:-TheWebmasterCo@users.noreply.github.com}"
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to release."
