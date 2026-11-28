@@ -19,7 +19,7 @@
 				{ "slug": "gold-ink", "name": "Gold Ink (text on light)", "color": "#735E0F" },
 				{ "slug": "bedrock", "name": "Bedrock", "color": "#373335" },
 				{ "slug": "bedrock-deep", "name": "Bedrock Deep", "color": "#2B2829" },
-				{ "slug": "red", "name": "Catalyst Red", "color": "#BF0A08" },
+				{ "slug": "red", "name": "Catalyst Red", "color": "#BF0A0A" },
 				{ "slug": "gray", "name": "Boardroom Gray", "color": "#8B8B8B" },
 				{ "slug": "muted", "name": "Muted Text", "color": "#5F5A57" },
 				{ "slug": "white", "name": "Capital White", "color": "#FFFFFF" },
@@ -122,7 +122,7 @@
 				":hover": { "color": { "text": "var:preset|color|gold-ink" } }
 			},
 			"heading": {
-				"typography": { "fontWeight": "900", "lineHeight": "1.12", "letterSpacing": "-0.01em" }
+				"typography": { "fontWeight": "900", "lineHeight": "1.12", "letterSpacing": "-0.02em" }
 			},
 			"h1": { "typography": { "fontSize": "var:preset|font-size|display", "lineHeight": "1.04", "letterSpacing": "-0.02em" } },
 			"h2": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
@@ -131,7 +131,7 @@
 			"button": {
 				"color": { "gradient": "var:preset|gradient|gold-metal", "text": "#2b2729" },
 				"border": { "radius": "3px", "width": "0" },
-				"spacing": { "padding": { "top": "18px", "bottom": "18px", "left": "28px", "right": "28px" } },
+				"spacing": { "padding": { "top": "20px", "bottom": "20px", "left": "20px", "right": "20px" } },
 				"typography": { "fontSize": "15px", "fontWeight": "700", "letterSpacing": "0.14em", "textTransform": "uppercase", "lineHeight": "1.2" }
 			},
 			"caption": {
