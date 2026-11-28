@@ -1,0 +1,7 @@
+// Keep the placeholder readable on the dark hero background in the editor.
+.wp-block-iws-hero .iws-hero__media .components-placeholder {
+	position: relative;
+	z-index: 3;
+	min-height: 320px;
+	color: var(--wp--preset--color--bedrock, #373335);
+}

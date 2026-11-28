@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/hero",
+	"version": "0.1.0",
+	"title": "Hero",
+	"category": "iws",
+	"icon": "cover-image",
+	"description": "Page-opening section: headline, copy and buttons beside a cut-out portrait with an optional nameplate.",
+	"keywords": [ "banner", "header", "portrait", "headline" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"mediaId": { "type": "number" },
+		"mediaUrl": { "type": "string", "default": "" },
+		"mediaAlt": { "type": "string", "default": "" },
+		"textureId": { "type": "number" },
+		"textureUrl": { "type": "string", "default": "" },
+		"showNameplate": { "type": "boolean", "default": true },
+		"nameplateName": { "type": "string", "default": "" },
+		"nameplateRole": { "type": "string", "default": "" },
+		"nameplateStat": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full", "wide" ],
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

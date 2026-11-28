@@ -1,0 +1,12 @@
+.wp-block-iws-lite-video .iws-video__empty {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+	font-size: 14px;
+}
+
+.wp-block-iws-lite-video .iws-video__facade {
+	cursor: default;
+}

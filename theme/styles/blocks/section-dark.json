@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Bedrock (dark)",
+	"slug": "section-dark",
+	"blockTypes": [ "core/group", "core/columns", "core/column" ],
+	"styles": {
+		"color": { "background": "var:preset|color|bedrock", "text": "var:preset|color|on-dark" },
+		"elements": {
+			"heading": { "color": { "text": "var:preset|color|white" } },
+			"link": {
+				"color": { "text": "var:preset|color|champagne" },
+				":hover": { "color": { "text": "var:preset|color|white" } }
+			}
+		}
+	}
+}

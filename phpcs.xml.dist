@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<ruleset name="IWS">
+	<description>WordPress Coding Standards for the IWS theme and blocks plugin.</description>
+
+	<file>./theme</file>
+	<file>./plugin</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="6.8"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="iws"/>
+				<element value="iws-blocks"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="iws_theme"/>
+				<element value="iws_blocks"/>
+				<element value="IWS_THEME"/>
+				<element value="IWS_BLOCKS"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Block render.php files receive $attributes, $content, $block from core; they are not globals we define. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/render.php</exclude-pattern>
+		<exclude-pattern>*/patterns/*</exclude-pattern>
+	</rule>
+
+	<!-- File naming: block render templates and patterns follow core conventions, not class-*.php. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>*/render.php</exclude-pattern>
+	</rule>
+</ruleset>

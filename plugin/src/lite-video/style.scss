@@ -1,0 +1,185 @@
+.wp-block-iws-lite-video {
+	position: relative;
+
+	.iws-video__stage {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border-radius: 12px;
+		background: var(--wp--preset--color--bedrock-deep, #2b2829);
+		box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(241, 218, 168, 0.18);
+	}
+
+	.iws-video__facade {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--wp--preset--color--white, #fff);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, rgba(43, 40, 41, 0) 50%, rgba(43, 40, 41, 0.85));
+		}
+	}
+
+	.iws-video__poster {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 30%;
+		transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.iws-video__facade:hover .iws-video__poster {
+		transform: scale(1.02);
+	}
+
+	.iws-video__play {
+		position: absolute;
+		z-index: 1;
+		left: clamp(14px, 3vw, 28px);
+		bottom: clamp(14px, 3vw, 28px);
+		display: grid;
+		place-items: center;
+		width: clamp(56px, 7vw, 80px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--wp--preset--color--gold, #bc9c22);
+		box-shadow: 0 0 0 8px rgba(188, 156, 34, 0.25), 0 12px 30px rgba(0, 0, 0, 0.4);
+		transition: transform 0.3s;
+
+		&::before {
+			content: "";
+			margin-left: 12%;
+			border-left: 0.35em solid var(--wp--preset--color--bedrock-deep, #2b2829);
+			border-top: 0.22em solid transparent;
+			border-bottom: 0.22em solid transparent;
+			font-size: clamp(40px, 5vw, 64px);
+		}
+	}
+
+	.iws-video__facade:hover .iws-video__play {
+		transform: scale(1.06);
+	}
+
+	.iws-video__cap {
+		position: absolute;
+		z-index: 1;
+		left: calc(clamp(14px, 3vw, 28px) + clamp(56px, 7vw, 80px) + 20px);
+		right: 18px;
+		bottom: clamp(18px, 3.4vw, 38px);
+		display: grid;
+		gap: 2px;
+
+		b {
+			font-size: clamp(18px, 2.6vw, 30px);
+			font-weight: 900;
+			line-height: 1.1;
+		}
+	}
+
+	.iws-video__kicker {
+		font-size: 11px;
+		font-weight: 900;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--wp--preset--color--champagne, #f1daa8);
+	}
+
+	.iws-video__chip {
+		position: absolute;
+		z-index: 2;
+		left: clamp(12px, 2.4vw, 24px);
+		top: clamp(12px, 2.2vw, 22px);
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 12px;
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		border-radius: 999px;
+		background: rgba(43, 40, 41, 0.6);
+		backdrop-filter: blur(8px);
+		color: var(--wp--preset--color--white, #fff);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		pointer-events: none;
+
+		&[hidden] {
+			display: none;
+		}
+
+		i {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: #e03a2f;
+			box-shadow: 0 0 0 3px rgba(224, 58, 47, 0.3);
+		}
+	}
+
+	.iws-video__player {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// Gold offset frame behind the stage (Big Table treatment).
+	&.is-framed {
+		margin-right: 18px;
+		margin-bottom: 18px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			translate: 18px 18px;
+			border: 2px solid var(--wp--preset--color--gold, #bc9c22);
+			border-radius: 12px;
+			opacity: 0.85;
+			pointer-events: none;
+		}
+
+		@media (max-width: 900px) {
+			margin-right: 8px;
+			margin-bottom: 8px;
+
+			&::before {
+				translate: 8px 8px;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+
+		.iws-video__chip i {
+			animation: iws-pulse 1.8s ease-in-out infinite;
+		}
+	}
+}
+
+@keyframes iws-pulse {
+
+	50% {
+		box-shadow: 0 0 0 7px rgba(224, 58, 47, 0);
+	}
+}

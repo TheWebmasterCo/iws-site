@@ -1,0 +1,74 @@
+# IWS Site
+
+Block theme and custom blocks for **Integrated Wealth Systems**: a clean rebuild with no Elementor, no jQuery and no inherited WordPress bloat.
+
+| Folder | Installs to | What it holds |
+|---|---|---|
+| `theme/` | `wp-content/themes/iws` | Presentation: `theme.json` brand tokens, templates, template parts, core-block patterns, block style variations, self-hosted Lato |
+| `plugin/` | `wp-content/plugins/iws-blocks` | Content features: custom blocks, patterns that use them, (later) post types. Kept out of the theme so pages keep working if the theme ever changes |
+
+Requires WordPress 6.8+ (tested on 7.1) and PHP 8.1+.
+
+## Getting started
+
+```bash
+nvm use               # Node 22
+npm install
+composer install      # PHP coding standards (WPCS)
+npm run build         # compile blocks into plugin/build
+npm run env:start     # optional: local WordPress via Docker at http://localhost:8888
+```
+
+`npm start` watches and rebuilds blocks while you work.
+
+**`plugin/build/` is not committed.** Run `npm run build` before deploying, or have the deploy pipeline do it.
+
+## Checks
+
+```bash
+npm run lint          # JS (ESLint), CSS (Stylelint), PHP (WPCS + PHP compatibility)
+npm run lint:php      # PHP only
+```
+
+CI runs the same checks plus a build on every push and pull request.
+
+## Design system
+
+All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
+
+- **Colors:** Legacy Gold, Bedrock, Catalyst Red, Boardroom Gray, plus the warm tints. One addition, **Gold Ink `#735E0F`**, is the gold for small text on light backgrounds. Legacy Gold on white is only 2.65:1, which fails WCAG AA. Gold Ink passes on white, Cream and Parchment. Use Legacy Gold for text only on Bedrock (4.7:1).
+- **Type:** Lato only (300 / 400 / 400 italic / 700 / 900), self-hosted from `theme/assets/fonts/lato`. Run `npm run fonts` to refresh it.
+- **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color.
+- **Block styles** (in `theme/styles/blocks/`): section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card* for groups; *Eyebrow* and *Lead* for paragraphs; *Red* for buttons.
+- **Templates:** use **Builder (full width, no title)** for pages assembled from sections; the normal Page template is for text pages.
+
+## Blocks
+
+| Block | Notes |
+|---|---|
+| `iws/hero` | Copy column holds normal blocks (eyebrow, H1, lead, buttons). Portrait loads eagerly with high fetch priority because it is the page's largest image. Optional nameplate and background texture. |
+| `iws/stat` | A number plus a label. Styles: Tile, Underline, Chip (on dark). |
+| `iws/lite-video` | YouTube or Vimeo. Shows a poster and loads the player only on click (~220 bytes of JS, Interactivity API). Optional gold offset frame and corner chip. |
+
+### Adding a block
+
+1. Create `plugin/src/<name>/` with `block.json`, `index.js`, `edit.js`, `render.php`, `style.scss` (and `view.js` if it needs front-end behavior).
+2. Use `"apiVersion": 3`, `"category": "iws"`, `"textdomain": "iws-blocks"` and `"render": "file:./render.php"`.
+3. Make it **dynamic**: `save` returns `null`, or `<InnerBlocks.Content />` when the block holds other blocks. That way, changing markup later never triggers "block contains unexpected content" errors on existing pages.
+4. Front-end behavior uses the **Interactivity API** (`viewScriptModule` + `"supports": { "interactivity": true }`). No jQuery, no libraries.
+5. Read brand values through CSS custom properties with fallbacks, e.g. `var(--wp--preset--color--gold, #bc9c22)`.
+6. If it's worth offering as a ready-made section, add a pattern in `plugin/patterns/` and register it in `iws-blocks.php`.
+7. `npm run build && npm run lint`.
+
+New blocks are picked up automatically through the generated `build/blocks-manifest.php`.
+
+## Content migration (planned)
+
+Start from a **clean install** and import only content from the legacy staging copy:
+
+- posts, the podcast post type, categories and tags, authors
+- the media those posts actually use
+- Yoast titles and meta descriptions (the 305 rewritten in October 2026)
+- the same permalinks, so no URLs change
+
+Pages are rebuilt from these blocks, not imported. Elementor and shortcode markup is stripped while converting posts to core blocks. The scripts will live in `bin/migrate/`.

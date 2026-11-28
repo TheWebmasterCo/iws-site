@@ -1,0 +1,250 @@
+// Hero: Bedrock by default.
+// Copy column is normal blocks (eyebrow, h1, lead, buttons).
+.wp-block-iws-hero {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+
+	&:not(.has-background) {
+		background-color: var(--wp--preset--color--bedrock, #373335);
+	}
+
+	&:not(.has-text-color) {
+		color: var(--wp--preset--color--white, #fff);
+	}
+
+	// Soft gold glow, upper right.
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: radial-gradient(60rem 30rem at 80% 30%, rgba(188, 156, 34, 0.16), transparent 60%);
+		pointer-events: none;
+	}
+
+	.iws-hero__texture {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background-position: right 35%;
+		background-size: cover;
+		background-repeat: no-repeat;
+		opacity: 0.24;
+		filter: sepia(0.45) contrast(1.05);
+		mask-image: linear-gradient(90deg, transparent 28%, rgba(0, 0, 0, 0.4) 50%, #000 78%), linear-gradient(180deg, #000 70%, transparent 100%);
+		mask-composite: intersect;
+		pointer-events: none;
+	}
+
+	.iws-hero__inner {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 32px;
+		align-items: end;
+		max-width: var(--wp--style--global--wide-size, 1280px);
+		margin-inline: auto;
+		padding-top: 56px;
+		padding-left: var(--wp--style--root--padding-left, 20px);
+		padding-right: var(--wp--style--root--padding-right, 20px);
+	}
+
+	.iws-hero__copy {
+		display: grid;
+		gap: 22px;
+		align-self: center;
+		padding-bottom: 72px;
+
+		> * {
+			margin-block: 0;
+		}
+
+		h1 {
+			color: inherit;
+		}
+
+		.is-style-lead {
+			max-width: 34rem;
+			color: var(--wp--preset--color--on-dark, #e9e4de);
+		}
+
+		.is-style-eyebrow {
+			color: var(--wp--preset--color--gold, #bc9c22);
+		}
+
+		mark {
+			background: none;
+			color: var(--wp--preset--color--gold, #bc9c22);
+		}
+	}
+
+	.iws-hero__media {
+		position: relative;
+		justify-self: end;
+		align-self: end;
+		width: 100%;
+		max-width: 540px;
+		aspect-ratio: 3 / 4;
+		margin-bottom: -1px;
+
+		// Gold arch behind the portrait.
+		&::after {
+			content: "";
+			position: absolute;
+			left: 8%;
+			right: 8%;
+			bottom: 0;
+			z-index: 0;
+			height: 78%;
+			border: 2px solid rgba(188, 156, 34, 0.5);
+			border-bottom: 0;
+			border-radius: 220px 220px 0 0;
+		}
+	}
+
+	.iws-hero__portrait {
+		position: relative;
+		z-index: 1;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: bottom;
+	}
+
+	.iws-hero__nameplate {
+		position: absolute;
+		z-index: 2;
+		right: -36px;
+		bottom: 44px;
+		display: grid;
+		gap: 6px;
+		max-width: 270px;
+		padding: 16px 20px 16px 18px;
+		border: 1px solid rgba(241, 218, 168, 0.22);
+		border-left: 3px solid var(--wp--preset--color--gold, #bc9c22);
+		border-radius: 4px;
+		background: rgba(43, 40, 41, 0.72);
+		backdrop-filter: blur(14px) saturate(140%);
+		box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+		color: var(--wp--preset--color--white, #fff);
+	}
+
+	.iws-hero__name {
+		font-size: 21px;
+		font-weight: 900;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+	}
+
+	.iws-hero__role {
+		font-size: 10.5px;
+		font-weight: 700;
+		line-height: 1.6;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--wp--preset--color--champagne, #f1daa8);
+	}
+
+	.iws-hero__stat {
+		margin-top: 4px;
+		padding-top: 8px;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		font-size: 13px;
+		color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+
+		strong,
+		b {
+			font-size: 15px;
+			font-weight: 900;
+			color: var(--wp--preset--color--gold, #bc9c22);
+		}
+	}
+
+	@media (max-width: 1200px) {
+
+		.iws-hero__nameplate {
+			right: -14px;
+		}
+	}
+
+	@media (max-width: 860px) and (min-width: 601px) {
+
+		.iws-hero__inner {
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+			gap: 20px;
+			padding-top: 44px;
+		}
+
+		.iws-hero__copy {
+			padding-bottom: 48px;
+		}
+
+		.iws-hero__media {
+			max-width: 340px;
+		}
+
+		.iws-hero__nameplate {
+			right: -6px;
+			bottom: 18px;
+			padding: 10px 12px;
+		}
+
+		.iws-hero__name {
+			font-size: 16px;
+		}
+
+		.iws-hero__role {
+			font-size: 9px;
+			letter-spacing: 0.12em;
+		}
+
+		.iws-hero__stat {
+			display: none;
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		.iws-hero__texture {
+			background-position: 70% 20%;
+			opacity: 0.14;
+			mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, #000 35%, transparent 70%);
+		}
+
+		.iws-hero__inner {
+			grid-template-columns: 1fr;
+			gap: 0;
+			padding-top: 44px;
+		}
+
+		.iws-hero__copy {
+			padding-bottom: 36px;
+		}
+
+		.iws-hero__media {
+			justify-self: center;
+			max-width: 320px;
+		}
+
+		.iws-hero__nameplate {
+			right: auto;
+			left: 50%;
+			bottom: 12px;
+			width: max-content;
+			max-width: calc(100vw - 40px);
+			padding: 12px 14px;
+			transform: translateX(-50%);
+		}
+
+		.iws-hero__name {
+			font-size: 18px;
+		}
+
+		.iws-hero__role {
+			font-size: 9.5px;
+		}
+	}
+}

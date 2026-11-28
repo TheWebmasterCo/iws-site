@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+plugin/build/
+dist/
+.wp-env.override.json
+*.log
+.DS_Store
+.idea/
+.vscode/
