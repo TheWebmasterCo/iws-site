@@ -72,7 +72,9 @@ CI runs the same checks plus a build on every push and pull request.
 
 All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 
-- **Colors:** Legacy Gold, Bedrock, Catalyst Red, Boardroom Gray, plus the warm tints. One addition, **Gold Ink `#735E0F`**, is the gold for small text on light backgrounds. Legacy Gold on white is only 2.65:1, which fails WCAG AA. Gold Ink passes on white, Cream and Parchment. Use Legacy Gold for text only on Bedrock (4.7:1).
+- **Colors:** Legacy Gold, Bedrock, Catalyst Red, Boardroom Gray, plus the warm tints, exactly as in the brand sheet. Two approved additions (approved by Patrick, 2026-11-28):
+  - **Gold Ink `#735E0F`**: the gold for small text on light backgrounds. Legacy Gold on white is only 2.65:1, which fails WCAG AA; Gold Ink passes on white (6.29:1), Cream and Parchment. Use Legacy Gold for text only on Bedrock (4.69:1).
+  - **Cream `#F7F2E6`**: a softer warm surface between White and Parchment for alternating sections. Parchment stays the default warm surface.
 - **Type:** Lato only (300 / 400 / 400 italic / 700 / 900), self-hosted from `theme/assets/fonts/lato`. Run `npm run fonts` to refresh it.
 - **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color.
 - **Block styles** (in `theme/styles/blocks/`): section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card* for groups; *Eyebrow* and *Lead* for paragraphs; *Red* for buttons.
