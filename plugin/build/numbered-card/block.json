@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/numbered-card",
+  "version": "0.1.0",
+  "title": "Numbered Card",
+  "category": "iws",
+  "icon": "editor-ol",
+  "description": "A numbered step or pillar with a label, title and short text. Place several in a grid.",
+  "keywords": [
+    "step",
+    "pillar",
+    "number",
+    "card",
+    "feature"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "number": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "styles": [
+    {
+      "name": "card",
+      "label": "Card",
+      "isDefault": true
+    },
+    {
+      "name": "plain",
+      "label": "Plain"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "number": "01",
+      "label": "Make money"
+    },
+    "innerBlocks": [
+      {
+        "name": "core/heading",
+        "attributes": {
+          "level": 3,
+          "content": "Build income and wealth at once"
+        }
+      },
+      {
+        "name": "core/paragraph",
+        "attributes": {
+          "content": "Grow income streams that don't depend on your hours."
+        }
+      }
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

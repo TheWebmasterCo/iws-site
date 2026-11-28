@@ -20,6 +20,15 @@ define( 'IWS_BLOCKS_VERSION', '0.1.0' );
 define( 'IWS_BLOCKS_DIR', __DIR__ );
 
 require_once IWS_BLOCKS_DIR . '/inc/video.php';
+require_once IWS_BLOCKS_DIR . '/inc/google-reviews.php';
+
+/**
+ * Stop scheduled jobs when the plugin is turned off.
+ */
+function iws_blocks_deactivate() {
+	wp_clear_scheduled_hook( IWS_BLOCKS_GOOGLE_CRON );
+}
+register_deactivation_hook( __FILE__, 'iws_blocks_deactivate' );
 
 /**
  * Register every block in build/ from the generated manifest (one file read, no per-block scans).
