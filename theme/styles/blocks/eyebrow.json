@@ -6,6 +6,6 @@
 	"blockTypes": [ "core/paragraph" ],
 	"styles": {
 		"color": { "text": "var:preset|color|gold-ink" },
-		"typography": { "fontSize": "var:preset|font-size|x-small", "fontWeight": "700", "letterSpacing": "0.22em", "textTransform": "uppercase", "lineHeight": "1.4" }
+		"typography": { "fontSize": "var:preset|font-size|x-small", "fontWeight": "700", "letterSpacing": "0.2em", "textTransform": "uppercase", "lineHeight": "1.4" }
 	}
 }
