@@ -71,16 +71,29 @@ jobs:
           EOF
           sed -i 's/^          //' "$out/README.md"
 
+      # Append a normal commit to `release` (never force-push), so servers can
+      # update with a plain `git pull`.
       - name: Push release branch
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/release"
-          git init -q -b release
+          remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          dest="$RUNNER_TEMP/release-branch"
+          if git ls-remote --exit-code --heads "$remote" release >/dev/null; then
+            git clone -q --depth 1 -b release "$remote" "$dest"
+          else
+            git init -q -b release "$dest"
+          fi
+          rsync -a --delete --exclude .git "$RUNNER_TEMP/release/" "$dest/"
+          cd "$dest"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to release."
+            exit 0
+          fi
           git commit -q -m "Release from main @ ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release
+          git push -q "$remote" release
 
       - name: Build install zips
         run: |

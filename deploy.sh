@@ -81,8 +81,7 @@ cd "$REPO_DIR"
 echo "Fetching and checking out $BRANCH..."
 git fetch origin "$BRANCH"
 git checkout -q "$BRANCH"
-# Match the remote branch exactly. The release branch is rebuilt (force-pushed)
-# by CI on every release, so never merge: reset.
+# Match the remote branch exactly, discarding any local drift on the server clone.
 git reset -q --hard "origin/$BRANCH"
 
 if [ ! -f "$REPO_DIR/plugin/build/blocks-manifest.php" ]; then

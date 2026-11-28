@@ -23,32 +23,33 @@ npm run env:start     # optional: local WordPress via Docker at http://localhost
 
 ## Deploying
 
-Same flow as the hov themes: a git clone lives on the server and `deploy.sh` copies the folders into WordPress. The server needs git only, not Node.
+You work on `main`. When you push, GitHub Actions runs the checks and, if they pass, builds the blocks and adds a commit to the **`release`** branch containing only what the server needs (`theme/`, `plugin/` with compiled `build/`, `deploy.sh`). The server needs git only, not Node. Never edit `release` by hand. Each run also attaches `iws.zip` and `iws-blocks.zip` (under the run's *Artifacts*) for a manual upload in wp-admin.
 
-**How it fits together:** you work on `main`. When you push, GitHub Actions runs the checks and, if they pass, builds the blocks and force-pushes a **`release`** branch containing only what the server needs (`theme/`, `plugin/` with compiled `build/`, `deploy.sh`). Never edit `release` by hand. The same run also attaches `iws.zip` and `iws-blocks.zip` (under the run's *Artifacts*) for a manual upload in wp-admin if you ever need it.
+### Server: pull + symlinks (the standard setup)
 
-**One-time server setup** (SSH in as the site user):
+One time, SSH'd in as the site user:
 
 ```bash
-# 1. Give the server read access: add its public key as a read-only Deploy key
-#    in GitHub → iws-site → Settings → Deploy keys (same as your other repos).
+# Read-only Deploy key: GitHub → iws-site → Settings → Deploy keys
 cat ~/.ssh/id_ed25519.pub
 
-# 2. Clone the release branch next to the webapp (not inside wp-content).
-cd ~
-git clone -b release git@github.com:TheWebmasterCo/iws-site.git
-
-# 3. First deploy, activating the theme and plugin.
-IWS_WEBROOT=~/webapps/app-iws IWS_ACTIVATE=1 ~/iws-site/deploy.sh
+cd ~ && git clone -b release git@github.com:TheWebmasterCo/iws-site.git
+ln -s ~/iws-site/theme  ~/webapps/app-iws/wp-content/themes/iws
+ln -s ~/iws-site/plugin ~/webapps/app-iws/wp-content/plugins/iws-blocks
+wp plugin activate iws-blocks && wp theme activate iws
 ```
 
-**Every deploy after that:**
+Every deploy:
 
 ```bash
-~/iws-site/deploy.sh
+cd ~/iws-site && git pull
 ```
 
-It fetches `release`, resets to it, swaps `themes/iws` and `plugins/iws-blocks` into place (staged first, so the live site never sees half-copied files), then flushes the object cache and, on WPEthos, the page cache and CDN.
+Then purge the page cache / CDN if the change affects cached pages (WPEthos portal → Purge Cache).
+
+### Alternative: `deploy.sh` (copies instead of symlinks)
+
+For hosts that don't allow symlinked plugins. Clone `release` the same way (don't symlink), then run `~/iws-site/deploy.sh`. It fetches `release`, swaps `themes/iws` and `plugins/iws-blocks` into place (staged first, so the live site never sees half-copied files), flushes the object cache and, on WPEthos, purges the page cache and CDN.
 
 | Variable | Default | Purpose |
 |---|---|---|
