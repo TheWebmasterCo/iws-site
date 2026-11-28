@@ -21,7 +21,42 @@ npm run env:start     # optional: local WordPress via Docker at http://localhost
 
 `npm start` watches and rebuilds blocks while you work.
 
-**`plugin/build/` is not committed.** Run `npm run build` before deploying, or have the deploy pipeline do it.
+## Deploying
+
+Same flow as the hov themes: a git clone lives on the server and `deploy.sh` copies the folders into WordPress. The server needs git only, not Node.
+
+**How it fits together:** you work on `main`. When you push, GitHub Actions runs the checks and, if they pass, builds the blocks and force-pushes a **`release`** branch containing only what the server needs (`theme/`, `plugin/` with compiled `build/`, `deploy.sh`). Never edit `release` by hand. The same run also attaches `iws.zip` and `iws-blocks.zip` (under the run's *Artifacts*) for a manual upload in wp-admin if you ever need it.
+
+**One-time server setup** (SSH in as the site user):
+
+```bash
+# 1. Give the server read access: add its public key as a read-only Deploy key
+#    in GitHub → iws-site → Settings → Deploy keys (same as your other repos).
+cat ~/.ssh/id_ed25519.pub
+
+# 2. Clone the release branch next to the webapp (not inside wp-content).
+cd ~
+git clone -b release git@github.com:TheWebmasterCo/iws-site.git
+
+# 3. First deploy, activating the theme and plugin.
+IWS_WEBROOT=~/webapps/app-iws IWS_ACTIVATE=1 ~/iws-site/deploy.sh
+```
+
+**Every deploy after that:**
+
+```bash
+~/iws-site/deploy.sh
+```
+
+It fetches `release`, resets to it, swaps `themes/iws` and `plugins/iws-blocks` into place (staged first, so the live site never sees half-copied files), then flushes the object cache and, on WPEthos, the page cache and CDN.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `IWS_WEBROOT` | `~/webapps/app-iws`, else the only WP under `~/webapps` | WordPress root to deploy into |
+| `IWS_ACTIVATE=1` | off | Also activate the theme and plugin |
+| `IWS_SKIP_PURGE=1` | off | Skip cache purging |
+
+**`plugin/build/` is not committed on `main`.** It only exists on `release` (or locally after `npm run build`). `deploy.sh` refuses to deploy a branch without it.
 
 ## Checks
 

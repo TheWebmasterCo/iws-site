@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   checks:
@@ -32,3 +33,66 @@ jobs:
         run: npm run lint:php
       - name: Build blocks
         run: npm run build
+
+  # On main only, after checks pass: publish a deployable `release` branch
+  # (theme + plugin with compiled blocks + deploy.sh) and installable zips.
+  release:
+    needs: checks
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Assemble release tree
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out/plugin"
+          cp -r theme "$out/theme"
+          cp -r plugin/iws-blocks.php plugin/inc plugin/patterns plugin/build "$out/plugin/"
+          cp deploy.sh .gitattributes "$out/"
+          chmod +x "$out/deploy.sh"
+          cat > "$out/README.md" <<EOF
+          # iws-site: release build
+
+          Built automatically from \`main\` @ ${GITHUB_SHA::7}. Do not edit this branch; it is replaced on every release.
+          Deploy on the server with \`./deploy.sh\`. Source and docs: the \`main\` branch.
+          EOF
+          sed -i 's/^          //' "$out/README.md"
+
+      - name: Push release branch
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/release"
+          git init -q -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Release from main @ ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release
+
+      - name: Build install zips
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/release"
+          cp -r theme iws && zip -qr "$RUNNER_TEMP/iws.zip" iws
+          cp -r plugin iws-blocks && zip -qr "$RUNNER_TEMP/iws-blocks.zip" iws-blocks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: install-zips-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/iws.zip
+            ${{ runner.temp }}/iws-blocks.zip
+          retention-days: 30

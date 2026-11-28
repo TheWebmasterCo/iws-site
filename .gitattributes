@@ -1,0 +1,47 @@
+# Auto-detect text files and normalize line endings to LF in the repo.
+# Windows checkouts can still use CRLF locally if Git's autocrlf is set.
+* text=auto eol=lf
+
+# ---------- Explicit text files ----------
+*.php       text diff=php
+*.js        text
+*.json      text
+*.css       text
+*.scss      text
+*.html      text
+*.md        text diff=markdown
+*.txt       text
+*.xml       text
+*.yml       text
+*.yaml      text
+*.svg       text
+
+# ---------- Shell scripts must use LF ----------
+*.sh        text eol=lf
+
+# ---------- Binary files ----------
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+*.eot       binary
+*.mp4       binary
+*.mp3       binary
+*.zip       binary
+*.tar.gz    binary
+*.pdf       binary
+
+# ---------- Files to exclude from export archives ----------
+# When someone downloads the repo as a zip from GitHub, these are stripped.
+# Useful when you eventually want a clean handoff archive.
+.editorconfig    export-ignore
+.gitattributes   export-ignore
+.gitignore       export-ignore
+.github/         export-ignore
+README.md        export-ignore
