@@ -9,6 +9,7 @@ import {
 	Button,
 	Notice,
 	PanelBody,
+	TextareaControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
@@ -30,9 +31,20 @@ function parse( url = '' ) {
 }
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { url, title, kicker, chip, posterId, posterUrl, framed } =
-		attributes;
+	const {
+		url,
+		title,
+		description,
+		uploadDate,
+		duration,
+		kicker,
+		chip,
+		posterId,
+		posterUrl,
+		framed,
+	} = attributes;
 	const video = parse( url );
+	const searchReady = !! ( video && title && uploadDate );
 	const fallback =
 		video?.provider === 'youtube'
 			? `https://i.ytimg.com/vi/${ video.id }/hqdefault.jpg`
@@ -100,6 +112,64 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ framed }
 						onChange={ ( next ) =>
 							setAttributes( { framed: next } )
+						}
+					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Search and AI visibility', 'iws-blocks' ) }
+					initialOpen={ ! searchReady }
+				>
+					<Notice
+						status={ searchReady ? 'success' : 'warning' }
+						isDismissible={ false }
+					>
+						{ searchReady
+							? __(
+									'This video is described to search engines (VideoObject schema).',
+									'iws-blocks'
+								)
+							: __(
+									'The player loads only on click, so search engines see this video only through its schema. Add a title and upload date.',
+									'iws-blocks'
+								) }
+					</Notice>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						type="date"
+						label={ __( 'Upload date', 'iws-blocks' ) }
+						help={ __(
+							'When the video was published on YouTube or Vimeo.',
+							'iws-blocks'
+						) }
+						value={ uploadDate }
+						onChange={ ( next ) =>
+							setAttributes( { uploadDate: next } )
+						}
+					/>
+					<TextareaControl
+						__nextHasNoMarginBottom
+						label={ __( 'Description', 'iws-blocks' ) }
+						help={ __(
+							'One or two sentences on what the video covers.',
+							'iws-blocks'
+						) }
+						value={ description }
+						onChange={ ( next ) =>
+							setAttributes( { description: next } )
+						}
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Length', 'iws-blocks' ) }
+						help={ __(
+							'm:ss or h:mm:ss, e.g. 3:20',
+							'iws-blocks'
+						) }
+						value={ duration }
+						onChange={ ( next ) =>
+							setAttributes( { duration: next } )
 						}
 					/>
 				</PanelBody>

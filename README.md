@@ -93,6 +93,24 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 
+### Schema and semantics
+
+Every block and template is written for search engines and AI tools as much as for people:
+
+- **Semantic HTML:** landmarks (`header`, labeled `nav`, `main`, `article`, `aside`, `footer`), one `h1`, ordered headings, real lists, `<time>` for dates. Single posts are an `<article>` with a visible author and date.
+- **Rank Math owns the site graph:** Organization, WebSite, WebPage, Article, BreadcrumbList and Person come from Rank Math. The theme and plugin never print a competing graph.
+- **Blocks add their own entities into that graph:** `plugin/inc/schema.php` reads the page's blocks before `<head>` is printed and asks each block's handler for schema.org nodes. With Rank Math active they join its graph (`rank_math/json_ld`) and point at its WebPage node; without it the plugin prints one JSON-LD script with the same nodes.
+- **Required properties or nothing:** a node is emitted only when it's complete, and the block's sidebar says what's missing.
+
+| Block | Schema it adds | Needs |
+|---|---|---|
+| Lite Video | `VideoObject` | Title and upload date (description and length recommended). Important: the player loads on click, so schema is the only way crawlers see the video |
+| FAQ, Episode Player, Book Card, Countdown Ticket, Testimonial Slider (later phases) | `FAQPage`, `PodcastEpisode`, `Book`, `Event`, `Review` (third-party pages only) | Added as each block is built |
+
+Review Badge deliberately adds no rating markup: Google treats ratings a business shows about itself as self-serving and ignores them for rich results.
+
+To add schema to a new block, add a handler to `iws_blocks_schema_handlers()` (or via the `iws_blocks_schema_handlers` filter) that takes the block's attributes and returns nodes.
+
 ### Google reviews
 
 **Settings → IWS Reviews** takes a Google Cloud API key (with *Places API (New)* enabled, restricted to it) and the business's Place ID. The rating and count are fetched on save and then once a day by WP-Cron, and stored in an option. Pages only read the stored value, so Google is never called during a page view. If a refresh fails, the last good value stays and the error shows on the settings page.

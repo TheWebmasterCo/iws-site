@@ -19,5 +19,11 @@
 	"scripts": {
 		"lint": "phpcs",
 		"lint:fix": "phpcbf"
-	}
+	},
+	"authors": [
+		{
+			"name": "The Webmaster Company",
+			"homepage": "https://webmaster.company"
+		}
+	]
 }

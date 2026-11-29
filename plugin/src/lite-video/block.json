@@ -12,6 +12,9 @@
 	"attributes": {
 		"url": { "type": "string", "default": "" },
 		"title": { "type": "string", "default": "" },
+		"description": { "type": "string", "default": "" },
+		"uploadDate": { "type": "string", "default": "" },
+		"duration": { "type": "string", "default": "" },
 		"kicker": { "type": "string", "default": "" },
 		"chip": { "type": "string", "default": "" },
 		"posterId": { "type": "number" },
