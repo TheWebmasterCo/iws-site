@@ -21,7 +21,7 @@ if ( $iws_rating <= 0 ) {
 $iws_rating = min( 5, max( 0, $iws_rating ) );
 $iws_label  = sprintf(
 	/* translators: 1: rating out of 5, 2: number of reviews. */
-	__( 'Rated %1$s out of 5 from %2$s Google reviews', 'iws-blocks' ),
+	__( 'Rated %1$s out of 5 from %2$s reviews on Google Maps', 'iws-blocks' ),
 	number_format_i18n( $iws_rating, 1 ),
 	number_format_i18n( $iws_count )
 );
@@ -37,8 +37,10 @@ $iws_attrs = $iws_link ? sprintf( ' href="%s" target="_blank" rel="noopener"', e
 		<span class="iws-review__count" aria-hidden="true">
 			<?php
 			/* translators: %s: number of reviews. */
-			echo esc_html( sprintf( __( 'from %s Google reviews', 'iws-blocks' ), number_format_i18n( $iws_count ) ) );
+			echo esc_html( sprintf( _n( 'from %s review', 'from %s reviews', $iws_count, 'iws-blocks' ), number_format_i18n( $iws_count ) ) );
 			?>
 		</span>
+		<?php // Google Maps text attribution (required when showing Places data without a map). ?>
+		<span class="iws-review__source GMP-attribution">Google Maps</span>
 	</<?php echo esc_html( $iws_tag ); ?>>
 </div>

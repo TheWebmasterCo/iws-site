@@ -1,0 +1,1 @@
+import{getContext as e,store as t}from"@wordpress/interactivity";t("iws/countdown",{callbacks:{tick(){const t=e();if(!t.deadline)return;const n=new Date(t.deadline)-Date.now();t.closed=n<=0,t.days=t.closed?0:Math.ceil(n/864e5),t.unit=1===t.days?t.one:t.many}}});

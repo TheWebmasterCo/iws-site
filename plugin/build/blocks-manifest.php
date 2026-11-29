@@ -1,6 +1,317 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'countdown-ticket' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/countdown-ticket',
+		'version' => '0.1.0',
+		'title' => 'Countdown Ticket',
+		'category' => 'iws',
+		'icon' => 'tickets-alt',
+		'description' => 'A ticket with a deadline countdown that switches to "closed" by itself. For scholarships, enrollment windows and events.',
+		'keywords' => array(
+			'deadline',
+			'countdown',
+			'scholarship',
+			'event',
+			'ticket'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'eyebrow' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'amount' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'amountLabel' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'facts' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'object',
+					'properties' => array(
+						'label' => array(
+							'type' => 'string'
+						),
+						'value' => array(
+							'type' => 'string'
+						)
+					)
+				)
+			),
+			'deadline' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'closedText' => array(
+				'type' => 'string',
+				'default' => 'Applications closed'
+			),
+			'kind' => array(
+				'type' => 'string',
+				'default' => 'deadline',
+				'enum' => array(
+					'deadline',
+					'event'
+				)
+			),
+			'eventName' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'eventDescription' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'eventOnlineUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'eventPlace' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'interactivity' => true,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'eyebrow' => '2027 cycle · Now open',
+				'amount' => '$1,000',
+				'amountLabel' => 'awarded to one student',
+				'facts' => array(
+					array(
+						'label' => 'Who',
+						'value' => 'US undergrad or grad students, any field'
+					),
+					array(
+						'label' => 'Essay',
+						'value' => 'Entrepreneurial path vs. corporate career'
+					)
+				),
+				'deadline' => '2027-01-15T23:59'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
+	'cta-card' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/cta-card',
+		'version' => '0.1.0',
+		'title' => 'CTA Card',
+		'category' => 'iws',
+		'icon' => 'button',
+		'description' => 'A boxed call to action: label, heading, short text, optional fact chips and one button. Can stay in view while the column beside it scrolls.',
+		'keywords' => array(
+			'call to action',
+			'quiz',
+			'offer',
+			'box',
+			'sticky'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'sticky' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'dark',
+				'label' => 'Bedrock',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'light',
+				'label' => 'White'
+			),
+			array(
+				'name' => 'champagne',
+				'label' => 'Champagne'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'core/paragraph',
+					'attributes' => array(
+						'className' => 'is-style-eyebrow',
+						'content' => 'The 2-minute quiz'
+					)
+				),
+				array(
+					'name' => 'core/heading',
+					'attributes' => array(
+						'level' => 3,
+						'content' => 'So what\'s standing between you and greater wealth?'
+					)
+				),
+				array(
+					'name' => 'core/paragraph',
+					'attributes' => array(
+						'content' => 'Answer 12 questions and discover your financial trap, so you know where to focus first.'
+					)
+				),
+				array(
+					'name' => 'core/buttons',
+					'innerBlocks' => array(
+						array(
+							'name' => 'core/button',
+							'attributes' => array(
+								'text' => 'Start the quiz',
+								'url' => '/quiz/'
+							)
+						)
+					)
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'feature-split' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/feature-split',
+		'version' => '0.1.0',
+		'title' => 'Feature Split',
+		'category' => 'iws',
+		'icon' => 'align-pull-left',
+		'description' => 'A spotlight for one program: copy, bullets and a button on one side, a price or "stamp" panel on the other.',
+		'keywords' => array(
+			'program',
+			'spotlight',
+			'offer',
+			'price',
+			'feature',
+			'course'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'stampTop' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'stampValue' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'stampBottom' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'stampSide' => array(
+				'type' => 'string',
+				'default' => 'right',
+				'enum' => array(
+					'left',
+					'right'
+				)
+			),
+			'schemaType' => array(
+				'type' => 'string',
+				'default' => 'none',
+				'enum' => array(
+					'none',
+					'Course'
+				)
+			),
+			'schemaName' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'schemaDescription' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'schemaPrice' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'dark',
+				'label' => 'Bedrock',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'champagne',
+				'label' => 'Champagne'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'stampTop' => 'Learn it live',
+				'stampValue' => '$0',
+				'stampBottom' => 'The foundation'
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'core/paragraph',
+					'attributes' => array(
+						'className' => 'is-style-eyebrow',
+						'content' => 'Free · Start here'
+					)
+				),
+				array(
+					'name' => 'core/heading',
+					'attributes' => array(
+						'level' => 3,
+						'content' => 'The Millionaire Intensive'
+					)
+				),
+				array(
+					'name' => 'core/paragraph',
+					'attributes' => array(
+						'content' => 'The full framework for living the Corporate Life, and the foundation for everything else.'
+					)
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'hero' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -70,6 +381,96 @@ return array(
 			),
 			'spacing' => array(
 				'padding' => true
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'link-group-card' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/link-group-card',
+		'version' => '0.1.0',
+		'title' => 'Link Group Card',
+		'category' => 'iws',
+		'icon' => 'list-view',
+		'description' => 'A goal or category with its links, each with a one-line description, such as programs grouped by goal.',
+		'keywords' => array(
+			'links',
+			'programs',
+			'menu',
+			'group',
+			'list'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'heading' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'headingLevel' => array(
+				'type' => 'number',
+				'default' => 3
+			),
+			'links' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'object',
+					'properties' => array(
+						'label' => array(
+							'type' => 'string'
+						),
+						'description' => array(
+							'type' => 'string'
+						),
+						'url' => array(
+							'type' => 'string'
+						),
+						'opensInNewTab' => array(
+							'type' => 'boolean'
+						)
+					)
+				)
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'card',
+				'label' => 'Card',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'plain',
+				'label' => 'Plain'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'color' => array(
+				'background' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'heading' => 'Make more money',
+				'links' => array(
+					array(
+						'label' => 'Fast Cash Coaching',
+						'description' => 'Mentoring program',
+						'url' => '#'
+					),
+					array(
+						'label' => 'Money Acceleration Coaching',
+						'description' => '3, 6 and 12-month coaching',
+						'url' => '#'
+					)
+				)
 			)
 		),
 		'editorScript' => 'file:./index.js',
@@ -579,6 +980,98 @@ return array(
 			)
 		),
 		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'team-diagram' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/team-diagram',
+		'version' => '0.1.0',
+		'title' => 'Team Diagram',
+		'category' => 'iws',
+		'icon' => 'networking',
+		'description' => 'The integrated-team picture: specialists arranged around one shared plan. Labels are real text, readable by search engines and screen readers.',
+		'keywords' => array(
+			'team',
+			'diagram',
+			'specialists',
+			'hub',
+			'network'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'hubTitle' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'hubText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'caption' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'nodes' => array(
+				'type' => 'array',
+				'default' => array(
+					array(
+						'title' => 'Tax strategists',
+						'sub' => 'Keep more'
+					),
+					array(
+						'title' => 'Entity specialists',
+						'sub' => 'Structure'
+					),
+					array(
+						'title' => 'Investment experts',
+						'sub' => 'Grow'
+					),
+					array(
+						'title' => 'Trust attorneys',
+						'sub' => 'Protect'
+					)
+				),
+				'items' => array(
+					'type' => 'object',
+					'properties' => array(
+						'title' => array(
+							'type' => 'string'
+						),
+						'sub' => array(
+							'type' => 'string'
+						)
+					)
+				)
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'on-light',
+				'label' => 'On light',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'on-dark',
+				'label' => 'On dark'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'hubTitle' => 'One plan',
+				'hubText' => 'built before the year starts'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	)

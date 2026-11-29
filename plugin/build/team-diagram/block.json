@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/team-diagram",
+  "version": "0.1.0",
+  "title": "Team Diagram",
+  "category": "iws",
+  "icon": "networking",
+  "description": "The integrated-team picture: specialists arranged around one shared plan. Labels are real text, readable by search engines and screen readers.",
+  "keywords": [
+    "team",
+    "diagram",
+    "specialists",
+    "hub",
+    "network"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "hubTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "hubText": {
+      "type": "string",
+      "default": ""
+    },
+    "caption": {
+      "type": "string",
+      "default": ""
+    },
+    "nodes": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Tax strategists",
+          "sub": "Keep more"
+        },
+        {
+          "title": "Entity specialists",
+          "sub": "Structure"
+        },
+        {
+          "title": "Investment experts",
+          "sub": "Grow"
+        },
+        {
+          "title": "Trust attorneys",
+          "sub": "Protect"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "styles": [
+    {
+      "name": "on-light",
+      "label": "On light",
+      "isDefault": true
+    },
+    {
+      "name": "on-dark",
+      "label": "On dark"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "spacing": {
+      "margin": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "hubTitle": "One plan",
+      "hubText": "built before the year starts"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

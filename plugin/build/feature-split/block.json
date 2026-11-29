@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/feature-split",
+  "version": "0.1.0",
+  "title": "Feature Split",
+  "category": "iws",
+  "icon": "align-pull-left",
+  "description": "A spotlight for one program: copy, bullets and a button on one side, a price or \"stamp\" panel on the other.",
+  "keywords": [
+    "program",
+    "spotlight",
+    "offer",
+    "price",
+    "feature",
+    "course"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "stampTop": {
+      "type": "string",
+      "default": ""
+    },
+    "stampValue": {
+      "type": "string",
+      "default": ""
+    },
+    "stampBottom": {
+      "type": "string",
+      "default": ""
+    },
+    "stampSide": {
+      "type": "string",
+      "default": "right",
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "schemaType": {
+      "type": "string",
+      "default": "none",
+      "enum": [
+        "none",
+        "Course"
+      ]
+    },
+    "schemaName": {
+      "type": "string",
+      "default": ""
+    },
+    "schemaDescription": {
+      "type": "string",
+      "default": ""
+    },
+    "schemaPrice": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "styles": [
+    {
+      "name": "dark",
+      "label": "Bedrock",
+      "isDefault": true
+    },
+    {
+      "name": "champagne",
+      "label": "Champagne"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "stampTop": "Learn it live",
+      "stampValue": "$0",
+      "stampBottom": "The foundation"
+    },
+    "innerBlocks": [
+      {
+        "name": "core/paragraph",
+        "attributes": {
+          "className": "is-style-eyebrow",
+          "content": "Free · Start here"
+        }
+      },
+      {
+        "name": "core/heading",
+        "attributes": {
+          "level": 3,
+          "content": "The Millionaire Intensive"
+        }
+      },
+      {
+        "name": "core/paragraph",
+        "attributes": {
+          "content": "The full framework for living the Corporate Life, and the foundation for everything else."
+        }
+      }
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

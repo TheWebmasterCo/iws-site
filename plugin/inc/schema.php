@@ -29,7 +29,9 @@ defined( 'ABSPATH' ) || exit;
  */
 function iws_blocks_schema_handlers() {
 	$handlers = array(
-		'iws/lite-video' => 'iws_blocks_schema_lite_video',
+		'iws/lite-video'       => 'iws_blocks_schema_lite_video',
+		'iws/feature-split'    => 'iws_blocks_schema_feature_split',
+		'iws/countdown-ticket' => 'iws_blocks_schema_countdown_ticket',
 	);
 
 	/**
@@ -242,5 +244,113 @@ function iws_blocks_schema_lite_video( $attributes, $post ) {
 		$node['duration'] = $duration;
 	}
 
+	return array( $node );
+}
+
+/**
+ * The Organization node Rank Math defines, for "provider"/"organizer" links.
+ *
+ * @return array
+ */
+function iws_blocks_schema_organization_ref() {
+	if ( iws_blocks_schema_rank_math_active() ) {
+		return array( '@id' => home_url( '/#organization' ) );
+	}
+	return array(
+		'@type' => 'Organization',
+		'name'  => get_bloginfo( 'name' ),
+		'url'   => home_url( '/' ),
+	);
+}
+
+/**
+ * Feature Split → Course (when the editor opts in).
+ *
+ * Needs a name and description; price becomes an Offer ("Free" when 0).
+ *
+ * @param array   $attributes Block attributes.
+ * @param WP_Post $post       The post being viewed.
+ * @return array[]
+ */
+function iws_blocks_schema_feature_split( $attributes, $post ) {
+	if ( 'Course' !== ( $attributes['schemaType'] ?? 'none' ) ) {
+		return array();
+	}
+	$name        = wp_strip_all_tags( $attributes['schemaName'] ?? '' );
+	$description = wp_strip_all_tags( $attributes['schemaDescription'] ?? '' );
+	if ( '' === $name || '' === $description ) {
+		return array();
+	}
+
+	$node = array(
+		'@type'       => 'Course',
+		'@id'         => get_permalink( $post ) . '#course-' . sanitize_title( $name ),
+		'name'        => $name,
+		'description' => $description,
+		'provider'    => iws_blocks_schema_organization_ref(),
+	);
+
+	$price = preg_replace( '/[^0-9.]/', '', (string) ( $attributes['schemaPrice'] ?? '' ) );
+	if ( '' !== $price ) {
+		$node['offers'] = array(
+			'@type'         => 'Offer',
+			'price'         => (float) $price,
+			'priceCurrency' => 'USD',
+			'category'      => 0.0 === (float) $price ? 'Free' : 'Paid',
+			'availability'  => 'https://schema.org/InStock',
+		);
+	}
+
+	return array( $node );
+}
+
+/**
+ * Countdown Ticket → Event (only when the editor marks it as an event).
+ *
+ * Needs a name, a start time (the deadline) and a location: an online link
+ * (VirtualLocation) or a venue address (Place).
+ *
+ * @param array   $attributes Block attributes.
+ * @param WP_Post $post       The post being viewed.
+ * @return array[]
+ */
+function iws_blocks_schema_countdown_ticket( $attributes, $post ) {
+	if ( 'event' !== ( $attributes['kind'] ?? 'deadline' ) ) {
+		return array();
+	}
+	$name   = wp_strip_all_tags( $attributes['eventName'] ?? '' );
+	$online = esc_url_raw( $attributes['eventOnlineUrl'] ?? '' );
+	$place  = wp_strip_all_tags( $attributes['eventPlace'] ?? '' );
+	if ( '' === $name || empty( $attributes['deadline'] ) || ( '' === $online && '' === $place ) ) {
+		return array();
+	}
+	try {
+		$start = new DateTimeImmutable( $attributes['deadline'], wp_timezone() );
+	} catch ( Exception $e ) {
+		return array();
+	}
+
+	$node = array(
+		'@type'               => 'Event',
+		'@id'                 => get_permalink( $post ) . '#event-' . sanitize_title( $name ),
+		'name'                => $name,
+		'startDate'           => $start->format( DATE_ATOM ),
+		'eventStatus'         => 'https://schema.org/EventScheduled',
+		'eventAttendanceMode' => $online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+		'location'            => $online
+			? array(
+				'@type' => 'VirtualLocation',
+				'url'   => $online,
+			)
+			: array(
+				'@type'   => 'Place',
+				'name'    => $place,
+				'address' => $place,
+			),
+		'organizer'           => iws_blocks_schema_organization_ref(),
+	);
+	if ( ! empty( $attributes['eventDescription'] ) ) {
+		$node['description'] = wp_strip_all_tags( $attributes['eventDescription'] );
+	}
 	return array( $node );
 }

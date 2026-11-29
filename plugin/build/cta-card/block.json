@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/cta-card",
+  "version": "0.1.0",
+  "title": "CTA Card",
+  "category": "iws",
+  "icon": "button",
+  "description": "A boxed call to action: label, heading, short text, optional fact chips and one button. Can stay in view while the column beside it scrolls.",
+  "keywords": [
+    "call to action",
+    "quiz",
+    "offer",
+    "box",
+    "sticky"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "sticky": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "styles": [
+    {
+      "name": "dark",
+      "label": "Bedrock",
+      "isDefault": true
+    },
+    {
+      "name": "light",
+      "label": "White"
+    },
+    {
+      "name": "champagne",
+      "label": "Champagne"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "example": {
+    "innerBlocks": [
+      {
+        "name": "core/paragraph",
+        "attributes": {
+          "className": "is-style-eyebrow",
+          "content": "The 2-minute quiz"
+        }
+      },
+      {
+        "name": "core/heading",
+        "attributes": {
+          "level": 3,
+          "content": "So what's standing between you and greater wealth?"
+        }
+      },
+      {
+        "name": "core/paragraph",
+        "attributes": {
+          "content": "Answer 12 questions and discover your financial trap, so you know where to focus first."
+        }
+      },
+      {
+        "name": "core/buttons",
+        "innerBlocks": [
+          {
+            "name": "core/button",
+            "attributes": {
+              "text": "Start the quiz",
+              "url": "/quiz/"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
