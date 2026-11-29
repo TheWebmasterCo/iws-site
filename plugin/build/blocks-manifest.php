@@ -103,6 +103,18 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'uploadDate' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'duration' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'kicker' => array(
 				'type' => 'string',
 				'default' => ''

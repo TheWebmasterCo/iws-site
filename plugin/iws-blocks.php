@@ -6,7 +6,8 @@
  * Version:           0.1.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
- * Author:            The Webmaster Co
+ * Author:            The Webmaster Company
+ * Author URI:        https://webmaster.company
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       iws-blocks
@@ -21,6 +22,7 @@ define( 'IWS_BLOCKS_DIR', __DIR__ );
 
 require_once IWS_BLOCKS_DIR . '/inc/video.php';
 require_once IWS_BLOCKS_DIR . '/inc/google-reviews.php';
+require_once IWS_BLOCKS_DIR . '/inc/schema.php';
 
 /**
  * Stop scheduled jobs when the plugin is turned off.
