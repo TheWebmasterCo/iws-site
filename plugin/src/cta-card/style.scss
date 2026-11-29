@@ -1,0 +1,81 @@
+.wp-block-iws-cta-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 34px;
+	border-radius: 12px;
+
+	> * {
+		margin-block: 0;
+	}
+
+	:where(h2, h3, h4) {
+		font-size: clamp(22px, 2.4vw, 28px);
+		line-height: 1.2;
+	}
+
+	.wp-block-buttons,
+	.wp-block-button,
+	.wp-block-button__link {
+		width: 100%;
+	}
+
+	// Bedrock (default).
+	&.is-style-dark,
+	&:not([class*="is-style-"]) {
+		background: var(--wp--preset--color--bedrock, #373335);
+		color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+		box-shadow: 0 24px 50px rgba(43, 40, 41, 0.18);
+
+		:where(h2, h3, h4) {
+			color: var(--wp--preset--color--white, #fff);
+		}
+
+		.is-style-eyebrow {
+			color: var(--wp--preset--color--gold, #bc9c22);
+		}
+	}
+
+	&.is-style-light {
+		border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		background: var(--wp--preset--color--white, #fff);
+		color: var(--wp--preset--color--bedrock, #373335);
+		box-shadow: 0 18px 40px rgba(55, 51, 53, 0.08);
+	}
+
+	&.is-style-champagne {
+		background: var(--wp--preset--gradient--champagne-glow, #f1daa8);
+		color: var(--wp--preset--color--bedrock, #373335);
+	}
+
+	// Light and champagne cards: chips use the light treatment.
+	&:is(.is-style-light, .is-style-champagne) .wp-block-iws-stat.is-style-chip {
+		border-color: var(--wp--preset--color--sandstone, #d1c39e);
+
+		.iws-stat__value {
+			color: var(--wp--preset--color--gold-ink, #735e0f);
+		}
+
+		.iws-stat__label {
+			color: var(--wp--preset--color--muted, #5f5a57);
+		}
+	}
+
+	.iws-cta-card__facts {
+		gap: 10px;
+	}
+
+	&.is-sticky {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 110px);
+	}
+
+	@media (max-width: 781px) {
+		padding: 26px 22px;
+
+		&.is-sticky {
+			position: static;
+		}
+	}
+}

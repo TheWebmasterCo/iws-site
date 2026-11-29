@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/countdown-ticket",
+	"version": "0.1.0",
+	"title": "Countdown Ticket",
+	"category": "iws",
+	"icon": "tickets-alt",
+	"description": "A ticket with a deadline countdown that switches to \"closed\" by itself. For scholarships, enrollment windows and events.",
+	"keywords": [ "deadline", "countdown", "scholarship", "event", "ticket" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "" },
+		"amount": { "type": "string", "default": "" },
+		"amountLabel": { "type": "string", "default": "" },
+		"facts": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": { "label": { "type": "string" }, "value": { "type": "string" } }
+			}
+		},
+		"deadline": { "type": "string", "default": "" },
+		"closedText": { "type": "string", "default": "Applications closed" },
+		"kind": { "type": "string", "default": "deadline", "enum": [ "deadline", "event" ] },
+		"eventName": { "type": "string", "default": "" },
+		"eventDescription": { "type": "string", "default": "" },
+		"eventOnlineUrl": { "type": "string", "default": "" },
+		"eventPlace": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"spacing": { "margin": true }
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "2027 cycle · Now open",
+			"amount": "$1,000",
+			"amountLabel": "awarded to one student",
+			"facts": [
+				{ "label": "Who", "value": "US undergrad or grad students, any field" },
+				{ "label": "Essay", "value": "Entrepreneurial path vs. corporate career" }
+			],
+			"deadline": "2027-01-15T23:59"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

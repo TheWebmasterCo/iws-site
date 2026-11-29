@@ -1,0 +1,31 @@
+.wp-block-iws-link-group-card {
+
+	.iws-links__item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.iws-links__tools {
+		display: flex;
+		flex: none;
+		opacity: 0.4;
+	}
+
+	.iws-links__item:hover .iws-links__tools,
+	.iws-links__item:focus-within .iws-links__tools {
+		opacity: 1;
+	}
+
+	> .components-button {
+		margin-top: 12px;
+	}
+}
+
+.iws-links__popover {
+	display: grid;
+	gap: 12px;
+	width: 320px;
+	padding: 16px;
+}

@@ -92,6 +92,11 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/tagged-callout` | Short statement with a label tag. Styles: Gold rule, Dark. Body is normal paragraph/list blocks. |
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
+| `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
+| `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Styles: Card, Plain. |
+| `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side. Styles: Bedrock, Champagne. Optional Course schema. |
+| `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–6 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
+| `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional Event schema. |
 
 ### Schema and semantics
 
@@ -105,9 +110,13 @@ Every block and template is written for search engines and AI tools as much as f
 | Block | Schema it adds | Needs |
 |---|---|---|
 | Lite Video | `VideoObject` | Title and upload date (description and length recommended). Important: the player loads on click, so schema is the only way crawlers see the video |
-| FAQ, Episode Player, Book Card, Countdown Ticket, Testimonial Slider (later phases) | `FAQPage`, `PodcastEpisode`, `Book`, `Event`, `Review` (third-party pages only) | Added as each block is built |
+| Feature Split | `Course` + `Offer` (when set to "A course") | Name and description; price optional ("Free" at 0). Provider = Rank Math's Organization |
+| Countdown Ticket | `Event` (when set to "An event") | Name, start time (the deadline), and an online link or a venue |
+| FAQ, Episode Player, Book Card (later phases) | `FAQPage`, `PodcastEpisode`, `Book` | Added as each block is built |
 
-Review Badge deliberately adds no rating markup: Google treats ratings a business shows about itself as self-serving and ignores them for rich results.
+Review Badge deliberately adds no rating markup: Google treats ratings a business shows about itself as self-serving and ignores them for rich results. It does carry the required "Google Maps" text attribution, set in Roboto per Google's guidance (the one intentional exception to Lato-only).
+
+Google review lists and sliders come from the RichPlugins **Business Reviews Bundle** plugin (Business Profile connection, include/exclude curation). Its front end is jQuery-free and outputs no schema; turn on its "Load assets on demand" setting so its files load only on pages that use it.
 
 To add schema to a new block, add a handler to `iws_blocks_schema_handlers()` (or via the `iws_blocks_schema_handlers` filter) that takes the block's attributes and returns nodes.
 

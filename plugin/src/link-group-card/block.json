@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/link-group-card",
+	"version": "0.1.0",
+	"title": "Link Group Card",
+	"category": "iws",
+	"icon": "list-view",
+	"description": "A goal or category with its links, each with a one-line description, such as programs grouped by goal.",
+	"keywords": [ "links", "programs", "menu", "group", "list" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"headingLevel": { "type": "number", "default": 3 },
+		"links": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"label": { "type": "string" },
+					"description": { "type": "string" },
+					"url": { "type": "string" },
+					"opensInNewTab": { "type": "boolean" }
+				}
+			}
+		}
+	},
+	"styles": [
+		{ "name": "card", "label": "Card", "isDefault": true },
+		{ "name": "plain", "label": "Plain" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "background": true }
+	},
+	"example": {
+		"attributes": {
+			"heading": "Make more money",
+			"links": [
+				{ "label": "Fast Cash Coaching", "description": "Mentoring program", "url": "#" },
+				{ "label": "Money Acceleration Coaching", "description": "3, 6 and 12-month coaching", "url": "#" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -59,6 +59,7 @@
 		.iws-stat__label {
 			font-size: 12px;
 			font-weight: 700;
+			overflow-wrap: normal;
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
 			color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
@@ -75,6 +76,18 @@
 
 			.iws-stat__value {
 				font-size: 28px;
+			}
+		}
+	}
+
+	// Narrow chips (three across on a phone): smaller label, same tracking.
+	@media (max-width: 600px) {
+
+		&.is-style-chip {
+			padding: 10px 4px;
+
+			.iws-stat__label {
+				font-size: 10px;
 			}
 		}
 	}

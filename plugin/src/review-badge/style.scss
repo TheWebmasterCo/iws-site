@@ -43,6 +43,20 @@
 		opacity: 0.8;
 	}
 
+	// Google Maps attribution: Google's guidance styles it in Roboto 400, kept
+	// visually separate from our copy so it's clear the data comes from Google.
+	.iws-review__source {
+		padding-left: 10px;
+		border-left: 1px solid currentcolor;
+		border-left-color: color-mix(in srgb, currentcolor 25%, transparent);
+		font-family: Roboto, Arial, sans-serif;
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: normal;
+		white-space: nowrap;
+		opacity: 0.85;
+	}
+
 	&:is(a):hover .iws-review__count {
 		text-decoration: underline;
 	}

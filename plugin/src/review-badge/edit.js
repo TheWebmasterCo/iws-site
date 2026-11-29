@@ -118,9 +118,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					<span className="iws-review__count">
 						{ sprintf(
 							/* translators: %s: number of reviews. */
-							__( 'from %s Google reviews', 'iws-blocks' ),
+							__( 'from %s reviews', 'iws-blocks' ),
 							Number( count ).toLocaleString()
 						) }
+					</span>
+					<span className="iws-review__source GMP-attribution">
+						Google Maps
 					</span>
 				</span>
 			</div>

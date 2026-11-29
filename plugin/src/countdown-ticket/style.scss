@@ -1,0 +1,142 @@
+.wp-block-iws-countdown-ticket {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 180px;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--wp--preset--color--white, #fff);
+	box-shadow: 0 18px 40px rgba(55, 51, 53, 0.1);
+
+	p {
+		margin: 0;
+	}
+
+	.iws-ticket__main {
+		display: grid;
+		gap: 4px;
+		padding: 30px;
+	}
+
+	.iws-ticket__eyebrow {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.iws-ticket__amount {
+		font-size: clamp(42px, 5vw, 56px);
+		font-weight: 900;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+
+	.iws-ticket__amount-label {
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: 15px;
+	}
+
+	.iws-ticket__facts {
+		display: grid;
+		gap: 6px;
+		margin: 14px 0 0;
+		font-size: 14px;
+
+		div {
+			display: flex;
+			gap: 8px;
+		}
+
+		dt {
+			flex: none;
+			font-weight: 700;
+
+			&::after {
+				content: " ·";
+			}
+		}
+
+		dd {
+			margin: 0;
+			color: var(--wp--preset--color--muted, #5f5a57);
+		}
+	}
+
+	.iws-ticket__stub {
+		display: grid;
+		place-content: center;
+		padding: 20px;
+		border-left: 2px dashed var(--wp--preset--color--white, #fff);
+		background: var(--wp--preset--color--champagne, #f1daa8);
+		text-align: center;
+	}
+
+	.iws-ticket__open {
+		display: grid;
+		gap: 2px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.iws-ticket__days {
+		font-size: 52px;
+		font-weight: 900;
+		line-height: 1;
+	}
+
+	.iws-ticket__unit {
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.iws-ticket__date {
+		margin-top: 6px;
+		font-size: 12px;
+	}
+
+	.iws-ticket__closed {
+		font-size: 16px;
+		font-weight: 900;
+		line-height: 1.3;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&.is-closed .iws-ticket__stub {
+		background: var(--wp--preset--color--sandstone, #d1c39e);
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: 1fr;
+
+		.iws-ticket__main {
+			padding: 24px 22px;
+		}
+
+		.iws-ticket__stub {
+			border-top: 2px dashed var(--wp--preset--color--white, #fff);
+			border-left: 0;
+		}
+
+		.iws-ticket__open {
+			grid-auto-flow: column;
+			align-items: baseline;
+			gap: 8px;
+		}
+
+		.iws-ticket__days {
+			font-size: 36px;
+		}
+
+		.iws-ticket__date {
+			margin-top: 0;
+		}
+	}
+}
