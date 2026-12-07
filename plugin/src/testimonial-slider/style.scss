@@ -1,0 +1,183 @@
+// Testimonial Slider. Brand: white cards, Gold Ink result figure (small gold
+// text on light), Bedrock text, Lato. Native scroll-snap does the sliding.
+.wp-block-iws-testimonial-slider {
+	--iws-ts-gap: 24px;
+	--iws-ts-per: 3;
+	position: relative;
+	box-sizing: border-box;
+
+	.iws-ts__controls {
+		display: flex;
+		justify-content: flex-end;
+		gap: 10px;
+		margin-bottom: 18px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.iws-ts__arrow {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		padding: 0;
+		border: 1.5px solid currentcolor;
+		border-radius: 50%;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+
+		&::before {
+			content: "";
+			width: 10px;
+			height: 10px;
+			border: solid currentcolor;
+			border-width: 0 2px 2px 0;
+			transform: translateX(-2px) rotate(-45deg);
+		}
+
+		&.is-prev::before {
+			transform: translateX(2px) rotate(135deg);
+		}
+
+		&:hover:not(:disabled) {
+			background: var(--wp--preset--color--gold, #bc9c22);
+			border-color: var(--wp--preset--color--gold, #bc9c22);
+			color: var(--wp--preset--color--bedrock, #373335);
+		}
+
+		&:disabled {
+			opacity: 0.35;
+			cursor: default;
+		}
+	}
+
+	.iws-ts__track {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: calc((100% - (var(--iws-ts-per) - 1) * var(--iws-ts-gap)) / var(--iws-ts-per));
+		gap: var(--iws-ts-gap);
+		margin: 0;
+		padding: 0 0 6px;
+		list-style: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+
+	.iws-ts__slide {
+		display: flex;
+		margin: 0;
+		scroll-snap-align: start;
+	}
+
+	.iws-ts__card {
+		box-sizing: border-box;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		margin: 0;
+		padding: 28px;
+		border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		border-radius: 12px;
+		background: var(--wp--preset--color--white, #fff);
+		color: var(--wp--preset--color--bedrock, #373335);
+		text-align: left;
+
+		&.has-video {
+			padding-top: 12px;
+
+			.wp-block-iws-lite-video {
+				margin: 0 -16px 4px;
+			}
+
+			// The card already names the person; the play button's label
+			// still announces the video for screen readers.
+			.iws-video__cap {
+				display: none;
+			}
+		}
+	}
+
+	.iws-ts__result {
+		margin: 0;
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		font-size: 22px;
+		font-weight: 900;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	.iws-ts__quote {
+		flex: 1;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: 17px;
+		line-height: 1.6;
+
+		p {
+			margin: 0 0 0.8em;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	.iws-ts__who {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-top: 14px;
+		border-top: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+	}
+
+	.iws-ts__photo {
+		flex: none;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.iws-ts__name {
+		display: block;
+		font-style: normal;
+		font-weight: 700;
+	}
+
+	.iws-ts__role {
+		display: block;
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: 14px;
+	}
+
+	@media (max-width: 1024px) {
+		--iws-ts-per: 2;
+	}
+
+	@media (max-width: 640px) {
+		--iws-ts-gap: 14px;
+
+		.iws-ts__track {
+			grid-auto-columns: 86%;
+		}
+
+		.iws-ts__card {
+			padding: 22px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.iws-ts__track {
+			scroll-behavior: auto;
+		}
+	}
+}

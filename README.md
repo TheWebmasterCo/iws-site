@@ -97,52 +97,15 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side. Styles: Bedrock, Champagne. Optional Course schema. |
 | `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–6 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
 | `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional Event schema. |
+| `iws/testimonial-slider` | Member stories from **Testimonials** (all, one program, or hand-picked), swipeable with arrows. Each story is a `<figure>` + `<blockquote>`; video stories use Lite Video. Native scroll-snap; the arrows only scroll the list, and are hidden until the script runs. No review schema (see below). |
 
-### Schema and semantics
+**Mega Nav** is not a custom block: it's the core Navigation block with the theme's **Mega** style (`theme/assets/css/blocks/navigation-mega.css`). Core already gives accessible dropdown buttons, Escape to close, and the mobile drawer with its focus trap. The style adds the mockup's dropdown panels with a description under each link, a right-hand drawer up to 1160px, and the member links inside the drawer (a submenu with the `iws-nav-member` class). A link to a program's page shows that Program's one-line description unless the menu item has its own (`plugin/inc/navigation.php`).
 
-Every block and template is written for search engines and AI tools as much as for people:
+### Content types
 
-- **Semantic HTML:** landmarks (`header`, labeled `nav`, `main`, `article`, `aside`, `footer`), one `h1`, ordered headings, real lists, `<time>` for dates. Single posts are an `<article>` with a visible author and date.
-- **Rank Math owns the site graph:** Organization, WebSite, WebPage, Article, BreadcrumbList and Person come from Rank Math. The theme and plugin never print a competing graph.
-- **Blocks add their own entities into that graph:** `plugin/inc/schema.php` reads the page's blocks before `<head>` is printed and asks each block's handler for schema.org nodes. With Rank Math active they join its graph (`rank_math/json_ld`) and point at its WebPage node; without it the plugin prints one JSON-LD script with the same nodes.
-- **Required properties or nothing:** a node is emitted only when it's complete, and the block's sidebar says what's missing.
+Entered once in wp-admin, reused by blocks. They live in the plugin (`plugin/inc/post-types.php`) so they survive a theme change, and have no public pages of their own.
 
-| Block | Schema it adds | Needs |
+| Type | Fields | Used by |
 |---|---|---|
-| Lite Video | `VideoObject` | Title and upload date (description and length recommended). Important: the player loads on click, so schema is the only way crawlers see the video |
-| Feature Split | `Course` + `Offer` (when set to "A course") | Name and description; price optional ("Free" at 0). Provider = Rank Math's Organization |
-| Countdown Ticket | `Event` (when set to "An event") | Name, start time (the deadline), and an online link or a venue |
-| FAQ, Episode Player, Book Card (later phases) | `FAQPage`, `PodcastEpisode`, `Book` | Added as each block is built |
-
-Review Badge deliberately adds no rating markup: Google treats ratings a business shows about itself as self-serving and ignores them for rich results. It does carry the required "Google Maps" text attribution, set in Roboto per Google's guidance (the one intentional exception to Lato-only).
-
-Google review lists and sliders come from the RichPlugins **Business Reviews Bundle** plugin (Business Profile connection, include/exclude curation). Its front end is jQuery-free and outputs no schema; turn on its "Load assets on demand" setting so its files load only on pages that use it.
-
-To add schema to a new block, add a handler to `iws_blocks_schema_handlers()` (or via the `iws_blocks_schema_handlers` filter) that takes the block's attributes and returns nodes.
-
-### Google reviews
-
-**Settings → IWS Reviews** takes a Google Cloud API key (with *Places API (New)* enabled, restricted to it) and the business's Place ID. The rating and count are fetched on save and then once a day by WP-Cron, and stored in an option. Pages only read the stored value, so Google is never called during a page view. If a refresh fails, the last good value stays and the error shows on the settings page.
-
-### Adding a block
-
-1. Create `plugin/src/<name>/` with `block.json`, `index.js`, `edit.js`, `render.php`, `style.scss` (and `view.js` if it needs front-end behavior).
-2. Use `"apiVersion": 3`, `"category": "iws"`, `"textdomain": "iws-blocks"` and `"render": "file:./render.php"`.
-3. Make it **dynamic**: `save` returns `null`, or `<InnerBlocks.Content />` when the block holds other blocks. That way, changing markup later never triggers "block contains unexpected content" errors on existing pages.
-4. Front-end behavior uses the **Interactivity API** (`viewScriptModule` + `"supports": { "interactivity": true }`). No jQuery, no libraries.
-5. Read brand values through CSS custom properties with fallbacks, e.g. `var(--wp--preset--color--gold, #bc9c22)`.
-6. If it's worth offering as a ready-made section, add a pattern in `plugin/patterns/` and register it in `iws-blocks.php`.
-7. `npm run build && npm run lint`.
-
-New blocks are picked up automatically through the generated `build/blocks-manifest.php`.
-
-## Content migration (planned)
-
-Start from a **clean install** and import only content from the legacy staging copy:
-
-- posts, the podcast post type, categories and tags, authors
-- the media those posts actually use
-- Yoast titles and meta descriptions (the 305 rewritten in October 2026)
-- the same permalinks, so no URLs change
-
-Pages are rebuilt from these blocks, not imported. Elementor and shortcode markup is stripped while converting posts to core blocks. The scripts will live in `bin/migrate/`.
+| Testimonial | Name (title), role or location, quote, result figure, photo (featured image), optional video URL, programs | Testimonial Slider |
+| Program | Name (title), one-line description, goal (Make / Keep / Invest / Team), price, program page, order | Mega Nav descriptions; later Link Group Card and Feature Split |

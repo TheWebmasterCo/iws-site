@@ -1,0 +1,240 @@
+/**
+ * Navigation: "Mega" style (Mega Nav).
+ *
+ * Core Navigation does the behaviour: real buttons with aria-expanded for the
+ * dropdowns, Escape to close, and the mobile drawer with its focus trap. This
+ * file only gives it the mockup's look: white dropdown panels with a gold top
+ * edge and a description under each link, and a right-hand drawer below 1160px.
+ * Loaded only on pages that have a Navigation block.
+ */
+
+/* Top level. */
+.wp-block-navigation.is-style-mega .wp-block-navigation__container {
+	gap: 2px;
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	padding: 12px 15px;
+	border-radius: 3px;
+	color: var(--wp--preset--color--on-dark, #e9e4de);
+	font-size: 16.5px;
+	font-weight: 700;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .wp-block-navigation-item.has-child {
+	gap: 0;
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:hover,
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .wp-block-navigation-item > [aria-expanded="true"] {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--wp--preset--color--white, #fff);
+}
+
+/* "The Big Table" is the destination: Champagne, as in the mockup. */
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .is-destination > .wp-block-navigation-item__content,
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__container > .is-destination > .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--champagne, #f1daa8);
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__submenu-icon {
+	margin-left: -8px;
+	margin-right: 4px;
+	opacity: 0.7;
+}
+
+/* Dropdown panel. */
+.wp-block-navigation.is-style-mega .wp-block-navigation__submenu-container {
+	gap: 2px;
+	min-width: 280px !important;
+	padding: 10px;
+	border: 0;
+	border-top: 3px solid var(--wp--preset--color--gold, #bc9c22);
+	border-radius: 3px;
+	background: var(--wp--preset--color--white, #fff) !important;
+	color: var(--wp--preset--color--bedrock, #373335) !important;
+	box-shadow: 0 18px 40px rgba(43, 40, 41, 0.25);
+}
+
+.wp-block-navigation.is-style-mega .has-child .wp-block-navigation__submenu-container {
+	top: calc(100% + 6px);
+}
+
+/* Hover gap bridge so the panel doesn't close on the way down. */
+.wp-block-navigation.is-style-mega .has-child .wp-block-navigation__submenu-container::after {
+	content: "";
+	position: absolute;
+	inset: -9px 0 auto;
+	height: 9px;
+}
+
+.wp-block-navigation.is-style-mega .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1px;
+	padding: 10px 12px;
+	border-radius: 3px;
+	color: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
+.wp-block-navigation.is-style-mega .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible {
+	background: var(--wp--preset--color--cream, #f7f2e6);
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation-item__description {
+	display: block;
+	color: var(--wp--preset--color--muted, #5f5a57);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* Last menus open toward the left so they stay on screen. */
+.wp-block-navigation.is-style-mega .wp-block-navigation__container > .has-child:nth-last-child(-n+2) > .wp-block-navigation__submenu-container {
+	right: 0;
+	left: auto;
+}
+
+/* Member links: utility bar on desktop, inside the drawer on mobile. */
+.wp-block-navigation.is-style-mega .iws-nav-member {
+	display: none;
+}
+
+/*
+ * Drawer. Core switches to it below 600px; five menus, the logo and the quiz
+ * button need 1160px, so the drawer is used up to there.
+ */
+@media (min-width: 600px) and (max-width: 1160px) {
+
+	.wp-block-navigation.is-style-mega .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.wp-block-navigation.is-style-mega .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__responsive-container-open {
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 14px;
+	border: 1.5px solid rgba(255, 255, 255, 0.35);
+	border-radius: 3px;
+	color: var(--wp--preset--color--white, #fff);
+}
+
+.wp-block-navigation.is-style-mega .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	left: auto;
+	width: min(360px, 88vw);
+	padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 24px;
+	box-shadow: -20px 0 40px rgba(0, 0, 0, 0.35), 0 0 0 100vmax rgba(26, 24, 25, 0.55);
+	animation: iws-drawer 0.25s ease-out;
+}
+
+@keyframes iws-drawer {
+
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-navigation.is-style-mega .wp-block-navigation__responsive-container.is-menu-open {
+		animation: none;
+	}
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__responsive-container-content {
+	align-items: stretch !important;
+	padding-top: 64px !important;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation-item {
+	align-items: flex-start !important;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > [aria-expanded="true"] {
+	background: transparent;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__container {
+	align-items: stretch !important;
+	gap: 0 !important;
+	width: 100%;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
+	align-items: stretch !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	padding: 14px 6px;
+	font-size: 17px;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__submenu-container {
+	min-width: 0 !important;
+	padding: 0 0 10px 12px !important;
+	border: 0;
+	background: transparent !important;
+	color: var(--wp--preset--color--on-dark, #e9e4de) !important;
+	box-shadow: none;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 9px 0;
+	font-size: 15px;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+	background: transparent;
+	color: var(--wp--preset--color--champagne, #f1daa8);
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation-item__description {
+	color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .iws-nav-member {
+	display: flex;
+	margin-top: 22px;
+	padding: 16px;
+	border: 1px solid rgba(241, 218, 168, 0.2) !important;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .iws-nav-member > .wp-block-navigation-item__content {
+	padding: 0 0 6px !important;
+	color: var(--wp--preset--color--gold, #bc9c22) !important;
+	font-size: 11px !important;
+	font-weight: 900;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .wp-block-navigation__responsive-container-close {
+	top: 0;
+	right: 0;
+	padding: 8px;
+	border: 1.5px solid rgba(255, 255, 255, 0.35);
+	border-radius: 3px;
+}
+
+.wp-block-navigation.is-style-mega .is-menu-open .iws-nav-member .wp-block-navigation__submenu-container {
+	padding: 0 !important;
+	border: 0 !important;
+}
