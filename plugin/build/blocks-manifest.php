@@ -1074,5 +1074,72 @@ return array(
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
+	),
+	'testimonial-slider' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/testimonial-slider',
+		'version' => '0.1.0',
+		'title' => 'Testimonial Slider',
+		'category' => 'iws',
+		'icon' => 'format-quote',
+		'description' => 'Member stories with their results, swipeable with arrows. Text and video stories come from Testimonials in the admin menu.',
+		'keywords' => array(
+			'testimonial',
+			'review',
+			'story',
+			'quote',
+			'carousel',
+			'slider'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'source' => array(
+				'type' => 'string',
+				'enum' => array(
+					'all',
+					'program',
+					'picked'
+				),
+				'default' => 'all'
+			),
+			'program' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'ids' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'number'
+				),
+				'default' => array(
+					
+				)
+			),
+			'max' => array(
+				'type' => 'number',
+				'default' => 6
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => 'Member stories'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'interactivity' => true,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
 	)
 );

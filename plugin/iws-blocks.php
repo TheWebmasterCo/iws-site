@@ -23,6 +23,8 @@ define( 'IWS_BLOCKS_DIR', __DIR__ );
 require_once IWS_BLOCKS_DIR . '/inc/video.php';
 require_once IWS_BLOCKS_DIR . '/inc/google-reviews.php';
 require_once IWS_BLOCKS_DIR . '/inc/schema.php';
+require_once IWS_BLOCKS_DIR . '/inc/post-types.php';
+require_once IWS_BLOCKS_DIR . '/inc/navigation.php';
 
 /**
  * Stop scheduled jobs when the plugin is turned off.

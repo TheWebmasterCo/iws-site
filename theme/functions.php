@@ -61,3 +61,27 @@ function iws_theme_register_pattern_category() {
 	);
 }
 add_action( 'init', 'iws_theme_register_pattern_category' );
+
+/**
+ * Mega Nav: the "Mega" style for the core Navigation block. Its CSS loads only
+ * on pages that render a Navigation block.
+ */
+function iws_theme_register_mega_nav() {
+	register_block_style(
+		'core/navigation',
+		array(
+			'name'  => 'mega',
+			'label' => __( 'Mega', 'iws' ),
+		)
+	);
+	wp_enqueue_block_style(
+		'core/navigation',
+		array(
+			'handle' => 'iws-navigation-mega',
+			'src'    => get_theme_file_uri( 'assets/css/blocks/navigation-mega.css' ),
+			'path'   => get_theme_file_path( 'assets/css/blocks/navigation-mega.css' ),
+			'ver'    => IWS_THEME_VERSION,
+		)
+	);
+}
+add_action( 'init', 'iws_theme_register_mega_nav' );
