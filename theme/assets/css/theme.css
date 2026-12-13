@@ -68,11 +68,12 @@ html {
 	margin-block-start: 0;
 }
 
-/* A column that stays in view beside long copy (Meet Loral media). Same offset
-   as the CTA Card's sticky option; static on phones, where columns stack. */
+/* Group style "Stays in view": stays put beside long copy (Meet Loral media).
+   Same offset as the CTA Card's sticky option; static on phones, where columns
+   stack. Its column must not be top-aligned, or there is no room to stick. */
 @media (min-width: 782px) {
 
-	.iws-sticky {
+	.wp-block-group.is-style-sticky {
 		position: sticky;
 		top: calc(var(--wp-admin--admin-bar--height, 0px) + 110px);
 	}
@@ -143,13 +144,11 @@ html {
 
 /*
  * Fixed sizes from the approved homepage mockup that sit between the theme's
- * presets. Set here rather than as block font sizes, which WordPress would make
- * fluid and shrink on phones (the mockup keeps them on every screen).
+ * presets. Set here rather than as custom block font sizes, which WordPress
+ * would make fluid and shrink on phones (the mockup keeps them on every
+ * screen).
+ * Body copy at 18px uses the "Reading" font size preset.
  */
-.iws-text-lg {
-	font-size: 18px;
-}
-
 .is-style-signature {
 	font-size: 26px;
 }
@@ -158,7 +157,16 @@ html {
 	font-size: 22px;
 }
 
-/* Latest content pattern: row heading with a "see all" link, then cards. */
+/* Paragraph style "Highlight" on dark sections: a soft champagne tint. */
+:is(
+	.has-bedrock-background-color,
+	.has-bedrock-deep-background-color
+) .is-style-highlight {
+	background-color: rgb(241 218 168 / 10%);
+}
+
+/* Latest content pattern: row heading with a "see all" link, then cards in the
+   Post Template style "Media cards" (a paragraph in a card is its label). */
 .iws-latest-row__head {
 	padding-bottom: 12px;
 	border-bottom: 1px solid var(--wp--preset--color--sandstone);
@@ -183,31 +191,31 @@ html {
 	white-space: nowrap;
 }
 
-.iws-media-cards > li {
+.is-style-media-cards > li {
 	display: grid;
 	gap: 10px;
 	align-content: start;
 }
 
-.iws-media-cards > li > * {
+.is-style-media-cards > li > * {
 	margin: 0;
 }
 
-.iws-media-cards .wp-block-post-featured-image {
+.is-style-media-cards .wp-block-post-featured-image {
 	overflow: hidden;
 	background: var(--wp--preset--color--parchment);
 	box-shadow: 0 10px 24px rgb(55 51 53 / 12%);
 }
 
-.iws-media-cards .wp-block-post-featured-image img {
+.is-style-media-cards .wp-block-post-featured-image img {
 	transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.iws-media-cards > li:hover .wp-block-post-featured-image img {
+.is-style-media-cards > li:hover .wp-block-post-featured-image img {
 	transform: scale(1.04);
 }
 
-.iws-media-cards__meta {
+.is-style-media-cards > li > p {
 	margin-top: 4px;
 	font-size: 11px;
 	font-weight: 900;
@@ -216,23 +224,33 @@ html {
 	color: var(--wp--preset--color--gold-ink);
 }
 
-.iws-media-cards__title {
+.is-style-media-cards .wp-block-post-title {
 	font-size: 18px;
 	line-height: 1.3;
 	text-wrap: balance;
 }
 
-.iws-media-cards__title a {
+.is-style-media-cards .wp-block-post-title a {
 	text-decoration: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.iws-media-cards .wp-block-post-featured-image img {
+	.is-style-media-cards .wp-block-post-featured-image img {
 		transition: none;
 	}
 
-	.iws-media-cards > li:hover .wp-block-post-featured-image img {
+	.is-style-media-cards > li:hover .wp-block-post-featured-image img {
 		transform: none;
 	}
+}
+
+/* Paragraph style "Badge": a gold label that fits its text. */
+.is-style-badge {
+	width: fit-content;
+}
+
+/* Countdown Ticket notches cut to the Champagne Glow gradient behind them. */
+.has-champagne-glow-gradient-background {
+	--iws-ticket-notch: #eed8a4;
 }

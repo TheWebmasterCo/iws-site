@@ -40,12 +40,12 @@
 		<!-- /wp:group -->
 		<!-- wp:query {"queryId":21,"query":{"perPage":3,"pages":0,"offset":0,"postType":"podcast","order":"desc","orderBy":"date","inherit":false},"className":"iws-latest-row__query"} -->
 		<div class="wp-block-query iws-latest-row__query">
-			<!-- wp:post-template {"className":"iws-media-cards","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+			<!-- wp:post-template {"className":"is-style-media-cards","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large","style":{"border":{"radius":"10px"}}} /-->
-				<!-- wp:paragraph {"className":"iws-media-cards__meta"} -->
-				<p class="iws-media-cards__meta"><?php esc_html_e( 'Listen · Ask Loral', 'iws' ); ?></p>
+				<!-- wp:paragraph -->
+				<p><?php esc_html_e( 'Listen · Ask Loral', 'iws' ); ?></p>
 				<!-- /wp:paragraph -->
-				<!-- wp:post-title {"level":4,"isLink":true,"className":"iws-media-cards__title"} /-->
+				<!-- wp:post-title {"level":4,"isLink":true} /-->
 			<!-- /wp:post-template -->
 			<!-- wp:query-no-results -->
 				<!-- wp:paragraph -->
@@ -71,12 +71,12 @@
 		<!-- /wp:group -->
 		<!-- wp:query {"queryId":22,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"},"className":"iws-latest-row__query"} -->
 		<div class="wp-block-query iws-latest-row__query">
-			<!-- wp:post-template {"className":"iws-media-cards","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+			<!-- wp:post-template {"className":"is-style-media-cards","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large","style":{"border":{"radius":"10px"}}} /-->
-				<!-- wp:paragraph {"className":"iws-media-cards__meta"} -->
-				<p class="iws-media-cards__meta"><?php esc_html_e( 'Article', 'iws' ); ?></p>
+				<!-- wp:paragraph -->
+				<p><?php esc_html_e( 'Article', 'iws' ); ?></p>
 				<!-- /wp:paragraph -->
-				<!-- wp:post-title {"level":4,"isLink":true,"className":"iws-media-cards__title"} /-->
+				<!-- wp:post-title {"level":4,"isLink":true} /-->
 			<!-- /wp:post-template -->
 		</div>
 		<!-- /wp:query -->

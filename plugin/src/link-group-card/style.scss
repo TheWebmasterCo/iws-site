@@ -48,14 +48,52 @@
 		text-underline-offset: 3px;
 	}
 
+	// Card (default): as in the homepage mockup, each link sits in its own
+	// cream box inside a white card.
 	&.is-style-card,
 	&:not([class*="is-style-"]) {
-		padding: 24px;
-		border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		display: grid;
+		align-content: start;
+		gap: 12px;
+		padding: 22px;
+		border: 1px solid var(--wp--preset--color--sandstone, #d1c39e);
 		border-radius: var(--wp--custom--radius--card, 10px);
 
 		&:not(.has-background) {
 			background: var(--wp--preset--color--white, #fff);
+		}
+
+		.iws-links__heading {
+			margin: 0;
+			font-weight: 900;
+			letter-spacing: 0.18em;
+		}
+
+		.iws-links__list {
+			gap: 12px;
+		}
+
+		.iws-links__item + .iws-links__item {
+			border-top: 0;
+		}
+
+		.iws-links__a {
+			padding: 12px 14px;
+			border-radius: var(--wp--custom--radius--base, 6px);
+			background: var(--wp--preset--color--cream, #f7f2e6);
+			transition: background-color 0.2s;
+		}
+
+		a.iws-links__a:hover,
+		a.iws-links__a:focus-visible {
+			background: var(--wp--preset--color--parchment, #ece3ce);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.iws-links__a {
+			transition: none;
 		}
 	}
 }

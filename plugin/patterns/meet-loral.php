@@ -33,8 +33,8 @@ $iws_stat_3       = array(
 	<div class="wp-block-columns">
 		<!-- wp:column {"width":"45%"} -->
 		<div class="wp-block-column" style="flex-basis:45%">
-			<!-- wp:group {"className":"iws-sticky","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group iws-sticky">
+			<!-- wp:group {"className":"is-style-sticky","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"default"}} -->
+			<div class="wp-block-group is-style-sticky">
 				<!-- wp:group {"backgroundColor":"parchment","style":{"border":{"radius":"10px"}},"layout":{"type":"default"}} -->
 				<div class="wp-block-group has-parchment-background-color has-background" style="border-radius:10px">
 					<!-- wp:image {"aspectRatio":"10/11","scale":"contain","style":{"border":{"radius":"10px"}}} -->
@@ -47,8 +47,8 @@ $iws_stat_3       = array(
 			<!-- /wp:group -->
 		</div>
 		<!-- /wp:column -->
-		<!-- wp:column {"width":"55%","className":"iws-text-lg"} -->
-		<div class="wp-block-column iws-text-lg" style="flex-basis:55%">
+		<!-- wp:column {"width":"55%","fontSize":"reading"} -->
+		<div class="wp-block-column has-reading-font-size" style="flex-basis:55%">
 			<!-- wp:heading {"className":"is-style-eyebrow"} -->
 			<h2 class="wp-block-heading is-style-eyebrow"><?php esc_html_e( 'Meet Loral Langemeier', 'iws-blocks' ); ?></h2>
 			<!-- /wp:heading -->

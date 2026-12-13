@@ -65,8 +65,8 @@ $iws_stat_3 = array(
 				<!-- wp:iws/stat <?php echo iws_blocks_attrs( $iws_stat_3 ); ?> /-->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:paragraph {"className":"iws-cta-card__note"} -->
-			<p class="iws-cta-card__note"><?php echo wp_kses_post( __( 'Your quiz comes with <strong>a free 1:1 call</strong>. This way you can review your results with our team and begin building your wealth plan together.', 'iws-blocks' ) ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-highlight"} -->
+			<p class="is-style-highlight"><?php echo wp_kses_post( __( 'Your quiz comes with <strong>a free 1:1 call</strong>. This way you can review your results with our team and begin building your wealth plan together.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">

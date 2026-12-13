@@ -23,12 +23,19 @@
 		},
 		"deadline": { "type": "string", "default": "" },
 		"closedText": { "type": "string", "default": "Applications closed" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkNewTab": { "type": "boolean", "default": false },
 		"kind": { "type": "string", "default": "deadline", "enum": [ "deadline", "event" ] },
 		"eventName": { "type": "string", "default": "" },
 		"eventDescription": { "type": "string", "default": "" },
 		"eventOnlineUrl": { "type": "string", "default": "" },
 		"eventPlace": { "type": "string", "default": "" }
 	},
+	"styles": [
+		{ "name": "dark", "label": "Bedrock", "isDefault": true },
+		{ "name": "light", "label": "Light with stub" }
+	],
 	"supports": {
 		"html": false,
 		"anchor": true,

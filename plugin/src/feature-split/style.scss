@@ -97,15 +97,25 @@
 			color: var(--wp--preset--color--white, #fff);
 		}
 
-		.is-style-eyebrow,
+		.is-style-eyebrow {
+			color: var(--wp--preset--color--gold, #bc9c22);
+		}
+
+		// Stamp as in the homepage mockup: gold value, muted labels.
 		.iws-split__top,
 		.iws-split__bottom {
+			color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+			font-size: 13px;
+		}
+
+		.iws-split__value {
 			color: var(--wp--preset--color--gold, #bc9c22);
+			font-size: clamp(40px, 5vw, 60px);
 		}
 
 		.iws-split__stamp {
 			border-left: 1px dashed rgba(241, 218, 168, 0.25);
-			background: var(--wp--preset--color--bedrock-deep, #2b2829);
+			background: linear-gradient(160deg, #4a4547, var(--wp--preset--color--bedrock-deep, #2b2829));
 			color: var(--wp--preset--color--white, #fff);
 		}
 	}

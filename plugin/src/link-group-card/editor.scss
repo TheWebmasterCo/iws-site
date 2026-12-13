@@ -7,6 +7,12 @@
 		gap: 8px;
 	}
 
+	// The link fills the row beside its tools, as it fills the card on the page.
+	.iws-links__a {
+		flex: 1;
+		min-width: 0;
+	}
+
 	.iws-links__tools {
 		display: flex;
 		flex: none;

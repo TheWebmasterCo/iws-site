@@ -11,6 +11,7 @@ import {
 	SelectControl,
 	TextareaControl,
 	TextControl,
+	ToggleControl,
 } from '@wordpress/components';
 
 function daysLeft( deadline ) {
@@ -29,6 +30,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		facts,
 		deadline,
 		closedText,
+		linkText,
+		linkUrl,
+		linkNewTab,
 		kind,
 		eventName,
 		eventDescription,
@@ -72,6 +76,42 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ closedText }
 						onChange={ ( next ) =>
 							setAttributes( { closedText: next } )
+						}
+					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Link', 'iws-blocks' ) }
+					initialOpen={ false }
+				>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Link text', 'iws-blocks' ) }
+						help={ __(
+							'Optional last line, e.g. "Full details and FAQ". Shown only with a link address.',
+							'iws-blocks'
+						) }
+						value={ linkText }
+						onChange={ ( next ) =>
+							setAttributes( { linkText: next } )
+						}
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						type="url"
+						label={ __( 'Link address', 'iws-blocks' ) }
+						value={ linkUrl }
+						onChange={ ( next ) =>
+							setAttributes( { linkUrl: next } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Open in new tab', 'iws-blocks' ) }
+						checked={ linkNewTab }
+						onChange={ ( next ) =>
+							setAttributes( { linkNewTab: next } )
 						}
 					/>
 				</PanelBody>
@@ -210,32 +250,36 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...blockProps }>
 				<div className="iws-ticket__main">
-					<RichText
-						tagName="p"
-						className="iws-ticket__eyebrow"
-						value={ eyebrow }
-						onChange={ ( v ) => setAttributes( { eyebrow: v } ) }
-						placeholder={ __( 'Label', 'iws-blocks' ) }
-						allowedFormats={ [] }
-					/>
-					<RichText
-						tagName="p"
-						className="iws-ticket__amount"
-						value={ amount }
-						onChange={ ( v ) => setAttributes( { amount: v } ) }
-						placeholder="$1,000"
-						allowedFormats={ [] }
-					/>
-					<RichText
-						tagName="p"
-						className="iws-ticket__amount-label"
-						value={ amountLabel }
-						onChange={ ( v ) =>
-							setAttributes( { amountLabel: v } )
-						}
-						placeholder={ __( 'What it is', 'iws-blocks' ) }
-						allowedFormats={ [] }
-					/>
+					<div className="iws-ticket__top">
+						<RichText
+							tagName="p"
+							className="iws-ticket__eyebrow"
+							value={ eyebrow }
+							onChange={ ( v ) =>
+								setAttributes( { eyebrow: v } )
+							}
+							placeholder={ __( 'Label', 'iws-blocks' ) }
+							allowedFormats={ [] }
+						/>
+						<RichText
+							tagName="p"
+							className="iws-ticket__amount"
+							value={ amount }
+							onChange={ ( v ) => setAttributes( { amount: v } ) }
+							placeholder="$1,000"
+							allowedFormats={ [] }
+						/>
+						<RichText
+							tagName="p"
+							className="iws-ticket__amount-label"
+							value={ amountLabel }
+							onChange={ ( v ) =>
+								setAttributes( { amountLabel: v } )
+							}
+							placeholder={ __( 'What it is', 'iws-blocks' ) }
+							allowedFormats={ [] }
+						/>
+					</div>
 					{ facts.length > 0 && (
 						<dl className="iws-ticket__facts">
 							{ facts.map( ( f, i ) => (
@@ -257,7 +301,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						</strong>
 					) }
 					{ days > 0 && (
-						<>
+						<span className="iws-ticket__open">
 							<strong className="iws-ticket__days">
 								{ days }
 							</strong>
@@ -283,9 +327,14 @@ export default function Edit( { attributes, setAttributes } ) {
 									)
 								) }
 							</span>
-						</>
+						</span>
 					) }
 				</div>
+				{ linkText && (
+					<span className="iws-ticket__link">
+						{ linkText } <span aria-hidden="true">→</span>
+					</span>
+				) }
 			</div>
 		</>
 	);

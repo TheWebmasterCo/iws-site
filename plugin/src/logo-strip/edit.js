@@ -8,6 +8,7 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import { Button, PanelBody, ToggleControl } from '@wordpress/components';
+import { chevronDown, chevronUp, gallery } from '@wordpress/icons';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { label, logos, monochrome } = attributes;
@@ -52,14 +53,14 @@ export default function Edit( { attributes, setAttributes } ) {
 							<img src={ logo.url } alt="" />
 							<Button
 								size="small"
-								icon="arrow-up-alt2"
+								icon={ chevronUp }
 								label={ __( 'Move up', 'iws-blocks' ) }
 								disabled={ i === 0 }
 								onClick={ () => move( i, -1 ) }
 							/>
 							<Button
 								size="small"
-								icon="arrow-down-alt2"
+								icon={ chevronDown }
 								label={ __( 'Move down', 'iws-blocks' ) }
 								disabled={ i === logos.length - 1 }
 								onClick={ () => move( i, 1 ) }
@@ -106,7 +107,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</ul>
 				) : (
 					<MediaPlaceholder
-						icon="images-alt2"
+						icon={ gallery }
 						labels={ {
 							title: __( 'Logos', 'iws-blocks' ),
 							instructions: __(

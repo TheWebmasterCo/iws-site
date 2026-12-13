@@ -45,8 +45,8 @@ $iws_pill_rail_1  = array(
 		<!-- /wp:column -->
 		<!-- wp:column {"verticalAlignment":"bottom"} -->
 		<div class="wp-block-column is-vertically-aligned-bottom">
-			<!-- wp:paragraph {"className":"iws-text-lg"} -->
-			<p class="iws-text-lg"><?php echo wp_kses_post( __( 'When you\'re part of The Big Table, you sit alongside <strong>a global community of business owners</strong> investing in real estate, cannabis, oil and gas, storage units, cryptocurrency, and more. They share deals, as well as the numbers and strategies behind them.', 'iws-blocks' ) ); ?></p>
+			<!-- wp:paragraph {"fontSize":"reading"} -->
+			<p class="has-reading-font-size"><?php echo wp_kses_post( __( 'When you\'re part of The Big Table, you sit alongside <strong>a global community of business owners</strong> investing in real estate, cannabis, oil and gas, storage units, cryptocurrency, and more. They share deals, as well as the numbers and strategies behind them.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

@@ -66,19 +66,17 @@
 		gap: 10px;
 	}
 
-	// A highlighted line, such as "Your quiz comes with a free 1:1 call".
-	.iws-cta-card__note {
-		padding: 12px 14px;
-		border-radius: var(--wp--custom--radius--base, 6px);
+	// A paragraph in the theme's "Highlight" style, such as "Your quiz comes with
+	// a free 1:1 call". The theme sets its shape; on the dark card it is tinted.
+	.is-style-highlight {
 		background: rgba(241, 218, 168, 0.1);
-		font-size: 15px;
 
 		strong {
 			color: var(--wp--preset--color--champagne, #f1daa8);
 		}
 	}
 
-	&:is(.is-style-light, .is-style-champagne) .iws-cta-card__note {
+	&:is(.is-style-light, .is-style-champagne) .is-style-highlight {
 		background: var(--wp--preset--color--cream, #f7f2e6);
 
 		strong {

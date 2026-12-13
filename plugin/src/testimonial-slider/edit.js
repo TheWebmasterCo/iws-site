@@ -12,13 +12,14 @@ import {
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import ServerSideRender from '@wordpress/server-side-render';
+import { quote } from '@wordpress/icons';
 
 const QUERY = { per_page: 100, status: 'publish', _fields: 'id,title' };
 
 function Empty() {
 	return (
 		<Placeholder
-			icon="format-quote"
+			icon={ quote }
 			label={ __( 'Testimonial Slider', 'iws-blocks' ) }
 			instructions={ __(
 				'No stories match yet. Add them under Testimonials in the admin menu, or change the source in the block settings.',

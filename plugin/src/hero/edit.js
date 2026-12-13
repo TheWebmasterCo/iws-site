@@ -11,6 +11,7 @@ import {
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
 import { Button, PanelBody, ToggleControl } from '@wordpress/components';
+import { image } from '@wordpress/icons';
 
 // Starting content mirrors the homepage mockup; editors can change or add blocks.
 const TEMPLATE = [
@@ -180,7 +181,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							/>
 						) : (
 							<MediaPlaceholder
-								icon="format-image"
+								icon={ image }
 								labels={ {
 									title: __( 'Portrait', 'iws-blocks' ),
 									instructions: __(

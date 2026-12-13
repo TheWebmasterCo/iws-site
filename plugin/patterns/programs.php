@@ -73,8 +73,8 @@ $iws_link_group_card_3 = array(
 	<!-- /wp:columns -->
 
 	<!-- wp:iws/feature-split <?php echo iws_blocks_attrs( $iws_feature_split_1 ); ?> -->
-	<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-	<p class="is-style-eyebrow"><?php esc_html_e( 'Free · Start here', 'iws-blocks' ); ?></p>
+	<!-- wp:paragraph {"className":"is-style-badge"} -->
+	<p class="is-style-badge"><?php esc_html_e( 'Free · Start here', 'iws-blocks' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:heading {"level":3} -->
 	<h3 class="wp-block-heading"><?php esc_html_e( 'The Millionaire Intensive', 'iws-blocks' ); ?></h3>

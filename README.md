@@ -77,8 +77,13 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
   - **Cream `#F7F2E6`**: a softer warm surface between White and Parchment for alternating sections. Parchment stays the default warm surface.
 - **Type:** Lato only (300 / 400 / 400 italic / 700 / 900), self-hosted from `theme/assets/fonts/lato`. Run `npm run fonts` to refresh it.
 - **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color.
-- **Block styles** (in `theme/styles/blocks/`): section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card* for groups; *Eyebrow* for paragraphs and headings (a section whose visible title is a small label, such as Meet Loral, still gets its H2); *Lead*, *Pull* (gold rule, bold) and *Signature* for paragraphs; *Red* for buttons.
-- **Fixed sizes from the homepage mockup** that sit between presets (`.iws-text-lg` 18px reading text, Signature 26px, latest-content row headings 22px) live in `theme.css`, because WordPress makes block font sizes fluid and would shrink them on phones.
+- **Block styles** (picked in the block's Styles panel; no class names to remember):
+  - Groups: section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card*; *Stays in view* (sticks beside long copy on desktop, such as Meet Loral's portrait; its column must not be top-aligned).
+  - Paragraphs: *Eyebrow* (also for headings: a section whose visible title is a small label, such as Meet Loral, still gets its H2), *Lead*, *Pull* (gold rule, bold), *Signature*, *Badge* (gold label such as "Free · Start here"), *Highlight* (a soft box for one key line; tinted on dark sections and cards).
+  - Buttons: *Red*. Post Template (inside a Query Loop): *Media cards* (image, label paragraph, title).
+  - Variations live in `theme/styles/blocks/`; the two that need more than a variation can express (Stays in view, Media cards) are registered in `functions.php` with their CSS in `theme.css`.
+- **Font sizes:** the presets include **Reading (18px)** for the mockup's larger body copy; like the small sizes it stays fixed on phones. Signature (26px) and the latest-content row headings (22px) are set in `theme.css`, because WordPress makes custom block font sizes fluid and would shrink them.
+- **Patterns:** every section is in one inserter group, **IWS Sections** (theme and plugin patterns together); whole pages, such as the homepage, are in **IWS Pages**.
 - **Templates:** use **Builder (full width, no title)** for pages assembled from sections; the normal Page template is for text pages.
 
 ## Blocks
@@ -94,10 +99,10 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
-| `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card, Plain. |
-| `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side. Styles: Bedrock, Champagne. Optional Course schema. |
+| `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |
+| `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side (Bedrock style: large gold price). Styles: Bedrock, Champagne. Optional Course schema. |
 | `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–6 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
-| `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional Event schema. |
+| `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional "more details" link at the bottom. Styles: Bedrock (the homepage design: notched, gold amount), Light with stub. The notches take the color of the section behind them (`--iws-ticket-notch`; set for Champagne Glow). Optional Event schema. |
 | `iws/testimonial-slider` | Member stories from **Testimonials** (all, one program, or hand-picked), swipeable with arrows. Each story is a `<figure>` + `<blockquote>`; video stories use Lite Video. Native scroll-snap; the arrows only scroll the list, and are hidden until the script runs. No review schema (see below). |
 
 **Mega Nav** is not a custom block: it's the core Navigation block with the theme's **Mega** style (`theme/assets/css/blocks/navigation-mega.css`). Core already gives accessible dropdown buttons, Escape to close, and the mobile drawer with its focus trap. The style adds the mockup's dropdown panels with a description under each link, a right-hand drawer up to 1160px, and the member links inside the drawer (a submenu with the `iws-nav-member` class). A link to a program's page shows that Program's one-line description unless the menu item has its own (`plugin/inc/navigation.php`).

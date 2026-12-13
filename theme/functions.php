@@ -52,12 +52,17 @@ function iws_theme_preload_fonts() {
 add_action( 'wp_head', 'iws_theme_preload_fonts', 1 );
 
 /**
- * Pattern category for theme (core-block) patterns.
+ * Pattern category for theme (core-block) patterns. The IWS Blocks plugin puts
+ * its section patterns in the same group, so editors find every section in one
+ * place.
  */
 function iws_theme_register_pattern_category() {
 	register_block_pattern_category(
 		'iws-sections',
-		array( 'label' => __( 'IWS Sections', 'iws' ) )
+		array(
+			'label'       => __( 'IWS Sections', 'iws' ),
+			'description' => __( 'Ready-made page sections in the IWS brand.', 'iws' ),
+		)
 	);
 }
 add_action( 'init', 'iws_theme_register_pattern_category' );
@@ -85,6 +90,29 @@ function iws_theme_register_mega_nav() {
 	);
 }
 add_action( 'init', 'iws_theme_register_mega_nav' );
+
+/**
+ * Block styles that need CSS a style variation can't express (sticky
+ * positioning, card hover). Editors pick them in the block's Styles panel; the
+ * CSS is in assets/css/theme.css, which loads in the editor too.
+ */
+function iws_theme_register_block_styles() {
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'sticky',
+			'label' => __( 'Stays in view', 'iws' ),
+		)
+	);
+	register_block_style(
+		'core/post-template',
+		array(
+			'name'  => 'media-cards',
+			'label' => __( 'Media cards', 'iws' ),
+		)
+	);
+}
+add_action( 'init', 'iws_theme_register_block_styles' );
 
 /**
  * A Query Loop set to a post type that isn't registered (yet) shows no results.

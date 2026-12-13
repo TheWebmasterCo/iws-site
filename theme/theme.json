@@ -66,6 +66,7 @@
 				{ "slug": "x-small", "name": "Label", "size": "12px", "fluid": false },
 				{ "slug": "small", "name": "Small", "size": "15px", "fluid": false },
 				{ "slug": "medium", "name": "Body", "size": "17px", "fluid": false },
+				{ "slug": "reading", "name": "Reading", "size": "18px", "fluid": false },
 				{ "slug": "large", "name": "Lead", "size": "21px", "fluid": { "min": "18px", "max": "21px" } },
 				{ "slug": "x-large", "name": "Heading 3", "size": "30px", "fluid": { "min": "22px", "max": "30px" } },
 				{ "slug": "xx-large", "name": "Heading 2", "size": "42px", "fluid": { "min": "28px", "max": "42px" } },

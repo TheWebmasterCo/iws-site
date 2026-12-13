@@ -28,6 +28,9 @@ $iws_countdown_ticket_1 = array(
 		),
 	),
 	'deadline'    => '2027-01-15T23:59',
+	'linkText'    => __( 'Full details and FAQ at lorallangemeierscholarship.com', 'iws-blocks' ),
+	'linkUrl'     => 'https://lorallangemeierscholarship.com/',
+	'linkNewTab'  => true,
 	'closedText'  => __( 'Applications closed', 'iws-blocks' ),
 );
 ?>
@@ -46,8 +49,8 @@ $iws_countdown_ticket_1 = array(
 			<!-- wp:paragraph {"className":"is-style-lead","textColor":"gold-ink","style":{"typography":{"fontStyle":"italic","fontSize":"clamp(20px, 2.2vw, 26px)"}}} -->
 			<p class="is-style-lead has-gold-ink-color has-text-color" style="font-size:clamp(20px, 2.2vw, 26px);font-style:italic"><?php esc_html_e( 'Backing the next generation of entrepreneurs.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
-			<!-- wp:paragraph {"className":"iws-text-lg"} -->
-			<p class="iws-text-lg"><?php esc_html_e( 'More than just financial assistance, it\'s an investment in the entrepreneurial leaders of tomorrow. Each year the scholarship supports a US college student who shows entrepreneurial thinking and the drive to overcome financial barriers.', 'iws-blocks' ); ?></p>
+			<!-- wp:paragraph {"fontSize":"reading"} -->
+			<p class="has-reading-font-size"><?php esc_html_e( 'More than just financial assistance, it\'s an investment in the entrepreneurial leaders of tomorrow. Each year the scholarship supports a US college student who shows entrepreneurial thinking and the drive to overcome financial barriers.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:group {"style":{"spacing":{"blockGap":"14px 24px","margin":{"top":"6px"}}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
 			<div class="wp-block-group" style="margin-top:6px">
@@ -82,9 +85,6 @@ $iws_countdown_ticket_1 = array(
 		<!-- wp:column {"verticalAlignment":"center","style":{"spacing":{"blockGap":"14px"}}} -->
 		<div class="wp-block-column is-vertically-aligned-center">
 			<!-- wp:iws/countdown-ticket <?php echo iws_blocks_attrs( $iws_countdown_ticket_1 ); ?> /-->
-			<!-- wp:paragraph {"style":{"typography":{"fontSize":"14px","fontWeight":"700"}}} -->
-			<p style="font-size:14px;font-weight:700"><a href="https://lorallangemeierscholarship.com/" target="_blank" rel="noopener"><?php esc_html_e( 'Full details and FAQ at lorallangemeierscholarship.com', 'iws-blocks' ); ?> <span aria-hidden="true">→</span></a></p>
-			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
 	</div>

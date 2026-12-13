@@ -14,6 +14,13 @@ import {
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { useEntityRecords } from '@wordpress/core-data';
+import {
+	chevronDown,
+	chevronUp,
+	link as linkIcon,
+	plus,
+	trash,
+} from '@wordpress/icons';
 
 const GOALS = [
 	{ label: __( 'Typed links (set below)', 'iws-blocks' ), value: '' },
@@ -96,28 +103,28 @@ function LinkRow( { link, onChange, onRemove, onMove, isFirst, isLast } ) {
 				<Button
 					ref={ setAnchor }
 					size="small"
-					icon="admin-links"
+					icon={ linkIcon }
 					label={ link.url || __( 'Set link', 'iws-blocks' ) }
 					isPressed={ !! link.url }
 					onClick={ () => setEditing( ! editing ) }
 				/>
 				<Button
 					size="small"
-					icon="arrow-up-alt2"
+					icon={ chevronUp }
 					label={ __( 'Move up', 'iws-blocks' ) }
 					disabled={ isFirst }
 					onClick={ () => onMove( -1 ) }
 				/>
 				<Button
 					size="small"
-					icon="arrow-down-alt2"
+					icon={ chevronDown }
 					label={ __( 'Move down', 'iws-blocks' ) }
 					disabled={ isLast }
 					onClick={ () => onMove( 1 ) }
 				/>
 				<Button
 					size="small"
-					icon="trash"
+					icon={ trash }
 					label={ __( 'Remove', 'iws-blocks' ) }
 					onClick={ onRemove }
 				/>
@@ -270,7 +277,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<Button
 							variant="secondary"
 							size="small"
-							icon="plus"
+							icon={ plus }
 							onClick={ () =>
 								setAttributes( {
 									links: [

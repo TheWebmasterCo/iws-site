@@ -88,9 +88,21 @@ function iws_blocks_attrs( array $attrs ) {
  * reference blocks that might be missing.
  */
 function iws_blocks_register_patterns() {
+	// One "IWS Sections" group for every section pattern, shared with the theme's
+	// own patterns, plus "IWS Pages" for ready-made full pages.
 	register_block_pattern_category(
-		'iws-blocks',
-		array( 'label' => __( 'IWS Components', 'iws-blocks' ) )
+		'iws-sections',
+		array(
+			'label'       => __( 'IWS Sections', 'iws-blocks' ),
+			'description' => __( 'Ready-made page sections in the IWS brand.', 'iws-blocks' ),
+		)
+	);
+	register_block_pattern_category(
+		'iws-pages',
+		array(
+			'label'       => __( 'IWS Pages', 'iws-blocks' ),
+			'description' => __( 'Whole pages built from IWS sections.', 'iws-blocks' ),
+		)
 	);
 
 	$patterns = array(
@@ -100,6 +112,7 @@ function iws_blocks_register_patterns() {
 			'postTypes'     => array( 'page' ),
 			'blockTypes'    => array( 'core/post-content' ),
 			'viewportWidth' => 1400,
+			'categories'    => array( 'iws-pages' ),
 		),
 		'iws-blocks/hero-home'         => array(
 			'title'       => __( 'Homepage hero', 'iws-blocks' ),
@@ -155,11 +168,9 @@ function iws_blocks_register_patterns() {
 		register_block_pattern(
 			$slug,
 			array_merge(
+				array( 'categories' => array( 'iws-sections' ) ),
 				$args,
-				array(
-					'categories' => array( 'iws-blocks' ),
-					'filePath'   => $file,
-				)
+				array( 'filePath' => $file )
 			)
 		);
 	}
