@@ -17,7 +17,8 @@
 	},
 	"styles": [
 		{ "name": "inline", "label": "Inline", "isDefault": true },
-		{ "name": "chip", "label": "Chip" }
+		{ "name": "chip", "label": "Chip" },
+		{ "name": "tile", "label": "Tile (stats row)" }
 	],
 	"supports": {
 		"html": false,

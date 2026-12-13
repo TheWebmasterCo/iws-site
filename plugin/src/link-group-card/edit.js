@@ -13,6 +13,60 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
+import { useEntityRecords } from '@wordpress/core-data';
+
+const GOALS = [
+	{ label: __( 'Typed links (set below)', 'iws-blocks' ), value: '' },
+	{ label: __( 'Programs: Make money', 'iws-blocks' ), value: 'make' },
+	{ label: __( 'Programs: Keep money', 'iws-blocks' ), value: 'keep' },
+	{ label: __( 'Programs: Invest money', 'iws-blocks' ), value: 'invest' },
+	{ label: __( 'Programs: Do it with a team', 'iws-blocks' ), value: 'team' },
+];
+
+/**
+ * Programs with a goal, in their set order, with their page links: the same
+ * list render.php builds.
+ *
+ * @param {string} goal Goal slug, or '' for typed links.
+ * @return {{links: Object[], isResolving: boolean}} Links for the preview.
+ */
+function useProgramLinks( goal ) {
+	const { records: programs, isResolving } = useEntityRecords(
+		'postType',
+		'iws_program',
+		{
+			per_page: 100,
+			status: 'publish',
+			orderby: 'menu_order',
+			order: 'asc',
+			context: 'edit',
+		},
+		{ enabled: !! goal }
+	);
+	const matching = ( programs || [] ).filter(
+		( p ) => p.meta?.iws_goal === goal && p.meta?.iws_page
+	);
+	const { records: pages } = useEntityRecords(
+		'postType',
+		'page',
+		{
+			include: matching.map( ( p ) => p.meta.iws_page ),
+			status: 'publish',
+			per_page: 100,
+			_fields: 'id,link',
+		},
+		{ enabled: matching.length > 0 }
+	);
+	const links = matching
+		.map( ( p ) => ( {
+			label: p.title?.raw || p.title?.rendered || '',
+			description: p.meta.iws_summary || '',
+			url: ( pages || [] ).find( ( pg ) => pg.id === p.meta.iws_page )
+				?.link,
+		} ) )
+		.filter( ( l ) => l.url );
+	return { links, isResolving };
+}
 
 function LinkRow( { link, onChange, onRemove, onMove, isFirst, isLast } ) {
 	const [ editing, setEditing ] = useState( false );
@@ -96,8 +150,38 @@ function LinkRow( { link, onChange, onRemove, onMove, isFirst, isLast } ) {
 	);
 }
 
+function ProgramList( { links, isResolving } ) {
+	if ( ! links.length ) {
+		return (
+			<p className="iws-links__empty">
+				{ isResolving
+					? __( 'Loading programs…', 'iws-blocks' )
+					: __(
+							'No published programs with this goal and a program page yet. The card stays hidden on the site until there is one.',
+							'iws-blocks'
+						) }
+			</p>
+		);
+	}
+	return (
+		<ul className="iws-links__list">
+			{ links.map( ( link ) => (
+				<li className="iws-links__item" key={ link.url }>
+					<span className="iws-links__a">
+						<strong>{ link.label }</strong>
+						{ link.description && (
+							<small>{ link.description }</small>
+						) }
+					</span>
+				</li>
+			) ) }
+		</ul>
+	);
+}
+
 export default function Edit( { attributes, setAttributes } ) {
-	const { heading, headingLevel, links } = attributes;
+	const { heading, headingLevel, links, goal } = attributes;
+	const program = useProgramLinks( goal );
 	const blockProps = useBlockProps( { className: 'iws-links' } );
 	const TagName = `h${ headingLevel }`;
 
@@ -135,12 +219,26 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { headingLevel: Number( next ) } )
 						}
 					/>
-					<p>
-						{ __(
-							'Edit text directly in the card. Use the link icon on each row to set where it goes.',
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Links come from', 'iws-blocks' ) }
+						help={ __(
+							'Programs keeps names and descriptions in step with the Programs list (wp-admin → Programs): each program with this goal and a published page, in its set order.',
 							'iws-blocks'
 						) }
-					</p>
+						value={ goal }
+						options={ GOALS }
+						onChange={ ( next ) => setAttributes( { goal: next } ) }
+					/>
+					{ ! goal && (
+						<p>
+							{ __(
+								'Edit text directly in the card. Use the link icon on each row to set where it goes.',
+								'iws-blocks'
+							) }
+						</p>
+					) }
 				</PanelBody>
 			</InspectorControls>
 			<section { ...blockProps }>
@@ -152,34 +250,40 @@ export default function Edit( { attributes, setAttributes } ) {
 					placeholder={ __( 'Group name', 'iws-blocks' ) }
 					allowedFormats={ [] }
 				/>
-				<ul className="iws-links__list">
-					{ links.map( ( link, i ) => (
-						<LinkRow
-							key={ i }
-							link={ link }
-							onChange={ ( next ) => update( i, next ) }
-							onRemove={ () => remove( i ) }
-							onMove={ ( dir ) => move( i, dir ) }
-							isFirst={ i === 0 }
-							isLast={ i === links.length - 1 }
-						/>
-					) ) }
-				</ul>
-				<Button
-					variant="secondary"
-					size="small"
-					icon="plus"
-					onClick={ () =>
-						setAttributes( {
-							links: [
-								...links,
-								{ label: '', description: '', url: '' },
-							],
-						} )
-					}
-				>
-					{ __( 'Add link', 'iws-blocks' ) }
-				</Button>
+				{ goal ? (
+					<ProgramList { ...program } />
+				) : (
+					<>
+						<ul className="iws-links__list">
+							{ links.map( ( link, i ) => (
+								<LinkRow
+									key={ i }
+									link={ link }
+									onChange={ ( next ) => update( i, next ) }
+									onRemove={ () => remove( i ) }
+									onMove={ ( dir ) => move( i, dir ) }
+									isFirst={ i === 0 }
+									isLast={ i === links.length - 1 }
+								/>
+							) ) }
+						</ul>
+						<Button
+							variant="secondary"
+							size="small"
+							icon="plus"
+							onClick={ () =>
+								setAttributes( {
+									links: [
+										...links,
+										{ label: '', description: '', url: '' },
+									],
+								} )
+							}
+						>
+							{ __( 'Add link', 'iws-blocks' ) }
+						</Button>
+					</>
+				) }
 			</section>
 		</>
 	);

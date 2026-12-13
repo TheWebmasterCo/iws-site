@@ -3,6 +3,7 @@
 
 	.iws-team__stage {
 		position: relative;
+		width: 100%; // A definite width: otherwise min-height + aspect-ratio widen the stage past a narrow column.
 		max-width: 1000px;
 		aspect-ratio: 2.1 / 1;
 		min-height: 360px;

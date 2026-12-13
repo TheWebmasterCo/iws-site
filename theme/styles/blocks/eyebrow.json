@@ -3,7 +3,7 @@
 	"version": 3,
 	"title": "Eyebrow",
 	"slug": "eyebrow",
-	"blockTypes": [ "core/paragraph" ],
+	"blockTypes": [ "core/paragraph", "core/heading" ],
 	"styles": {
 		"color": { "text": "var:preset|color|gold-ink" },
 		"typography": { "fontSize": "var:preset|font-size|x-small", "fontWeight": "700", "letterSpacing": "0.2em", "textTransform": "uppercase", "lineHeight": "1.4" }

@@ -9,10 +9,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$iws_links = array_filter(
-	(array) ( $attributes['links'] ?? array() ),
-	fn( $l ) => ! empty( $l['label'] ) && ! empty( $l['url'] )
-);
+$iws_goal = (string) ( $attributes['goal'] ?? '' );
+if ( '' !== $iws_goal ) {
+	// Programs mode: every published Program with this goal, in their set order.
+	$iws_links = array();
+	foreach ( iws_blocks_get_programs() as $iws_program ) {
+		$iws_page = (int) get_post_meta( $iws_program->ID, 'iws_page', true );
+		if ( get_post_meta( $iws_program->ID, 'iws_goal', true ) !== $iws_goal || ! $iws_page || 'publish' !== get_post_status( $iws_page ) ) {
+			continue;
+		}
+		$iws_links[] = array(
+			'label'       => esc_html( get_the_title( $iws_program ) ),
+			'description' => esc_html( (string) get_post_meta( $iws_program->ID, 'iws_summary', true ) ),
+			'url'         => get_permalink( $iws_page ),
+		);
+	}
+} else {
+	$iws_links = array_filter(
+		(array) ( $attributes['links'] ?? array() ),
+		fn( $l ) => ! empty( $l['label'] ) && ! empty( $l['url'] )
+	);
+}
 if ( ! $iws_links ) {
 	return;
 }

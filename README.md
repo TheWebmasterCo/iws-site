@@ -77,7 +77,8 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
   - **Cream `#F7F2E6`**: a softer warm surface between White and Parchment for alternating sections. Parchment stays the default warm surface.
 - **Type:** Lato only (300 / 400 / 400 italic / 700 / 900), self-hosted from `theme/assets/fonts/lato`. Run `npm run fonts` to refresh it.
 - **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color.
-- **Block styles** (in `theme/styles/blocks/`): section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card* for groups; *Eyebrow* and *Lead* for paragraphs; *Red* for buttons.
+- **Block styles** (in `theme/styles/blocks/`): section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card* for groups; *Eyebrow* for paragraphs and headings (a section whose visible title is a small label, such as Meet Loral, still gets its H2); *Lead*, *Pull* (gold rule, bold) and *Signature* for paragraphs; *Red* for buttons.
+- **Fixed sizes from the homepage mockup** that sit between presets (`.iws-text-lg` 18px reading text, Signature 26px, latest-content row headings 22px) live in `theme.css`, because WordPress makes block font sizes fluid and would shrink them on phones.
 - **Templates:** use **Builder (full width, no title)** for pages assembled from sections; the normal Page template is for text pages.
 
 ## Blocks
@@ -87,13 +88,13 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/hero` | Copy column holds normal blocks (eyebrow, H1, lead, buttons). Portrait loads eagerly with high fetch priority because it is the page's largest image. Optional nameplate and background texture. |
 | `iws/stat` | A number plus a label. Styles: Tile, Underline, Chip (on dark). |
 | `iws/lite-video` | YouTube or Vimeo. Shows a poster and loads the player only on click (~220 bytes of JS, Interactivity API). Optional gold offset frame and corner chip. |
-| `iws/review-badge` | Google stars, rating and review count, linked to the reviews. Styles: Inline, Chip. Reads the daily-cached value (see below); falls back to the block's own values until Google is connected. |
+| `iws/review-badge` | Google stars, rating and review count, linked to the reviews. Styles: Inline, Chip, Tile (matches Stat tiles, for the stats row). Reads the daily-cached value (see below); falls back to the block's own values until Google is connected. |
 | `iws/logo-strip` | "As seen on" row. Logos are recolored to one tone; styles On light / On dark. |
 | `iws/tagged-callout` | Short statement with a label tag. Styles: Gold rule, Dark. Body is normal paragraph/list blocks. |
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
-| `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Styles: Card, Plain. |
+| `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card, Plain. |
 | `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side. Styles: Bedrock, Champagne. Optional Course schema. |
 | `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–6 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
 | `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional Event schema. |
@@ -108,4 +109,31 @@ Entered once in wp-admin, reused by blocks. They live in the plugin (`plugin/inc
 | Type | Fields | Used by |
 |---|---|---|
 | Testimonial | Name (title), role or location, quote, result figure, photo (featured image), optional video URL, programs | Testimonial Slider |
-| Program | Name (title), one-line description, goal (Make / Keep / Invest / Team), price, program page, order | Mega Nav descriptions; later Link Group Card and Feature Split |
+| Program | Name (title), one-line description, goal (Make / Keep / Invest / Team), price, program page, order | Mega Nav descriptions, Link Group Card (Programs mode); later Feature Split |
+
+## Homepage
+
+The homepage is built from section patterns, in the approved mockup's order (October 2026 mockup, `integratedwealthsystems.com/externals/iws/design/`). Each section is also its own pattern, so it can go on other pages.
+
+| Section | Pattern | Anchor |
+|---|---|---|
+| Hero (quiz button, Google rating chip, portrait) | `iws-blocks/hero-home` | |
+| As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
+| Results: heading, 3 Stats + Google rating tile, Testimonial Slider | `iws-blocks/proof` | `#proof` |
+| Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
+| How it works: copy + Team Diagram, Corporate Life callout, four pillars, quiz band | `iws-blocks/how-it-works` | `#how` |
+| Programs: Millionaire Intensive Feature Split + three Link Group Cards | `iws-blocks/programs` | `#programs` |
+| The Big Table: headline, Lite Video, asset Pill Rail, apply button | `iws-blocks/video-band` | `#bigtable` |
+| Meet Loral: sticky portrait and video beside her letter | `iws-blocks/meet-loral` | `#loral` |
+| Scholarship with the Countdown Ticket | `iws-blocks/scholarship` | `#scholarship` |
+| Latest podcast episodes and articles (Query Loops) | `iws/latest-content` (theme) | |
+| Final CTA | `iws/final-cta` (theme) | |
+
+Also available: `iws-blocks/four-pillars` (heading + the four numbered cards, for program pages), `iws-blocks/stats-row`, and the theme's `iws/section-heading`.
+
+The menu's links (`/#how`, `/#programs`, `/#bigtable`, `/#proof`, `/#seen`) point at these anchors.
+
+**Build it on a site:** `wp iws homepage` creates a "Home" page from the `iws-blocks/homepage` pattern on the Builder template and sets it as the front page. It uses the existing front page if there is one, and only replaces a page that already has content with `--force` (the old content stays in revisions). `--dry-run` prints the markup instead. In wp-admin the same layout is offered as **Homepage (full page)** when you create a page.
+
+**After building it, add in the editor:** the hero portrait and texture, the press logos, the Big Table and Meet Loral video URLs, Loral's portrait, and Testimonials (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
+

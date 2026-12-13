@@ -26,6 +26,10 @@ require_once IWS_BLOCKS_DIR . '/inc/schema.php';
 require_once IWS_BLOCKS_DIR . '/inc/post-types.php';
 require_once IWS_BLOCKS_DIR . '/inc/navigation.php';
 
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once IWS_BLOCKS_DIR . '/inc/cli.php';
+}
+
 /**
  * Stop scheduled jobs when the plugin is turned off.
  */
@@ -68,6 +72,18 @@ function iws_blocks_category( $categories ) {
 add_filter( 'block_categories_all', 'iws_blocks_category' );
 
 /**
+ * Block attributes for a block comment in a pattern file. Translated strings may
+ * hold quotes or inline HTML (<em>, <br>); core's serializer escapes them so they
+ * survive the block parser unchanged.
+ *
+ * @param array $attrs Block attributes.
+ * @return string JSON for the block comment.
+ */
+function iws_blocks_attrs( array $attrs ) {
+	return serialize_block_attributes( $attrs );
+}
+
+/**
  * Patterns built from IWS blocks live in the plugin (not the theme) so they never
  * reference blocks that might be missing.
  */
@@ -78,17 +94,56 @@ function iws_blocks_register_patterns() {
 	);
 
 	$patterns = array(
-		'iws-blocks/hero-home'  => array(
+		'iws-blocks/homepage'          => array(
+			'title'         => __( 'Homepage (full page)', 'iws-blocks' ),
+			'description'   => __( 'Every homepage section in the approved order, from the hero to the final call to action.', 'iws-blocks' ),
+			'postTypes'     => array( 'page' ),
+			'blockTypes'    => array( 'core/post-content' ),
+			'viewportWidth' => 1400,
+		),
+		'iws-blocks/hero-home'         => array(
 			'title'       => __( 'Homepage hero', 'iws-blocks' ),
-			'description' => __( 'Dark hero with headline, quiz button and Loral portrait.', 'iws-blocks' ),
+			'description' => __( 'Dark hero with headline, quiz button, Google rating and Loral portrait.', 'iws-blocks' ),
 		),
-		'iws-blocks/stats-row'  => array(
+		'iws-blocks/seen-band'         => array(
+			'title'       => __( 'As seen on band', 'iws-blocks' ),
+			'description' => __( 'Dark band of press logos, placed right under the hero.', 'iws-blocks' ),
+		),
+		'iws-blocks/proof'             => array(
+			'title'       => __( 'Proof: stats and member stories', 'iws-blocks' ),
+			'description' => __( 'Results heading, four proof numbers including the Google rating, and the testimonial slider, on Parchment.', 'iws-blocks' ),
+		),
+		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),
-			'description' => __( 'Four proof numbers on Parchment.', 'iws-blocks' ),
+			'description' => __( 'Four proof numbers on Parchment, the last one the live Google rating.', 'iws-blocks' ),
 		),
-		'iws-blocks/video-band' => array(
-			'title'       => __( 'Featured video band', 'iws-blocks' ),
-			'description' => __( 'Dark section with a headline and a click-to-play video.', 'iws-blocks' ),
+		'iws-blocks/quiz-architecture' => array(
+			'title'       => __( 'Financial architecture + quiz card', 'iws-blocks' ),
+			'description' => __( 'Why making more isn\'t enough, beside the quiz card that stays in view while scrolling.', 'iws-blocks' ),
+		),
+		'iws-blocks/how-it-works'      => array(
+			'title'       => __( 'How it works', 'iws-blocks' ),
+			'description' => __( 'What makes IWS different, the team diagram, Corporate Life, the four pillars and the quiz band, on Cream.', 'iws-blocks' ),
+		),
+		'iws-blocks/four-pillars'      => array(
+			'title'       => __( 'Four pillars', 'iws-blocks' ),
+			'description' => __( 'Section heading and four numbered cards: Make, Keep, Invest, Team.', 'iws-blocks' ),
+		),
+		'iws-blocks/programs'          => array(
+			'title'       => __( 'Programs by goal', 'iws-blocks' ),
+			'description' => __( 'The Millionaire Intensive spotlight, then programs grouped by goal.', 'iws-blocks' ),
+		),
+		'iws-blocks/video-band'        => array(
+			'title'       => __( 'The Big Table video band', 'iws-blocks' ),
+			'description' => __( 'Dark section with headline, click-to-play video, asset classes and the apply button.', 'iws-blocks' ),
+		),
+		'iws-blocks/meet-loral'        => array(
+			'title'       => __( 'Meet Loral', 'iws-blocks' ),
+			'description' => __( 'Portrait and video that stay in view beside Loral\'s letter, credentials and signature.', 'iws-blocks' ),
+		),
+		'iws-blocks/scholarship'       => array(
+			'title'       => __( 'Scholarship', 'iws-blocks' ),
+			'description' => __( 'The Loral Langemeier Scholarship with its deadline ticket, on Champagne Glow.', 'iws-blocks' ),
 		),
 	);
 

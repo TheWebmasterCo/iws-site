@@ -66,6 +66,26 @@
 		gap: 10px;
 	}
 
+	// A highlighted line, such as "Your quiz comes with a free 1:1 call".
+	.iws-cta-card__note {
+		padding: 12px 14px;
+		border-radius: var(--wp--custom--radius--base, 6px);
+		background: rgba(241, 218, 168, 0.1);
+		font-size: 15px;
+
+		strong {
+			color: var(--wp--preset--color--champagne, #f1daa8);
+		}
+	}
+
+	&:is(.is-style-light, .is-style-champagne) .iws-cta-card__note {
+		background: var(--wp--preset--color--cream, #f7f2e6);
+
+		strong {
+			color: inherit;
+		}
+	}
+
 	&.is-sticky {
 		position: sticky;
 		top: calc(var(--wp-admin--admin-bar--height, 0px) + 110px);

@@ -85,3 +85,21 @@ function iws_theme_register_mega_nav() {
 	);
 }
 add_action( 'init', 'iws_theme_register_mega_nav' );
+
+/**
+ * A Query Loop set to a post type that isn't registered (yet) shows no results.
+ * Core would otherwise fall back to blog posts, so the Latest content pattern's
+ * podcast row would list articles until the podcast type arrives with the import.
+ *
+ * @param array    $query Query vars built from the block.
+ * @param WP_Block $block Post Template block.
+ * @return array
+ */
+function iws_theme_query_missing_post_type( $query, $block ) {
+	$type = $block->context['query']['postType'] ?? '';
+	if ( '' !== $type && ! post_type_exists( $type ) ) {
+		$query['post__in'] = array( 0 );
+	}
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'iws_theme_query_missing_post_type', 10, 2 );

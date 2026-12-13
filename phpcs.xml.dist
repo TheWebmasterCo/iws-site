@@ -39,6 +39,15 @@
 		</properties>
 	</rule>
 
+	<!-- iws_blocks_attrs() returns block-comment JSON from core's serialize_block_attributes(), which escapes it. -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customAutoEscapedFunctions" type="array">
+				<element value="iws_blocks_attrs"/>
+			</property>
+		</properties>
+	</rule>
+
 	<!-- Block render.php files receive $attributes, $content, $block from core; they are not globals we define. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
 		<exclude-pattern>*/render.php</exclude-pattern>
