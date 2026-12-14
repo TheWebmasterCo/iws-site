@@ -51,6 +51,7 @@ function iws_blocks_register() {
 	}
 
 	wp_register_block_types_from_metadata_collection( $build, $manifest );
+	iws_blocks_version_styles();
 
 	// Image style for menu panels: a play mark over a still that links to a video.
 	register_block_style(
@@ -62,6 +63,27 @@ function iws_blocks_register() {
 	);
 }
 add_action( 'init', 'iws_blocks_register' );
+
+/**
+ * Give each IWS block stylesheet its file's modified time as its version.
+ *
+ * Block styles take block.json's "version", which doesn't change between
+ * deploys, so caches (WP Engine, browsers) would keep serving old CSS. The
+ * file time changes on every pull that changes the file. (Scripts already
+ * carry a content hash from the build.)
+ */
+function iws_blocks_version_styles() {
+	$styles = wp_styles();
+	foreach ( $styles->registered as $handle => $style ) {
+		if ( 0 !== strpos( $handle, 'iws-' ) ) {
+			continue;
+		}
+		$path = $styles->get_data( $handle, 'path' );
+		if ( $path && file_exists( $path ) ) {
+			$style->ver = (string) filemtime( $path );
+		}
+	}
+}
 
 /**
  * Put IWS blocks first in the inserter under their own category.
