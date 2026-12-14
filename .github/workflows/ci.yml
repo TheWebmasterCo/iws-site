@@ -60,7 +60,7 @@ jobs:
           out="$RUNNER_TEMP/release"
           mkdir -p "$out/plugin"
           cp -r theme "$out/theme"
-          cp -r plugin/iws-blocks.php plugin/inc plugin/patterns plugin/build "$out/plugin/"
+          cp -r plugin/iws-blocks.php plugin/inc plugin/patterns plugin/assets plugin/build "$out/plugin/"
           cp deploy.sh .gitattributes "$out/"
           chmod +x "$out/deploy.sh"
           cat > "$out/README.md" <<EOF

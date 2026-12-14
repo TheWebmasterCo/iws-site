@@ -12,8 +12,14 @@ $iws_lite_video_1 = array(
 	'kicker' => __( 'Watch', 'iws-blocks' ),
 	'chip'   => __( 'Members share their deals', 'iws-blocks' ),
 	'framed' => true,
+	'url'    => 'https://vimeo.com/388363824',
 );
-$iws_pill_rail_1  = array(
+$iws_poster       = iws_blocks_seed_media( 'bigtable-poster' );
+if ( $iws_poster ) {
+	$iws_lite_video_1['posterId']  = $iws_poster['id'];
+	$iws_lite_video_1['posterUrl'] = $iws_poster['url'];
+}
+$iws_pill_rail_1 = array(
 	'label'     => __( 'What members invest in', 'iws-blocks' ),
 	'items'     => array(
 		__( 'Real estate', 'iws-blocks' ),

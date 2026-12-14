@@ -1,6 +1,7 @@
 <?php
 /**
- * WP-CLI: `wp iws homepage` builds the homepage from the Homepage pattern.
+ * WP-CLI: `wp iws homepage` builds the homepage from the Homepage pattern;
+ * `wp iws media` imports its starter images.
  *
  * Loaded only under WP-CLI (see iws-blocks.php).
  *

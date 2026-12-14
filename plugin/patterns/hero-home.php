@@ -6,8 +6,27 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$iws_hero_1 = array(
+	'nameplateName' => 'Loral Langemeier',
+	'nameplateRole' => 'Bestselling Author · Speaker<br>Millionaire Maker &amp; Mentor',
+	'nameplateStat' => '<strong>10,000+</strong> millionaires created',
+);
+
+// Starter images, once `wp iws media` has imported them (inc/seed-media.php).
+$iws_portrait = iws_blocks_seed_media( 'loral-portrait' );
+if ( $iws_portrait ) {
+	$iws_hero_1['mediaId']  = $iws_portrait['id'];
+	$iws_hero_1['mediaUrl'] = $iws_portrait['url'];
+	$iws_hero_1['mediaAlt'] = $iws_portrait['alt'];
+}
+$iws_texture = iws_blocks_seed_media( 'hero-texture' );
+if ( $iws_texture ) {
+	$iws_hero_1['textureId']  = $iws_texture['id'];
+	$iws_hero_1['textureUrl'] = $iws_texture['url'];
+}
 ?>
-<!-- wp:iws/hero {"nameplateName":"Loral Langemeier","nameplateRole":"Bestselling Author · Speaker<br>Millionaire Maker &amp; Mentor","nameplateStat":"<strong>10,000+</strong> millionaires created"} -->
+<!-- wp:iws/hero <?php echo iws_blocks_attrs( $iws_hero_1 ); ?> -->
 <!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow"><?php esc_html_e( 'Integrated Wealth Systems · Loral Langemeier', 'iws-blocks' ); ?></p>
 <!-- /wp:paragraph -->

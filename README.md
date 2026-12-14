@@ -138,7 +138,17 @@ Also available: `iws-blocks/four-pillars` (heading + the four numbered cards, fo
 
 The menu's links (`/#how`, `/#programs`, `/#bigtable`, `/#proof`, `/#seen`) point at these anchors.
 
-**Build it on a site:** `wp iws homepage` creates a "Home" page from the `iws-blocks/homepage` pattern on the Builder template and sets it as the front page. It uses the existing front page if there is one, and only replaces a page that already has content with `--force` (the old content stays in revisions). `--dry-run` prints the markup instead. In wp-admin the same layout is offered as **Homepage (full page)** when you create a page.
+**Build it on a site** (run as the site user, from the WordPress folder):
 
-**After building it, add in the editor:** the hero portrait and texture, the press logos, the Big Table and Meet Loral video URLs, Loral's portrait, and Testimonials (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
+```bash
+wp iws media                       # starter images into the Media Library (once)
+wp iws homepage --status=draft     # or without --status to publish it as the front page
+```
+
+- `wp iws media` imports the homepage's images: Loral's portrait, the Big Table video poster and the site logo from the live site, and the press logos and hero texture that ship in `plugin/assets/seed/`. It sets the site logo if there is none. Running it again keeps what's already imported (`--force` imports fresh copies). The patterns fill their image slots from these imports, so sections inserted in the editor come with images too. The list is in `plugin/inc/seed-media.php`.
+- `wp iws homepage` creates a "Home" page from the `iws-blocks/homepage` pattern on the Builder template. It uses the existing front page if there is one, otherwise the page with the slug `home`, and only replaces a page that already has content with `--force` (the old content stays in revisions). A published page becomes the front page; a draft doesn't, so visitors never get an empty front page: the command prints its preview link and the one-line command to make it the front page once it's published. `--dry-run` prints the markup instead.
+- Images imported after the page was built: run `wp iws homepage --force` to rebuild it with them (it replaces edits made to the page since).
+- In wp-admin the same layout is offered as **Homepage (full page)** when you create a page.
+
+**After building it, add in the editor:** the Meet Loral video URL and Testimonials (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
 

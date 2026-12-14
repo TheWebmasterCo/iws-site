@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI command class: `wp iws homepage`.
+ * WP-CLI command class: `wp iws homepage` and `wp iws media`.
  *
  * @package IWS_Blocks
  */
@@ -8,15 +8,18 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Builds the homepage from the IWS Homepage pattern.
+ * Builds the homepage from the IWS Homepage pattern and imports its starter images.
  */
 class IWS_Blocks_CLI {
 
 	/**
-	 * Create or refresh the homepage from the Homepage pattern, on the Builder template, and set it as the front page.
+	 * Create or refresh the homepage from the Homepage pattern, on the Builder template.
 	 *
 	 * Uses the current front page if there is one, otherwise a page with the slug "home", otherwise a new "Home" page.
 	 * An existing page with content is only replaced with --force; its old content stays in the page's revisions.
+	 * A published page becomes the front page; a draft does not (visitors would get an empty front page), so
+	 * review it with the preview link and publish it in the editor, which also makes it the front page.
+	 * Run `wp iws media` first so the sections arrive with their images.
 	 *
 	 * ## OPTIONS
 	 *
@@ -38,7 +41,8 @@ class IWS_Blocks_CLI {
 	 * ## EXAMPLES
 	 *
 	 *     wp iws homepage
-	 *     wp iws homepage --force
+	 *     wp iws homepage --status=draft
+	 *     wp iws media && wp iws homepage --force
 	 *     wp iws homepage --dry-run > home.html
 	 *
 	 * @param array $args       Positional arguments (unused).
@@ -89,9 +93,127 @@ class IWS_Blocks_CLI {
 			WP_CLI::error( $id );
 		}
 
+		$verb = $page ? 'Updated' : 'Created';
+		if ( 'publish' !== get_post_status( $id ) ) {
+			WP_CLI::success( sprintf( '%s draft page %d on the Builder template. Preview it (logged in): %s', $verb, $id, get_preview_post_link( $id ) ) );
+			WP_CLI::line( 'Publish it in the editor when it is approved, then run: wp option update show_on_front page && wp option update page_on_front ' . $id );
+			return;
+		}
+
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $id );
 
-		WP_CLI::success( sprintf( '%s page %d on the Builder template and set it as the front page: %s', $page ? 'Updated' : 'Created', $id, get_permalink( $id ) ) );
+		WP_CLI::success( sprintf( '%s page %d on the Builder template and set it as the front page: %s', $verb, $id, get_permalink( $id ) ) );
+	}
+
+	/**
+	 * Import the homepage's starter images into the Media Library.
+	 *
+	 * Loral's portrait, the Big Table video poster and the site logo come from the live site; the press logos and
+	 * the hero texture ship with the plugin. Each image is imported once: run it again and images already in the
+	 * library are kept (use --force to import fresh copies). Sets the site logo if the site has none.
+	 *
+	 * Then rebuild the homepage so its sections pick the images up: `wp iws homepage --force`. Sections inserted
+	 * from the IWS Sections patterns in the editor get them too.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--force]
+	 * : Import fresh copies even if the images are already in the library, and replace the site logo.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp iws media
+	 *     wp iws media && wp iws homepage --force
+	 *
+	 * @param array $args       Positional arguments (unused).
+	 * @param array $assoc_args Flags.
+	 */
+	public function media( $args, $assoc_args ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$force = (bool) WP_CLI\Utils\get_flag_value( $assoc_args, 'force', false );
+		$map   = get_option( IWS_BLOCKS_SEED_MEDIA_OPTION, array() );
+		$added = 0;
+		$kept  = 0;
+		$fail  = 0;
+
+		foreach ( iws_blocks_seed_media_manifest() as $slug => $item ) {
+			if ( ! $force && iws_blocks_seed_media( $slug ) ) {
+				WP_CLI::line( sprintf( '  %-18s already in the library (ID %d)', $slug, $map[ $slug ] ) );
+				++$kept;
+				continue;
+			}
+
+			$id = $this->import_image( $item );
+			if ( is_wp_error( $id ) ) {
+				WP_CLI::warning( sprintf( '%s: %s', $slug, $id->get_error_message() ) );
+				++$fail;
+				continue;
+			}
+
+			update_post_meta( $id, '_wp_attachment_image_alt', $item['alt'] );
+			update_post_meta( $id, '_iws_seed', $slug );
+			$map[ $slug ] = $id;
+			update_option( IWS_BLOCKS_SEED_MEDIA_OPTION, $map, false );
+			WP_CLI::line( sprintf( '  %-18s imported (ID %d)', $slug, $id ) );
+			++$added;
+		}
+
+		$logo = iws_blocks_seed_media( 'site-logo' );
+		if ( $logo && ( $force || ! get_option( 'site_logo' ) ) ) {
+			update_option( 'site_logo', $logo['id'] );
+			set_theme_mod( 'custom_logo', $logo['id'] );
+			WP_CLI::line( '  Site logo set.' );
+		}
+
+		$summary = sprintf( '%d imported, %d already there, %d failed.', $added, $kept, $fail );
+		if ( $fail ) {
+			WP_CLI::error( $summary . ' Fix the warnings above and run it again; images already imported are kept.' );
+		}
+		WP_CLI::success( $summary . ' Next: wp iws homepage --force (rebuilds the homepage with the images).' );
+	}
+
+	/**
+	 * Copy one manifest image into the Media Library.
+	 *
+	 * @param array $item Manifest entry: `url` or `file`, plus `title`.
+	 * @return int|WP_Error Attachment ID.
+	 */
+	private function import_image( array $item ) {
+		if ( ! empty( $item['url'] ) ) {
+			$tmp  = download_url( $item['url'], 120 );
+			$name = basename( wp_parse_url( $item['url'], PHP_URL_PATH ) );
+		} else {
+			$src = IWS_BLOCKS_DIR . '/' . $item['file'];
+			if ( ! is_readable( $src ) ) {
+				return new WP_Error( 'iws_seed_missing', sprintf( 'Missing file %s in the plugin.', $item['file'] ) );
+			}
+			$tmp = wp_tempnam( basename( $src ) );
+			if ( ! $tmp || ! copy( $src, $tmp ) ) {
+				return new WP_Error( 'iws_seed_copy', sprintf( 'Could not copy %s to a temporary file.', $item['file'] ) );
+			}
+			$name = basename( $src );
+		}
+
+		if ( is_wp_error( $tmp ) ) {
+			return $tmp;
+		}
+
+		$id = media_handle_sideload(
+			array(
+				'name'     => $name,
+				'tmp_name' => $tmp,
+			),
+			0,
+			$item['title']
+		);
+
+		if ( is_wp_error( $id ) && file_exists( $tmp ) ) {
+			wp_delete_file( $tmp );
+		}
+		return $id;
 	}
 }
