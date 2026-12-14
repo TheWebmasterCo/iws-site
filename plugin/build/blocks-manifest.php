@@ -676,6 +676,168 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'mega-item' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/mega-item',
+		'version' => '0.1.0',
+		'title' => 'Mega Nav Item',
+		'category' => 'iws',
+		'icon' => 'menu-alt',
+		'description' => 'One top-level menu item. Add blocks inside it to give it a panel; leave it empty for a plain link.',
+		'textdomain' => 'iws-blocks',
+		'parent' => array(
+			'iws/mega-nav'
+		),
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'panel' => array(
+				'type' => 'string',
+				'default' => 'full',
+				'enum' => array(
+					'full',
+					'compact'
+				)
+			),
+			'tone' => array(
+				'type' => 'string',
+				'default' => 'light',
+				'enum' => array(
+					'light',
+					'dark'
+				)
+			),
+			'highlight' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'interactivity' => true,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
+	'mega-nav' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/mega-nav',
+		'version' => '0.1.0',
+		'title' => 'Mega Nav',
+		'category' => 'iws',
+		'icon' => 'menu',
+		'description' => 'The main menu: top items that open wide panels (light or dark) or small dropdowns on desktop, and a full-page menu on phones and tablets.',
+		'keywords' => array(
+			'menu',
+			'navigation',
+			'mega menu',
+			'header'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'ariaLabel' => array(
+				'type' => 'string',
+				'default' => 'Main'
+			)
+		),
+		'allowedBlocks' => array(
+			'iws/mega-item',
+			'iws/mega-nav-extras'
+		),
+		'supports' => array(
+			'html' => false,
+			'interactivity' => true,
+			'inserter' => true,
+			'multiple' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
+	'mega-nav-extras' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/mega-nav-extras',
+		'version' => '0.1.0',
+		'title' => 'Mobile Menu Extras',
+		'category' => 'iws',
+		'icon' => 'smartphone',
+		'description' => 'Blocks shown only in the full-page menu on phones and tablets, below the menu items: the quiz button, member links, the phone number.',
+		'textdomain' => 'iws-blocks',
+		'parent' => array(
+			'iws/mega-nav'
+		),
+		'supports' => array(
+			'html' => false,
+			'multiple' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
+	'menu-link' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/menu-link',
+		'version' => '0.1.0',
+		'title' => 'Menu Link',
+		'category' => 'iws',
+		'icon' => 'admin-links',
+		'description' => 'A link with an optional one-line description, for menu panels. The Tile style shows the label as a small heading.',
+		'keywords' => array(
+			'link',
+			'menu',
+			'navigation'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'opensInNewTab' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'Link',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'tile',
+				'label' => 'Tile'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'numbered-card' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

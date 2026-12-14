@@ -32,6 +32,7 @@ $iws_attrs = $iws_link ? sprintf( ' href="%s" target="_blank" rel="noopener"', e
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
 	<<?php echo esc_html( $iws_tag ); ?> class="iws-review"<?php echo $iws_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL escaped with esc_url() above. ?>>
 		<span class="screen-reader-text"><?php echo esc_html( $iws_label ); ?></span>
+		<span class="iws-review__g" aria-hidden="true"></span>
 		<span class="iws-review__stars" style="--iws-rating:<?php echo esc_attr( $iws_rating ); ?>" aria-hidden="true"></span>
 		<strong class="iws-review__rating" aria-hidden="true"><?php echo esc_html( number_format_i18n( $iws_rating, 1 ) ); ?></strong>
 		<span class="iws-review__count" aria-hidden="true">

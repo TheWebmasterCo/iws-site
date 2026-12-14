@@ -51,6 +51,15 @@ function iws_blocks_register() {
 	}
 
 	wp_register_block_types_from_metadata_collection( $build, $manifest );
+
+	// Image style for menu panels: a play mark over a still that links to a video.
+	register_block_style(
+		'core/image',
+		array(
+			'name'  => 'play',
+			'label' => __( 'Play mark', 'iws-blocks' ),
+		)
+	);
 }
 add_action( 'init', 'iws_blocks_register' );
 
@@ -158,6 +167,11 @@ function iws_blocks_register_patterns() {
 		'iws-blocks/scholarship'       => array(
 			'title'       => __( 'Scholarship', 'iws-blocks' ),
 			'description' => __( 'The Loral Langemeier Scholarship with its deadline ticket, on Champagne Glow.', 'iws-blocks' ),
+		),
+		'iws-blocks/site-nav'          => array(
+			'title'       => __( 'Site menu (Mega Nav)', 'iws-blocks' ),
+			'description' => __( 'The main menu as the header uses it: wide panels, The Big Table dark, small dropdowns, and the full-page menu extras.', 'iws-blocks' ),
+			'inserter'    => false,
 		),
 		'iws-blocks/disclaimer'        => array(
 			'title'       => __( 'Disclaimer fine print', 'iws-blocks' ),

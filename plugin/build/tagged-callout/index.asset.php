@@ -5,5 +5,5 @@
 		'wp-blocks',
 		'wp-i18n'
 	),
-	'version' => '945c5c1336a101fed5da'
+	'version' => '36c91fc7724c7c6b1bcd'
 );

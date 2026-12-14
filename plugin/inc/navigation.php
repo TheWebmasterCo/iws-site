@@ -2,8 +2,8 @@
 /**
  * Menu descriptions from Program records.
  *
- * A navigation link to a program's page shows that program's one-line
- * description under it, unless the menu item already has its own description.
+ * A navigation link or Menu Link (Mega Nav) to a program's page shows that
+ * program's one-line description under it, unless the link already has its own.
  * Change the description once (Programs → edit) and every menu follows.
  *
  * @package IWS_Blocks
@@ -67,13 +67,13 @@ add_action( 'save_post_page', 'iws_blocks_flush_program_descriptions' );
 add_action( 'deleted_post', 'iws_blocks_flush_program_descriptions' );
 
 /**
- * Fill an empty navigation-link description from its program.
+ * Fill an empty navigation-link or Menu Link description from its program.
  *
  * @param array $block Parsed block.
  * @return array
  */
 function iws_blocks_nav_program_description( $block ) {
-	if ( 'core/navigation-link' !== ( $block['blockName'] ?? '' ) || ! empty( $block['attrs']['description'] ) ) {
+	if ( ! in_array( $block['blockName'] ?? '', array( 'core/navigation-link', 'iws/menu-link' ), true ) || ! empty( $block['attrs']['description'] ) ) {
 		return $block;
 	}
 	$map = iws_blocks_program_descriptions();

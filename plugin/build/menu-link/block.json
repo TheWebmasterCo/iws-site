@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/menu-link",
+  "version": "0.1.0",
+  "title": "Menu Link",
+  "category": "iws",
+  "icon": "admin-links",
+  "description": "A link with an optional one-line description, for menu panels. The Tile style shows the label as a small heading.",
+  "keywords": [
+    "link",
+    "menu",
+    "navigation"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "opensInNewTab": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Link",
+      "isDefault": true
+    },
+    {
+      "name": "tile",
+      "label": "Tile"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

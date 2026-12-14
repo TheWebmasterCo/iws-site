@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/mega-nav-extras",
+  "version": "0.1.0",
+  "title": "Mobile Menu Extras",
+  "category": "iws",
+  "icon": "smartphone",
+  "description": "Blocks shown only in the full-page menu on phones and tablets, below the menu items: the quiz button, member links, the phone number.",
+  "textdomain": "iws-blocks",
+  "parent": [
+    "iws/mega-nav"
+  ],
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
