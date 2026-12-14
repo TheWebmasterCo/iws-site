@@ -1,0 +1,619 @@
+/**
+ * Mega Nav: desktop menu with wide panels or small dropdowns, and a full-page
+ * menu up to 1160px. Base rules are the desktop look (the editor uses them at
+ * any width); the media query below turns the front end into the phone menu.
+ */
+
+.iws-mnav {
+	--iws-mnav-pad: var(--wp--style--root--padding-right, 24px);
+	display: flex;
+	align-items: center;
+	min-width: 0;
+
+	[hidden] {
+		display: none !important;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}
+
+.iws-mnav__burger,
+.iws-mnav__drawer-head,
+.iws-mnav__extras {
+	display: none;
+}
+
+.iws-mnav__drawer {
+	display: contents;
+}
+
+.iws-mnav__list {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+// Top items: a link, or a button that opens the panel.
+.iws-mnav__top {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0;
+	padding: 12px 15px;
+	border: 0;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--wp--preset--color--on-dark, #e9e4de);
+	font: inherit;
+	font-size: 16.5px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover,
+	&[aria-expanded="true"],
+	.is-open > & {
+		background: rgba(255, 255, 255, 0.06);
+		color: var(--wp--preset--color--white, #fff);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp--preset--color--champagne, #f1daa8);
+		outline-offset: 2px;
+	}
+}
+
+.iws-mnav__item.is-highlight > .iws-mnav__top {
+	color: var(--wp--preset--color--champagne, #f1daa8);
+}
+
+.iws-mnav__chev {
+	flex: none;
+	opacity: 0.75;
+	transition: transform 0.15s ease;
+
+	.is-open > .iws-mnav__top & {
+		transform: rotate(180deg);
+	}
+}
+
+// Panels: hidden until the item opens (or, without JavaScript, on hover or
+// keyboard focus).
+.iws-mnav__panel {
+	display: none;
+	z-index: 10;
+	color: var(--wp--preset--color--bedrock, #373335);
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: left;
+	white-space: normal;
+	animation: iws-mnav-in 0.16s ease-out;
+}
+
+.iws-mnav__item.is-open > .iws-mnav__panel,
+.iws-mnav:not(.is-enhanced) .iws-mnav__item:is(:hover, :focus-within) > .iws-mnav__panel {
+	display: block;
+}
+
+@keyframes iws-mnav-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+// Wide panel: the full width of the header, content on the 1280px grid.
+// Positioned against the sticky site header, just below its gold rule.
+.iws-mnav__item.is-full > .iws-mnav__panel {
+	position: absolute;
+	top: calc(100% + 3px);
+	right: 0;
+	left: 0;
+	box-shadow: 0 30px 60px rgba(26, 24, 25, 0.3);
+
+	// Dim the page below the panel.
+	&::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		height: 100vh;
+		background: rgba(26, 24, 25, 0.45);
+		pointer-events: none;
+	}
+
+	> .iws-mnav__panel-inner {
+		max-width: 1280px;
+		margin-inline: auto;
+		padding: 36px var(--iws-mnav-pad) 32px;
+	}
+}
+
+// Small dropdown under its item.
+.iws-mnav__item.is-compact {
+	position: relative;
+
+	.iws-mnav__panel-inner > * + * {
+		margin-block-start: 2px;
+	}
+
+	> .iws-mnav__panel {
+		position: absolute;
+		top: calc(100% + var(--iws-mnav-drop, 17px));
+		right: 0;
+		min-width: 280px;
+		padding: 10px;
+		border-radius: 0 0 6px 6px;
+		box-shadow: 0 18px 40px rgba(43, 40, 41, 0.25);
+
+		// Keep the pointer "inside" while it crosses the gap.
+		&::before {
+			content: "";
+			position: absolute;
+			right: 0;
+			bottom: 100%;
+			left: 0;
+			height: calc(var(--iws-mnav-drop, 17px) + 2px);
+		}
+	}
+}
+
+.iws-mnav__item.is-light > .iws-mnav__panel {
+	background: var(--wp--preset--color--white, #fff);
+}
+
+.iws-mnav__item.is-dark > .iws-mnav__panel {
+	border-bottom: 1px solid rgba(241, 218, 168, 0.18);
+	background: var(--wp--preset--color--bedrock-deep, #2b2829);
+	color: var(--wp--preset--color--on-dark, #e9e4de);
+
+	.is-style-eyebrow {
+		color: var(--wp--preset--color--gold, #bc9c22);
+	}
+}
+
+// Panel content: core blocks laid out for a menu.
+.iws-mnav__panel-inner {
+
+	> * + * {
+		margin-block-start: 24px;
+	}
+
+	p {
+		margin-block-end: 0;
+	}
+
+	.wp-block-columns {
+		gap: 40px;
+		margin: 0;
+	}
+
+	.wp-block-column > * + * {
+		margin-block-start: 6px;
+	}
+
+	.is-style-eyebrow {
+		margin-bottom: 6px;
+	}
+
+	.wp-block-column > .is-style-eyebrow:not(:first-child) {
+		margin-top: 18px;
+	}
+
+	.wp-block-image {
+		margin: 0;
+	}
+
+	.wp-block-image img {
+		border-radius: 10px;
+	}
+}
+
+// A card in a panel (a Group with a background).
+.iws-mnav__panel-inner .wp-block-group.has-background {
+	padding: 26px;
+	border-radius: 10px;
+}
+
+// Bottom strip of a light panel (a Cream Group).
+.iws-mnav__panel-inner .wp-block-group.has-cream-background-color {
+	padding: 14px 20px;
+	border-radius: 6px;
+}
+
+// Image link with a play mark, e.g. to The Big Table video.
+.iws-mnav .wp-block-image.is-style-play {
+	position: relative;
+
+	a {
+		display: block;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		left: 22px;
+		bottom: 22px;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--wp--preset--color--gold, #bc9c22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2 1.5v19l16-9.5z' fill='%232b2829'/%3E%3C/svg%3E") 56% 50% / 18px no-repeat;
+		box-shadow: 0 0 0 7px rgba(188, 156, 34, 0.3);
+		pointer-events: none;
+	}
+
+	figcaption {
+		margin: 10px 0 0;
+		font-size: 14px;
+		text-align: left;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iws-mnav__panel,
+	.iws-mnav__drawer {
+		animation: none !important;
+	}
+
+	.iws-mnav__chev {
+		transition: none;
+	}
+}
+
+/*
+ * Phones and tablets (front end only).
+ */
+@media (max-width: 1160px) {
+
+	// Without JavaScript: the top items as a row of plain links.
+	.iws-mnav:not(.is-editor):not(.is-enhanced) {
+
+		.iws-mnav__list {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+		}
+
+		.iws-mnav__top {
+			padding: 6px 8px;
+			font-size: 14px;
+		}
+
+		.iws-mnav__panel {
+			display: none !important;
+		}
+	}
+
+	.iws-mnav.is-enhanced:not(.is-editor) {
+
+		.iws-mnav__burger {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			height: 44px;
+			padding: 0 14px;
+			border: 1.5px solid rgba(255, 255, 255, 0.35);
+			border-radius: 3px;
+			background: transparent;
+			color: var(--wp--preset--color--white, #fff);
+			font: inherit;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.iws-mnav__drawer {
+			display: none;
+		}
+	}
+
+	// Small phones: the Menu button shows its icon only (its name stays
+	// "Menu" for screen readers), so logo, quiz button and menu fit one row.
+	@media (max-width: 480px) {
+
+		.iws-mnav.is-enhanced:not(.is-editor) .iws-mnav__burger {
+			justify-content: center;
+			width: 44px;
+			padding: 0;
+
+			span {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+		}
+	}
+
+	// The full-page menu.
+	.iws-mnav.is-mobile-open:not(.is-editor) {
+
+		.iws-mnav__drawer {
+			position: fixed;
+			inset: var(--wp-admin--admin-bar--height, 0px) 0 0;
+			z-index: 1000;
+			display: flex;
+			flex-direction: column;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			background: var(--wp--preset--color--white, #fff);
+			color: var(--wp--preset--color--bedrock, #373335);
+			animation: iws-mnav-drawer 0.2s ease-out;
+		}
+
+		.iws-mnav__drawer-head {
+			position: sticky;
+			top: 0;
+			z-index: 2;
+			display: flex;
+			flex: none;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 14px var(--iws-mnav-pad);
+			border-bottom: 3px solid var(--wp--preset--color--gold, #bc9c22);
+			background: var(--wp--preset--color--bedrock, #373335);
+
+			img {
+				display: block;
+				width: clamp(120px, 30vw, 170px);
+				height: auto;
+			}
+		}
+
+		.iws-mnav__close {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			height: 44px;
+			margin-left: auto;
+			padding: 0 14px;
+			border: 1.5px solid rgba(255, 255, 255, 0.35);
+			border-radius: 3px;
+			background: transparent;
+			color: var(--wp--preset--color--white, #fff);
+			font: inherit;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.iws-mnav__list {
+			display: block;
+			flex: none;
+			width: 100%;
+			max-width: 720px;
+			box-sizing: border-box;
+			margin: 0 auto;
+			padding: 6px var(--iws-mnav-pad) 12px;
+		}
+
+		.iws-mnav__item {
+			position: static;
+			border-bottom: 1px solid rgba(209, 195, 158, 0.6);
+		}
+
+		.iws-mnav__top {
+			display: flex;
+			justify-content: space-between;
+			width: 100%;
+			min-height: 60px;
+			padding: 16px 2px;
+			border-radius: 0;
+			background: transparent;
+			color: var(--wp--preset--color--bedrock, #373335);
+			font-size: 20px;
+			font-weight: 900;
+			text-align: left;
+
+			&:focus-visible {
+				outline-color: var(--wp--preset--color--gold-ink, #735e0f);
+				outline-offset: -2px;
+			}
+		}
+
+		.iws-mnav__item.is-highlight > .iws-mnav__top {
+			color: var(--wp--preset--color--gold-ink, #735e0f);
+		}
+
+		.iws-mnav__chev {
+			width: 16px;
+			height: 16px;
+		}
+
+		.iws-mnav__panel {
+			position: static;
+			min-width: 0;
+			padding: 0 0 20px;
+			border: 0;
+			border-radius: 0;
+			background: transparent;
+			box-shadow: none;
+			color: inherit;
+
+			&::before,
+			&::after {
+				display: none;
+			}
+		}
+
+		.iws-mnav__panel-inner {
+			max-width: none;
+			padding: 0;
+		}
+
+		.is-dark > .iws-mnav__panel > .iws-mnav__panel-inner {
+			padding: 20px;
+			border-radius: 10px;
+			background: var(--wp--preset--color--bedrock-deep, #2b2829);
+			color: var(--wp--preset--color--on-dark, #e9e4de);
+		}
+
+		.iws-mnav__panel-inner > * + * {
+			margin-block-start: 18px;
+		}
+
+		.wp-block-columns {
+			flex-direction: column;
+			gap: 18px;
+		}
+
+		.wp-block-column {
+			flex-basis: auto !important;
+		}
+
+		.iws-mnav-desktop-only {
+			display: none !important;
+		}
+
+		// Links line up with the labels above them (no hover box on touch).
+		.wp-block-iws-menu-link:not(.is-style-tile) {
+			padding-inline: 0;
+		}
+
+		.wp-block-group.has-background {
+			padding: 20px;
+		}
+
+		// Extras: member links and the phone number after the items; the quiz
+		// button stays in view along the bottom.
+		.iws-mnav__extras {
+			display: contents;
+
+			> * {
+				width: 100%;
+				max-width: 720px;
+				box-sizing: border-box;
+				margin: 18px auto 0;
+				padding-inline: var(--iws-mnav-pad);
+			}
+
+			> .wp-block-buttons {
+				position: sticky;
+				bottom: 0;
+				z-index: 2;
+				order: 3;
+				max-width: none;
+				margin-top: auto;
+				padding: 12px var(--iws-mnav-pad) calc(12px + env(safe-area-inset-bottom, 0px));
+				border-top: 1px solid rgba(209, 195, 158, 0.6);
+				background: rgba(255, 255, 255, 0.97);
+
+				.wp-block-button {
+					width: 100%;
+					max-width: 720px;
+					margin-inline: auto;
+				}
+
+				.wp-block-button__link {
+					display: block;
+					width: 100%;
+					box-sizing: border-box;
+					text-align: center;
+				}
+			}
+
+			> :last-child:not(.wp-block-buttons) {
+				padding-bottom: 24px;
+			}
+		}
+	}
+}
+
+@keyframes iws-mnav-drawer {
+
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+// While the full-page menu is open the page behind it doesn't scroll.
+html.iws-mnav-open {
+	overflow: hidden;
+}
+
+// "More" link in a panel: small, bold, gold, with an arrow.
+.iws-mnav-more a {
+	color: var(--wp--preset--color--gold-ink, #735e0f);
+	font-size: 13px;
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+
+	&::after {
+		content: " →";
+	}
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	.iws-mnav__item.is-dark > .iws-mnav__panel &,
+	.iws-mnav__panel :is(.has-bedrock-background-color, .has-bedrock-deep-background-color) & {
+		color: var(--wp--preset--color--champagne, #f1daa8);
+	}
+}
+
+// Light panels and the full-page menu sit inside the dark header, so put back
+// the colours meant for light backgrounds (the theme's "on dark" rules match
+// the header's background class)…
+.iws-mnav__item.is-light > .iws-mnav__panel,
+.iws-mnav.is-mobile-open .iws-mnav__drawer {
+
+	.is-style-eyebrow {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+	}
+
+	.wp-block-iws-menu-link {
+
+		&:hover,
+		&:focus-visible {
+			background: var(--wp--preset--color--cream, #f7f2e6);
+		}
+
+		&:focus-visible {
+			outline-color: var(--wp--preset--color--gold-ink, #735e0f);
+		}
+
+		&.is-style-tile:is(:hover, :focus-visible) {
+			background: var(--wp--preset--color--parchment, #ece3ce);
+		}
+	}
+
+	.iws-menu-link__desc {
+		color: var(--wp--preset--color--muted, #5f5a57);
+	}
+}
+
+// …and keep the dark ones for dark panels and dark cards inside light ones.
+.iws-mnav .iws-mnav__item.is-dark > .iws-mnav__panel,
+.iws-mnav .iws-mnav__panel :is(.has-bedrock-background-color, .has-bedrock-deep-background-color) {
+
+	.is-style-eyebrow {
+		color: var(--wp--preset--color--gold, #bc9c22);
+	}
+
+	.wp-block-iws-menu-link:is(:hover, :focus-visible) {
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.wp-block-iws-menu-link:focus-visible {
+		outline-color: var(--wp--preset--color--champagne, #f1daa8);
+	}
+
+	.iws-menu-link__desc {
+		color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+	}
+}

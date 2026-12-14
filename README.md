@@ -105,7 +105,25 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional "more details" link at the bottom. Styles: Bedrock (the homepage design: notched, gold amount), Light with stub. The notches take the color of the section behind them (`--iws-ticket-notch`; set for Champagne Glow). Optional Event schema. |
 | `iws/testimonial-slider` | Member stories from **Testimonials** (all, one program, or hand-picked), swipeable with arrows. Each story is a `<figure>` + `<blockquote>`; video stories use Lite Video. Native scroll-snap; the arrows only scroll the list, and are hidden until the script runs. No review schema (see below). |
 
-**Mega Nav** is not a custom block: it's the core Navigation block with the theme's **Mega** style (`theme/assets/css/blocks/navigation-mega.css`). Core already gives accessible dropdown buttons, Escape to close, and the mobile drawer with its focus trap. The style adds the mockup's dropdown panels with a description under each link, a right-hand drawer up to 1160px, and the member links inside the drawer (a submenu with the `iws-nav-member` class). A link to a program's page shows that Program's one-line description unless the menu item has its own (`plugin/inc/navigation.php`).
+### Mega Nav (the main menu)
+
+The header's main menu is the **Mega Nav** block (`iws/mega-nav`), built in the approved mega menu mix (canvas: "IWS mega menu concepts"): light panels for How It Works and Programs, The Big Table dark, small dropdowns for Results and Learn. Its content is the `iws-blocks/site-nav` pattern, which `theme/parts/header.html` loads; edit it in the Site Editor (Patterns → Template Parts → Header).
+
+| Block | Notes |
+|---|---|
+| `iws/mega-nav` | The `<nav>`. Holds Mega Nav Items and one Mobile Menu Extras. |
+| `iws/mega-item` | One top item: label, link, **Panel** (Wide panel / Small dropdown), **Panel color** (Light / Dark), Highlight (Champagne label). Blocks inside it fill its panel (Columns, Menu Links, Groups as cards, Buttons, an image); no blocks = a plain link. |
+| `iws/menu-link` | A link with an optional one-line description. Styles: Link, Tile (label as a small gold heading, on Cream). Usable anywhere. |
+| `iws/mega-nav-extras` | Shown only in the full-page phone menu, after the items: the quiz button (pinned to the bottom of the screen), member links, phone number. |
+
+How it behaves:
+
+- **Desktop (over 1160px):** a top item opens on click, or on hover with a mouse. One panel at a time; Escape (focus goes back to the item), a click outside, or following a link closes it. Wide panels span the header and dim the page below; small dropdowns sit under their item.
+- **Phones and tablets (up to 1160px):** a **Menu** button (icon only under 480px) opens a full-page menu: the items become an accordion with large tap targets, dark panels stay dark, blocks with the class `iws-mnav-desktop-only` are left out (the Big Table video still, intro lines), and the quiz button stays in view. Focus stays inside the menu and the page behind it doesn't scroll.
+- **Without JavaScript:** the top items are plain links to their pages, and desktop panels still open on hover and keyboard focus. Panel content is always in the HTML.
+- Interactivity API only (`plugin/src/mega-nav/view.js`). No schema: menus aren't an entity.
+
+The utility bar's **Member Login** dropdown is still a core Navigation block. The theme's old core-Navigation **Mega** style (`theme/assets/css/blocks/navigation-mega.css`) is still registered for other menus. A link (core Navigation Link or Menu Link) to a program's page shows that Program's one-line description unless it has its own (`plugin/inc/navigation.php`).
 
 ### Content types
 
@@ -139,7 +157,7 @@ The copy is the final homepage copy Loral approved ("You're Not Broke - Final", 
 
 Also available: `iws-blocks/four-pillars` (heading + the four numbered cards, for program pages), `iws-blocks/stats-row`, and the theme's `iws/section-heading`.
 
-The menu's links (`/#how`, `/#programs`, `/#bigtable`, `/#proof`, `/#seen`) point at these anchors.
+The menu's links (`/#how`, `/#programs`, `/#proof`, `/#seen`, `/#loral`) point at these anchors.
 
 **Build it on a site** (run as the site user, from the WordPress folder):
 

@@ -93,6 +93,30 @@ html {
 	z-index: 51;
 }
 
+/* The full-page menu (Mega Nav, phones) covers the utility bar too. */
+.iws-mnav-open .iws-site-head {
+	z-index: 100;
+}
+
+/* Phones without JavaScript: the menu's plain links get a row of their own
+   under the quiz button, so the logo keeps its size. */
+@media (max-width: 1160px) {
+
+	.iws-site-head .is-layout-flex:has(> .iws-mnav:not(.is-enhanced)) {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+
+	.iws-site-head .iws-mnav:not(.is-enhanced) {
+		flex-basis: 100%;
+		order: 2;
+	}
+
+	.iws-site-head:has(.iws-mnav:not(.is-enhanced)) .wp-block-site-logo {
+		flex-shrink: 0;
+	}
+}
+
 .iws-site-head .wp-block-site-logo img {
 	width: clamp(120px, 30vw, 210px);
 	height: auto;
@@ -112,6 +136,11 @@ html {
 		padding: 10px 12px;
 		font-size: 11.5px;
 		letter-spacing: 0.08em;
+	}
+
+	/* Logo, quiz button and the Menu button on one row. */
+	.iws-site-head .is-layout-flex {
+		gap: 10px;
 	}
 }
 

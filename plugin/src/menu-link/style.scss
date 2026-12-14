@@ -1,0 +1,75 @@
+// Menu Link: a link with an optional description.
+.wp-block-iws-menu-link {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 3px;
+	color: inherit;
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		background: var(--wp--preset--color--cream, #f7f2e6);
+		color: inherit;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp--preset--color--gold-ink, #735e0f);
+		outline-offset: 0;
+	}
+}
+
+.iws-menu-link__label {
+	font-size: 16.5px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.iws-menu-link__desc {
+	color: var(--wp--preset--color--muted, #5f5a57);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+// Tile: the label as a small gold heading, on Cream.
+.wp-block-iws-menu-link.is-style-tile {
+	gap: 6px;
+	padding: 16px 18px;
+	border-radius: 6px;
+	background: var(--wp--preset--color--cream, #f7f2e6);
+
+	&:hover,
+	&:focus-visible {
+		background: var(--wp--preset--color--parchment, #ece3ce);
+	}
+
+	.iws-menu-link__label {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		font-size: 12px;
+		font-weight: 900;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.iws-menu-link__desc {
+		font-size: 15px;
+	}
+}
+
+// On dark backgrounds (a dark menu panel or a dark section).
+:is(.is-dark, .is-style-section-dark, .has-bedrock-background-color, .has-bedrock-deep-background-color) .wp-block-iws-menu-link {
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	&:focus-visible {
+		outline-color: var(--wp--preset--color--champagne, #f1daa8);
+	}
+
+	.iws-menu-link__desc {
+		color: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+	}
+}

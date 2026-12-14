@@ -21,6 +21,12 @@
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
 		white-space: nowrap;
+
+		// Narrow phones: a long tag wraps rather than widening the page.
+		@media (max-width: 400px) {
+			flex: 0 1 auto;
+			white-space: normal;
+		}
 	}
 
 	.iws-callout__body > * {

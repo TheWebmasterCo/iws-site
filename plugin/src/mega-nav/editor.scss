@@ -1,0 +1,37 @@
+// Editor: show the menu as on desktop, panels open on the selected item.
+.wp-block-iws-mega-nav.is-editor {
+
+	.iws-mnav__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px;
+	}
+
+	.wp-block-iws-mega-nav-extras {
+		flex-basis: 100%;
+		margin-top: 8px;
+		padding: 12px;
+		border: 1px dashed rgba(255, 255, 255, 0.3);
+		border-radius: 3px;
+	}
+}
+
+// Every block in the editor is a positioning box, so a wide panel can't use
+// the header as its frame. Show it across the canvas instead, starting just
+// below the item being edited.
+.wp-block-iws-mega-nav.is-editor .iws-mnav__item.is-full.is-open > .iws-mnav__panel {
+	position: fixed;
+	top: auto;
+	right: 24px;
+	left: 24px;
+	margin-top: 12px;
+	z-index: 30;
+	max-height: 70vh;
+	overflow: auto;
+	animation: none;
+
+	&::after {
+		display: none;
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/mega-item",
+	"version": "0.1.0",
+	"title": "Mega Nav Item",
+	"category": "iws",
+	"icon": "menu-alt",
+	"description": "One top-level menu item. Add blocks inside it to give it a panel; leave it empty for a plain link.",
+	"textdomain": "iws-blocks",
+	"parent": [ "iws/mega-nav" ],
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"panel": {
+			"type": "string",
+			"default": "full",
+			"enum": [ "full", "compact" ]
+		},
+		"tone": {
+			"type": "string",
+			"default": "light",
+			"enum": [ "light", "dark" ]
+		},
+		"highlight": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

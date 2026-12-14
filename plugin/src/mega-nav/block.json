@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/mega-nav",
+	"version": "0.1.0",
+	"title": "Mega Nav",
+	"category": "iws",
+	"icon": "menu",
+	"description": "The main menu: top items that open wide panels (light or dark) or small dropdowns on desktop, and a full-page menu on phones and tablets.",
+	"keywords": [ "menu", "navigation", "mega menu", "header" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"ariaLabel": { "type": "string", "default": "Main" }
+	},
+	"allowedBlocks": [ "iws/mega-item", "iws/mega-nav-extras" ],
+	"supports": {
+		"html": false,
+		"interactivity": true,
+		"inserter": true,
+		"multiple": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
