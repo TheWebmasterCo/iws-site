@@ -121,10 +121,16 @@ class IWS_Blocks_CLI {
 	 * [--force]
 	 * : Import fresh copies even if the images are already in the library, and replace the site logo.
 	 *
+	 * [--only=<slugs>]
+	 * : Comma-separated image slugs to work on (for example logo-forbes,logo-cnbc); the rest are left alone.
+	 *
 	 * ## EXAMPLES
 	 *
 	 *     wp iws media
 	 *     wp iws media && wp iws homepage --force
+	 *
+	 *     # Refresh just the press logos after the plugin ships new files.
+	 *     wp iws media --force --only=logo-the-view,logo-is,logo-dr-phil,logo-cnbc,logo-fox-business,logo-forbes
 	 *
 	 * @param array $args       Positional arguments (unused).
 	 * @param array $assoc_args Flags.
@@ -140,7 +146,17 @@ class IWS_Blocks_CLI {
 		$kept  = 0;
 		$fail  = 0;
 
-		foreach ( iws_blocks_seed_media_manifest() as $slug => $item ) {
+		$items = iws_blocks_seed_media_manifest();
+		$only  = array_filter( array_map( 'trim', explode( ',', (string) ( $assoc_args['only'] ?? '' ) ) ) );
+		if ( $only ) {
+			$unknown = array_diff( $only, array_keys( $items ) );
+			if ( $unknown ) {
+				WP_CLI::error( sprintf( 'Unknown image slug(s): %s. Known: %s.', implode( ', ', $unknown ), implode( ', ', array_keys( $items ) ) ) );
+			}
+			$items = array_intersect_key( $items, array_flip( $only ) );
+		}
+
+		foreach ( $items as $slug => $item ) {
 			if ( ! $force && iws_blocks_seed_media( $slug ) ) {
 				WP_CLI::line( sprintf( '  %-18s already in the library (ID %d)', $slug, $map[ $slug ] ) );
 				++$kept;
@@ -163,7 +179,7 @@ class IWS_Blocks_CLI {
 		}
 
 		$logo = iws_blocks_seed_media( 'site-logo' );
-		if ( $logo && ( $force || ! get_option( 'site_logo' ) ) ) {
+		if ( $logo && isset( $items['site-logo'] ) && ( $force || ! get_option( 'site_logo' ) ) ) {
 			update_option( 'site_logo', $logo['id'] );
 			set_theme_mod( 'custom_logo', $logo['id'] );
 			WP_CLI::line( '  Site logo set.' );
