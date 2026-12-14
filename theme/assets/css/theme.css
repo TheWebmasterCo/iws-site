@@ -86,6 +86,13 @@ html {
 	z-index: 50;
 }
 
+/* Utility bar above it: stacked over the sticky header so the Member Login
+   dropdown opens on top of the header instead of behind it. */
+.iws-util {
+	position: relative;
+	z-index: 51;
+}
+
 .iws-site-head .wp-block-site-logo img {
 	width: clamp(120px, 30vw, 210px);
 	height: auto;
