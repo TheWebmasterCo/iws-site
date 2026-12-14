@@ -107,6 +107,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...blockProps }>
 				<span className="iws-review">
+					<span className="iws-review__g" aria-hidden="true" />
 					<span
 						className="iws-review__stars"
 						style={ { '--iws-rating': rating } }
