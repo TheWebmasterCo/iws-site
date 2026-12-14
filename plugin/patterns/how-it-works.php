@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 $iws_team_diagram_1   = array(
 	'hubTitle' => __( 'One plan', 'iws-blocks' ),
 	'hubText'  => __( 'built before the year starts', 'iws-blocks' ),
-	'caption'  => __( 'Your integrating layer: one team, one playbook, one plan.', 'iws-blocks' ),
+	'caption'  => __( 'One team, working from the same playbook. Timing is a tax strategy, too.', 'iws-blocks' ),
 	'nodes'    => array(
 		array(
 			'title' => __( 'Tax strategists', 'iws-blocks' ),
@@ -28,10 +28,22 @@ $iws_team_diagram_1   = array(
 			'title' => __( 'Investment experts', 'iws-blocks' ),
 			'sub'   => '',
 		),
+		array(
+			'title' => __( 'Corporate compliance officers', 'iws-blocks' ),
+			'sub'   => '',
+		),
+		array(
+			'title' => __( 'Life insurance advisors', 'iws-blocks' ),
+			'sub'   => '',
+		),
+		array(
+			'title' => __( 'Self-directed IRA advisors', 'iws-blocks' ),
+			'sub'   => '',
+		),
 	),
 );
 $iws_tagged_callout_1 = array(
-	'tag'   => __( 'Corporate Life', 'iws-blocks' ),
+	'tag'   => __( 'Corporate Life: the first move', 'iws-blocks' ),
 	'style' => array( 'spacing' => array( 'margin' => array( 'top' => '56px' ) ) ),
 );
 $iws_numbered_card_1  = array(
@@ -48,7 +60,7 @@ $iws_numbered_card_3  = array(
 );
 $iws_numbered_card_4  = array(
 	'number' => '04',
-	'label'  => __( 'Do It With a Team', 'iws-blocks' ),
+	'label'  => __( 'Do It with a Team', 'iws-blocks' ),
 );
 ?>
 <!-- wp:group {"anchor":"how","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
@@ -63,14 +75,17 @@ $iws_numbered_card_4  = array(
 			<!-- wp:heading -->
 			<h2 class="wp-block-heading"><?php esc_html_e( 'What makes Integrated Wealth Systems different', 'iws-blocks' ); ?></h2>
 			<!-- /wp:heading -->
-			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'You may not have a CPA, financial advisor or an estate attorney right now. Many of our clients who are employees didn\'t either. They didn\'t need this type of team at first because no one taught them how to build one.', 'iws-blocks' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-lead"} -->
+			<p class="is-style-lead"><?php esc_html_e( 'Picture a table. You are at the head of it. Around it sit the people who touch your money.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php echo wp_kses_post( __( 'Yet if you have a team like this right now, how often do they speak to each other? If the answer is never, <strong>you\'re in a trap created by the financial services industry.</strong> One where specialists work in silos, so you stay in the dark about how the wealthy keep more of their money. This system, built for the average consumer, shows up for you every April, in a tax bill that\'s bigger than it should be.', 'iws-blocks' ) ); ?></p>
+			<p><?php esc_html_e( 'You may not have a CPA, a financial advisor or an estate attorney yet. Many of our clients didn\'t when they first came to us. Nobody had ever taught them how to build a financial team, much less how to manage one.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Integrated Wealth Systems serves as your integrating layer. We\'re a coordinated team of tax strategists, entity specialists, trust attorneys and investment experts who work from the same wealth playbook. This means one plan, built before the year starts, designed for you to keep more of what you earn.', 'iws-blocks' ); ?></p>
+			<p><?php esc_html_e( 'But if you already have these professionals, here\'s a question: When was the last time your CPA, your financial advisor and your attorney sat in the same room talking about you? If the answer is never, you\'re not alone. You\'ve got specialists making decisions that affect one another without ever having a conversation. And every April, you may be paying the price for it.', 'iws-blocks' ); ?></p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph -->
+			<p><?php esc_html_e( 'No one integrates the playbook across all of these experts. I want transformation, not just information, so we build one team.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
@@ -88,42 +103,36 @@ $iws_numbered_card_4  = array(
 
 	<!-- wp:iws/tagged-callout <?php echo iws_blocks_attrs( $iws_tagged_callout_1 ); ?> -->
 	<!-- wp:paragraph -->
-	<p><?php echo wp_kses_post( __( 'Keep in mind, you can\'t optimize a paycheck. Your money is taxed before you get it. <strong>A legal operating company changes this.</strong> It gives you a structure to run income through and write expenses against, allowing you to grow your wealth. This is the first move in Corporate Life (which works even if you keep your job).', 'iws-blocks' ) ); ?></p>
+	<p><?php esc_html_e( 'As an employee, you have limited control over how your paycheck is taxed. A legitimate operating company introduces a different set of financial opportunities, including the ability to deduct qualifying business expenses and put more of your money to work. That\'s the first move in Corporate Life, and you don\'t have to give up your paycheck to get started.', 'iws-blocks' ); ?></p>
+	<!-- /wp:paragraph -->
+	<!-- wp:paragraph -->
+	<p><strong><?php esc_html_e( 'There is a sequence to all of this. Get it right and you create a domino effect. Get it wrong and you have a house of cards.', 'iws-blocks' ); ?></strong></p>
 	<!-- /wp:paragraph -->
 	<!-- /wp:iws/tagged-callout -->
 
-	<!-- wp:group {"style":{"spacing":{"blockGap":"14px","margin":{"top":"28px"}}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
-	<div class="wp-block-group" style="margin-top:28px">
+	<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"56px"}}}} -->
+	<h3 class="wp-block-heading" style="margin-top:56px"><?php esc_html_e( 'Make it. Keep it. Invest it. Do it with a team.', 'iws-blocks' ); ?></h3>
+	<!-- /wp:heading -->
+	<!-- wp:group {"style":{"spacing":{"blockGap":"14px","margin":{"top":"20px"}}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
+	<div class="wp-block-group" style="margin-top:20px">
 		<!-- wp:iws/numbered-card <?php echo iws_blocks_attrs( $iws_numbered_card_1 ); ?> -->
-		<!-- wp:heading {"level":3} -->
-		<h3 class="wp-block-heading"><?php esc_html_e( 'Build income and wealth at the same time', 'iws-blocks' ); ?></h3>
-		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p><?php echo wp_kses_post( __( 'Almost all other financial programs stress cutting back and paying off debt before investing. <strong>Integrated Wealth Systems shows you how to build income and wealth at the same time.</strong>', 'iws-blocks' ) ); ?></p>
+		<p><?php esc_html_e( 'Most financial programs tell you to spend less, pay off your debt and start investing someday. Live below your means. We say expand your means. I call your business your cash machine, and we teach you how to build income and wealth at the same time. Someday is not a strategy.', 'iws-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:iws/numbered-card -->
 		<!-- wp:iws/numbered-card <?php echo iws_blocks_attrs( $iws_numbered_card_2 ); ?> -->
-		<!-- wp:heading {"level":3} -->
-		<h3 class="wp-block-heading"><?php esc_html_e( 'Claim what\'s rightfully yours', 'iws-blocks' ); ?></h3>
-		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p><?php echo wp_kses_post( __( 'Even incorporated business owners overpay on taxes. Too many rely on default CPA advice that leaves legal savings on the table that the tax code allows. <strong>Integrated Wealth Systems makes sure you claim what\'s rightfully yours.</strong>', 'iws-blocks' ) ); ?></p>
+		<p><?php esc_html_e( 'Here is a question I ask in the room. How many of you have set up an LLC or an S corporation and know that 100% of your compliance is intact? Most people don\'t know. They\'re hoping. We teach you what to ask for, so the tax professionals at your table can do the work.', 'iws-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:iws/numbered-card -->
 		<!-- wp:iws/numbered-card <?php echo iws_blocks_attrs( $iws_numbered_card_3 ); ?> -->
-		<!-- wp:heading {"level":3} -->
-		<h3 class="wp-block-heading"><?php esc_html_e( 'Vet alternative investments with confidence', 'iws-blocks' ); ?></h3>
-		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p><?php echo wp_kses_post( __( 'The wealthy grow their wealth using alternative investments. <strong>Integrated Wealth Systems connects you to opportunities generating 10%-30% returns</strong>, and gives you a team and strategies for vetting them with confidence.', 'iws-blocks' ) ); ?></p>
+		<p><?php esc_html_e( 'Wealthy people don\'t rely on stocks alone. Integrated Wealth Systems shows you how alternative investments work, and gives you the knowledge, relationships and strategies to evaluate them.', 'iws-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:iws/numbered-card -->
 		<!-- wp:iws/numbered-card <?php echo iws_blocks_attrs( $iws_numbered_card_4 ); ?> -->
-		<!-- wp:heading {"level":3} -->
-		<h3 class="wp-block-heading"><?php esc_html_e( 'One coordinated team', 'iws-blocks' ); ?></h3>
-		<!-- /wp:heading -->
 		<!-- wp:paragraph -->
-		<p><?php echo wp_kses_post( __( 'The average consumer gets conflicting financial advice from professionals who don\'t talk to each other. <strong>Integrated Wealth Systems gives you one coordinated team.</strong> You begin with an audit of your last 3 years of taxes to get back what you overpaid.', 'iws-blocks' ) ); ?></p>
+		<p><?php esc_html_e( 'Conflicting strategies from professionals who never talk to each other isn\'t a wealth strategy. You get one coordinated team, starting with a look back at your last three years of returns. Nobody taught you how to lead this team, and that\'s why you\'re here. I\'m asking you to lead your own plan, built for your family. There is not one plan, because every family is different. Married, no kids. Blended families. So many combinations.', 'iws-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:iws/numbered-card -->
 	</div>
@@ -132,12 +141,12 @@ $iws_numbered_card_4  = array(
 	<!-- wp:group {"className":"is-style-section-dark","style":{"border":{"radius":"10px"},"spacing":{"margin":{"top":"44px"},"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group is-style-section-dark" style="border-radius:10px;margin-top:44px;padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
 		<!-- wp:paragraph {"style":{"typography":{"fontWeight":"700","lineHeight":"1.4"},"layout":{"selfStretch":"fixed","flexSize":"36rem"}},"fontSize":"large"} -->
-		<p class="has-large-font-size" style="font-weight:700;line-height:1.4"><?php esc_html_e( 'The quiz and your 1:1 call are your first two steps, so you can start building your wealth plan.', 'iws-blocks' ); ?></p>
+		<p class="has-large-font-size" style="font-weight:700;line-height:1.4"><?php esc_html_e( 'The quiz is your first step. Let\'s find out where you are and where to start.', 'iws-blocks' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/quiz/"><?php esc_html_e( 'Start the quiz', 'iws-blocks' ); ?></a></div>
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/quiz/"><?php esc_html_e( 'Take the quiz: Find my leak', 'iws-blocks' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

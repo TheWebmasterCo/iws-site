@@ -109,7 +109,7 @@ function iws_blocks_register_patterns() {
 	$patterns = array(
 		'iws-blocks/homepage'          => array(
 			'title'         => __( 'Homepage (full page)', 'iws-blocks' ),
-			'description'   => __( 'Every homepage section in the approved order, from the hero to the final call to action.', 'iws-blocks' ),
+			'description'   => __( 'Every homepage section in the approved order, from the hero to the final call to action and disclaimer.', 'iws-blocks' ),
 			'postTypes'     => array( 'page' ),
 			'blockTypes'    => array( 'core/post-content' ),
 			'viewportWidth' => 1400,
@@ -124,8 +124,8 @@ function iws_blocks_register_patterns() {
 			'description' => __( 'Dark band of press logos, placed right under the hero.', 'iws-blocks' ),
 		),
 		'iws-blocks/proof'             => array(
-			'title'       => __( 'Proof: stats and member stories', 'iws-blocks' ),
-			'description' => __( 'Results heading, four proof numbers including the Google rating, and the testimonial slider, on Parchment.', 'iws-blocks' ),
+			'title'       => __( 'Proof: client case studies', 'iws-blocks' ),
+			'description' => __( 'Three client case study videos, click to play, on Parchment.', 'iws-blocks' ),
 		),
 		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),
@@ -149,7 +149,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/video-band'        => array(
 			'title'       => __( 'The Big Table video band', 'iws-blocks' ),
-			'description' => __( 'Dark section with headline, click-to-play video, asset classes and the apply button.', 'iws-blocks' ),
+			'description' => __( 'Dark section with headline, community copy, click-to-play video and the apply button.', 'iws-blocks' ),
 		),
 		'iws-blocks/meet-loral'        => array(
 			'title'       => __( 'Meet Loral', 'iws-blocks' ),
@@ -158,6 +158,10 @@ function iws_blocks_register_patterns() {
 		'iws-blocks/scholarship'       => array(
 			'title'       => __( 'Scholarship', 'iws-blocks' ),
 			'description' => __( 'The Loral Langemeier Scholarship with its deadline ticket, on Champagne Glow.', 'iws-blocks' ),
+		),
+		'iws-blocks/disclaimer'        => array(
+			'title'       => __( 'Disclaimer fine print', 'iws-blocks' ),
+			'description' => __( 'Education, not tax or investment advice. Small centered text on Bedrock, above the footer.', 'iws-blocks' ),
 		),
 	);
 

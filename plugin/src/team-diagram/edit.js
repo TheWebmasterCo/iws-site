@@ -22,7 +22,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Specialists (3–6)', 'iws-blocks' ) }>
+				<PanelBody title={ __( 'Specialists (3–8)', 'iws-blocks' ) }>
 					{ nodes.map( ( node, i ) => (
 						<div key={ i } className="iws-team__edit-row">
 							<TextControl
@@ -62,7 +62,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Flex>
 						<Button
 							variant="secondary"
-							disabled={ nodes.length >= 6 }
+							disabled={ nodes.length >= 8 }
 							onClick={ () =>
 								setAttributes( {
 									nodes: [ ...nodes, { title: '', sub: '' } ],

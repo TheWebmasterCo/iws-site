@@ -22,3 +22,4 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:pattern {"slug":"iws-blocks/scholarship"} /-->
 <!-- wp:pattern {"slug":"iws/latest-content"} /-->
 <!-- wp:pattern {"slug":"iws/final-cta"} /-->
+<!-- wp:pattern {"slug":"iws-blocks/disclaimer"} /-->

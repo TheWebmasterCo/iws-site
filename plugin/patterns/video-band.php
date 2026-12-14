@@ -1,6 +1,6 @@
 <?php
 /**
- * Pattern: The Big Table band (headline, click-to-play video, asset classes, apply button). Registered in iws-blocks.php.
+ * Pattern: The Big Table band (headline, community copy, click-to-play video, apply button). Registered in iws-blocks.php.
  *
  * @package IWS_Blocks
  */
@@ -19,21 +19,6 @@ if ( $iws_poster ) {
 	$iws_lite_video_1['posterId']  = $iws_poster['id'];
 	$iws_lite_video_1['posterUrl'] = $iws_poster['url'];
 }
-$iws_pill_rail_1 = array(
-	'label'     => __( 'What members invest in', 'iws-blocks' ),
-	'items'     => array(
-		__( 'Real estate', 'iws-blocks' ),
-		__( 'Cannabis', 'iws-blocks' ),
-		__( 'Oil & gas', 'iws-blocks' ),
-		__( 'Storage units', 'iws-blocks' ),
-		__( 'Cryptocurrency', 'iws-blocks' ),
-	),
-	'className' => 'is-style-on-dark',
-	'style'     => array(
-		'typography' => array( 'textAlign' => 'center' ),
-		'spacing'    => array( 'margin' => array( 'top' => '18px' ) ),
-	),
-);
 ?>
 <!-- wp:group {"anchor":"bigtable","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1024px","wideSize":"1280px"}} -->
 <div id="bigtable" class="wp-block-group alignfull is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
@@ -45,31 +30,26 @@ $iws_pill_rail_1 = array(
 			<p class="is-style-eyebrow"><?php esc_html_e( 'The destination', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"display"} -->
-			<h2 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'The Big Table™', 'iws-blocks' ); ?></h2>
+			<h2 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'The Big Table', 'iws-blocks' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:column -->
 		<!-- wp:column {"verticalAlignment":"bottom"} -->
 		<div class="wp-block-column is-vertically-aligned-bottom">
 			<!-- wp:paragraph {"fontSize":"reading"} -->
-			<p class="has-reading-font-size"><?php echo wp_kses_post( __( 'When you\'re part of The Big Table, you sit alongside <strong>a global community of business owners</strong> investing in real estate, cannabis, oil and gas, storage units, cryptocurrency, and more. They share deals, as well as the numbers and strategies behind them.', 'iws-blocks' ) ); ?></p>
+			<p class="has-reading-font-size"><?php echo wp_kses_post( __( 'Pull up a chair. The Big Table is <strong>a global community of business owners</strong>. They learn to make more and to keep more, through tax strategy, corporate structure, trusts, life insurance and self-directed IRAs. Here, people share the numbers behind their deals: the strategies and what didn\'t go according to plan, not just the highlight reel.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
 	</div>
 	<!-- /wp:columns -->
-	<!-- wp:group {"style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"default"}} -->
-	<div class="wp-block-group">
-		<!-- wp:iws/lite-video <?php echo iws_blocks_attrs( $iws_lite_video_1 ); ?> /-->
-		<!-- wp:iws/pill-rail <?php echo iws_blocks_attrs( $iws_pill_rail_1 ); ?> /-->
-	</div>
-	<!-- /wp:group -->
+	<!-- wp:iws/lite-video <?php echo iws_blocks_attrs( $iws_lite_video_1 ); ?> /-->
 	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"56px","top":"24px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-center">
 		<!-- wp:column {"verticalAlignment":"center","width":"65%"} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:65%">
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'This is where you ask the questions you can\'t ask your CPA or financial advisor. You learn what\'s generating 10%-30% returns right now, from people doing the deals. And you walk away with a collective Rolodex (decades in the making) that keeps opening new doors for you.', 'iws-blocks' ); ?></p>
+			<p><?php esc_html_e( 'Ask the questions you don\'t know who else to ask. And gain a collective Rolodex, decades in the making, that opens doors long after you leave the room.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

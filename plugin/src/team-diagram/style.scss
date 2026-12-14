@@ -66,7 +66,8 @@
 			z-index: 1;
 			display: grid;
 			gap: 1px;
-			max-width: 190px;
+			width: max-content; // Near the stage edge the shrink-to-fit width would squeeze the label to a few letters.
+			max-width: 170px;
 			padding: 12px 16px;
 			border: 1px solid var(--wp--preset--color--sandstone, #d1c39e);
 			border-radius: 8px;

@@ -101,7 +101,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
 | `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |
 | `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side (Bedrock style: large gold price). Styles: Bedrock, Champagne. Optional Course schema. |
-| `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–6 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
+| `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–8 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
 | `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional "more details" link at the bottom. Styles: Bedrock (the homepage design: notched, gold amount), Light with stub. The notches take the color of the section behind them (`--iws-ticket-notch`; set for Champagne Glow). Optional Event schema. |
 | `iws/testimonial-slider` | Member stories from **Testimonials** (all, one program, or hand-picked), swipeable with arrows. Each story is a `<figure>` + `<blockquote>`; video stories use Lite Video. Native scroll-snap; the arrows only scroll the list, and are hidden until the script runs. No review schema (see below). |
 
@@ -120,19 +120,22 @@ Entered once in wp-admin, reused by blocks. They live in the plugin (`plugin/inc
 
 The homepage is built from section patterns, in the approved mockup's order (October 2026 mockup, `integratedwealthsystems.com/externals/iws/design/`). Each section is also its own pattern, so it can go on other pages.
 
+The copy is the final homepage copy Loral approved ("You're Not Broke - Final", December 2026). It keeps "transformation" in How it works ("I want transformation, not just information"): Loral approved that line, so it is an approved exception to the banned-words rule. Use the rule everywhere else.
+
 | Section | Pattern | Anchor |
 |---|---|---|
 | Hero (quiz button, Google rating chip, portrait) | `iws-blocks/hero-home` | |
 | As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
-| Results: heading, 3 Stats + Google rating tile, Testimonial Slider | `iws-blocks/proof` | `#proof` |
+| Client case studies: three Lite Videos | `iws-blocks/proof` | `#proof` |
 | Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
-| How it works: copy + Team Diagram, Corporate Life callout, four pillars, quiz band | `iws-blocks/how-it-works` | `#how` |
-| Programs: Millionaire Intensive Feature Split + three Link Group Cards | `iws-blocks/programs` | `#programs` |
-| The Big Table: headline, Lite Video, asset Pill Rail, apply button | `iws-blocks/video-band` | `#bigtable` |
+| How it works: copy + Team Diagram (7 specialists), Corporate Life callout, four pillars, quiz band | `iws-blocks/how-it-works` | `#how` |
+| Programs: Millionaire Intensive Feature Split, Income Acceleration note, three Link Group Cards | `iws-blocks/programs` | `#programs` |
+| The Big Table: headline, community copy, Lite Video, apply button | `iws-blocks/video-band` | `#bigtable` |
 | Meet Loral: sticky portrait and video beside her letter | `iws-blocks/meet-loral` | `#loral` |
 | Scholarship with the Countdown Ticket | `iws-blocks/scholarship` | `#scholarship` |
 | Latest podcast episodes and articles (Query Loops) | `iws/latest-content` (theme) | |
 | Final CTA | `iws/final-cta` (theme) | |
+| Disclaimer fine print | `iws-blocks/disclaimer` | `#disclaimer` |
 
 Also available: `iws-blocks/four-pillars` (heading + the four numbered cards, for program pages), `iws-blocks/stats-row`, and the theme's `iws/section-heading`.
 
@@ -150,5 +153,5 @@ wp iws homepage --status=draft     # or without --status to publish it as the fr
 - Images imported after the page was built: run `wp iws homepage --force` to rebuild it with them (it replaces edits made to the page since).
 - In wp-admin the same layout is offered as **Homepage (full page)** when you create a page.
 
-**After building it, add in the editor:** the Meet Loral video URL and Testimonials (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
+**After building it, add in the editor:** the Meet Loral video URL, and the three client case study videos. The case studies hold a placeholder Vimeo link until the new videos are ready: select each one and set its URL, title and poster in the sidebar. The Testimonial Slider is no longer on the homepage, but stays available for other pages (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
 
