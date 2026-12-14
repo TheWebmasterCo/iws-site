@@ -13,6 +13,18 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'IWS_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
+/**
+ * Version for one of the theme's files: its modified time, so a deploy (git
+ * pull) changes the URL and caches (WP Engine, browsers) fetch the new copy.
+ *
+ * @param string $file Path inside the theme.
+ * @return string
+ */
+function iws_theme_asset_version( $file ) {
+	$path = get_theme_file_path( $file );
+	return file_exists( $path ) ? (string) filemtime( $path ) : IWS_THEME_VERSION;
+}
+
 require_once __DIR__ . '/inc/performance.php';
 
 /**
@@ -33,7 +45,7 @@ function iws_theme_enqueue_styles() {
 		'iws-theme',
 		get_theme_file_uri( 'assets/css/theme.css' ),
 		array(),
-		IWS_THEME_VERSION
+		iws_theme_asset_version( 'assets/css/theme.css' )
 	);
 }
 add_action( 'wp_enqueue_scripts', 'iws_theme_enqueue_styles' );
@@ -85,7 +97,7 @@ function iws_theme_register_mega_nav() {
 			'handle' => 'iws-navigation-mega',
 			'src'    => get_theme_file_uri( 'assets/css/blocks/navigation-mega.css' ),
 			'path'   => get_theme_file_path( 'assets/css/blocks/navigation-mega.css' ),
-			'ver'    => IWS_THEME_VERSION,
+			'ver'    => iws_theme_asset_version( 'assets/css/blocks/navigation-mega.css' ),
 		)
 	);
 }
