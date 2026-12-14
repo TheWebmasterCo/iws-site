@@ -24,7 +24,9 @@ const IWS_BLOCKS_SEED_MEDIA_OPTION = 'iws_blocks_seed_media';
  * plugin (`file`, relative to the plugin folder):
  *
  * - Photos and the site logo are the live site's originals.
- * - Press logos are the live site's white logos, trimmed to their edges.
+ * - Press logos are vector traces of the live site's white logos (masters in
+ *   assets/press/*.svg), rendered to 240px-tall PNGs so they stay sharp on
+ *   high-density screens. The Media Library takes PNGs; SVG uploads stay off.
  * - The hero texture exists only in the approved mockup.
  *
  * @return array<string, array{url?: string, file?: string, title: string, alt: string}>
