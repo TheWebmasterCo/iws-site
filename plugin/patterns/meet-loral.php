@@ -7,6 +7,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Loral's portrait, once `wp iws media` has imported it (inc/seed-media.php).
+$iws_portrait     = iws_blocks_seed_media( 'loral-portrait' );
+$iws_portrait_src = $iws_portrait ? wp_get_attachment_image_url( $iws_portrait['id'], 'large' ) : '';
+$iws_image_1      = array(
+	'id'              => $iws_portrait ? $iws_portrait['id'] : 0,
+	'sizeSlug'        => 'large',
+	'linkDestination' => 'none',
+	'aspectRatio'     => '10/11',
+	'scale'           => 'contain',
+	'style'           => array( 'border' => array( 'radius' => '10px' ) ),
+);
+
 $iws_lite_video_1 = array(
 	'title'  => __( 'Meet Loral', 'iws-blocks' ),
 	'kicker' => __( 'Video', 'iws-blocks' ),
@@ -37,9 +49,15 @@ $iws_stat_3       = array(
 			<div class="wp-block-group is-style-sticky">
 				<!-- wp:group {"backgroundColor":"parchment","style":{"border":{"radius":"10px"}},"layout":{"type":"default"}} -->
 				<div class="wp-block-group has-parchment-background-color has-background" style="border-radius:10px">
+					<?php if ( $iws_portrait ) : ?>
+					<!-- wp:image <?php echo iws_blocks_attrs( $iws_image_1 ); ?> -->
+					<figure class="wp-block-image size-large has-custom-border"><img src="<?php echo esc_url( $iws_portrait_src ); ?>" alt="<?php echo esc_attr( $iws_portrait['alt'] ); ?>" class="wp-image-<?php echo (int) $iws_portrait['id']; ?>" style="border-radius:10px;aspect-ratio:10/11;object-fit:contain"/></figure>
+					<!-- /wp:image -->
+					<?php else : ?>
 					<!-- wp:image {"aspectRatio":"10/11","scale":"contain","style":{"border":{"radius":"10px"}}} -->
 					<figure class="wp-block-image has-custom-border"><img alt="<?php esc_attr_e( 'Loral Langemeier', 'iws-blocks' ); ?>" style="border-radius:10px;aspect-ratio:10/11;object-fit:contain"/></figure>
 					<!-- /wp:image -->
+					<?php endif; ?>
 				</div>
 				<!-- /wp:group -->
 				<!-- wp:iws/lite-video <?php echo iws_blocks_attrs( $iws_lite_video_1 ); ?> /-->
