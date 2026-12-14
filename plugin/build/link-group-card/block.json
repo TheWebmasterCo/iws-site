@@ -24,6 +24,17 @@
       "type": "number",
       "default": 3
     },
+    "goal": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "make",
+        "keep",
+        "invest",
+        "team"
+      ]
+    },
     "links": {
       "type": "array",
       "default": [],

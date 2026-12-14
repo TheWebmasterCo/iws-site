@@ -7,7 +7,8 @@
 		'wp-core-data',
 		'wp-data',
 		'wp-i18n',
+		'wp-primitives',
 		'wp-server-side-render'
 	),
-	'version' => '390d5b933587e7fdac04'
+	'version' => '9f58fe0a284858761844'
 );

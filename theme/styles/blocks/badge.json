@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Badge",
+	"slug": "badge",
+	"blockTypes": [ "core/paragraph" ],
+	"styles": {
+		"color": { "background": "var:preset|color|gold", "text": "var:preset|color|bedrock-deep" },
+		"border": { "radius": "4px" },
+		"spacing": { "padding": { "top": "6px", "bottom": "6px", "left": "10px", "right": "10px" } },
+		"typography": { "fontSize": "var:preset|font-size|x-small", "fontWeight": "900", "letterSpacing": "0.18em", "textTransform": "uppercase", "lineHeight": "1.4" }
+	}
+}

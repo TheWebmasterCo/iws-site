@@ -42,6 +42,10 @@
     {
       "name": "chip",
       "label": "Chip"
+    },
+    {
+      "name": "tile",
+      "label": "Tile (stats row)"
     }
   ],
   "supports": {

@@ -27,6 +27,10 @@ $iws_days    = $iws_seconds > 0 ? (int) ceil( $iws_seconds / DAY_IN_SECONDS ) : 
 $iws_closed  = $iws_deadline && $iws_seconds <= 0;
 $iws_facts   = array_filter( (array) ( $attributes['facts'] ?? array() ), fn( $f ) => ! empty( $f['label'] ) || ! empty( $f['value'] ) );
 
+$iws_link_text = trim( (string) ( $attributes['linkText'] ?? '' ) );
+$iws_link_url  = (string) ( $attributes['linkUrl'] ?? '' );
+$iws_link_new  = ! empty( $attributes['linkNewTab'] );
+
 $iws_context = array(
 	'deadline' => $iws_deadline ? $iws_deadline->format( DATE_ATOM ) : '',
 	'days'     => $iws_days,
@@ -38,15 +42,17 @@ $iws_context = array(
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'iws-ticket' . ( $iws_closed ? ' is-closed' : '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?> data-wp-interactive="iws/countdown" <?php echo wp_interactivity_data_wp_context( $iws_context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes context JSON. ?> data-wp-init="callbacks.tick" data-wp-class--is-closed="context.closed">
 	<div class="iws-ticket__main">
-		<?php if ( ! empty( $attributes['eyebrow'] ) ) : ?>
-			<p class="iws-ticket__eyebrow"><?php echo wp_kses_post( $attributes['eyebrow'] ); ?></p>
-		<?php endif; ?>
-		<?php if ( ! empty( $attributes['amount'] ) ) : ?>
-			<p class="iws-ticket__amount"><?php echo wp_kses_post( $attributes['amount'] ); ?></p>
-		<?php endif; ?>
-		<?php if ( ! empty( $attributes['amountLabel'] ) ) : ?>
-			<p class="iws-ticket__amount-label"><?php echo wp_kses_post( $attributes['amountLabel'] ); ?></p>
-		<?php endif; ?>
+		<div class="iws-ticket__top">
+			<?php if ( ! empty( $attributes['eyebrow'] ) ) : ?>
+				<p class="iws-ticket__eyebrow"><?php echo wp_kses_post( $attributes['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $attributes['amount'] ) ) : ?>
+				<p class="iws-ticket__amount"><?php echo wp_kses_post( $attributes['amount'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $attributes['amountLabel'] ) ) : ?>
+				<p class="iws-ticket__amount-label"><?php echo wp_kses_post( $attributes['amountLabel'] ); ?></p>
+			<?php endif; ?>
+		</div>
 		<?php if ( $iws_facts ) : ?>
 			<dl class="iws-ticket__facts">
 				<?php foreach ( $iws_facts as $iws_fact ) : ?>
@@ -75,5 +81,8 @@ $iws_context = array(
 			</span>
 			<strong class="iws-ticket__closed" data-wp-bind--hidden="!context.closed" <?php echo $iws_closed ? '' : 'hidden'; ?>><?php echo esc_html( $attributes['closedText'] ?? '' ); ?></strong>
 		</p>
+	<?php endif; ?>
+	<?php if ( $iws_link_text && $iws_link_url ) : ?>
+		<a class="iws-ticket__link" href="<?php echo esc_url( $iws_link_url ); ?>"<?php echo $iws_link_new ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $iws_link_text ); ?><?php echo $iws_link_new ? '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'iws-blocks' ) . '</span>' : ''; ?> <span aria-hidden="true">→</span></a>
 	<?php endif; ?>
 </div>

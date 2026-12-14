@@ -56,6 +56,18 @@ return array(
 				'type' => 'string',
 				'default' => 'Applications closed'
 			),
+			'linkText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkNewTab' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'kind' => array(
 				'type' => 'string',
 				'default' => 'deadline',
@@ -79,6 +91,17 @@ return array(
 			'eventPlace' => array(
 				'type' => 'string',
 				'default' => ''
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'dark',
+				'label' => 'Bedrock',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'light',
+				'label' => 'Light with stub'
 			)
 		),
 		'supports' => array(
@@ -413,6 +436,17 @@ return array(
 			'headingLevel' => array(
 				'type' => 'number',
 				'default' => 3
+			),
+			'goal' => array(
+				'type' => 'string',
+				'default' => '',
+				'enum' => array(
+					'',
+					'make',
+					'keep',
+					'invest',
+					'team'
+				)
 			),
 			'links' => array(
 				'type' => 'array',
@@ -829,6 +863,10 @@ return array(
 			array(
 				'name' => 'chip',
 				'label' => 'Chip'
+			),
+			array(
+				'name' => 'tile',
+				'label' => 'Tile (stats row)'
 			)
 		),
 		'supports' => array(
