@@ -65,7 +65,7 @@ $iws_link_group_card_3 = array(
 		<!-- wp:column {"verticalAlignment":"bottom"} -->
 		<div class="wp-block-column is-vertically-aligned-bottom">
 			<!-- wp:paragraph {"textColor":"muted"} -->
-			<p class="has-muted-color has-text-color"><?php esc_html_e( 'The right program for you depends on your quiz results. The most common starting point is The Millionaire Intensive.', 'iws-blocks' ); ?></p>
+			<p class="has-muted-color has-text-color"><?php esc_html_e( 'The right program depends on where you are and what you\'re trying to accomplish. For most people, the starting point is The Millionaire Intensive.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
@@ -80,18 +80,18 @@ $iws_link_group_card_3 = array(
 	<h3 class="wp-block-heading"><?php esc_html_e( 'The Millionaire Intensive', 'iws-blocks' ); ?></h3>
 	<!-- /wp:heading -->
 	<!-- wp:paragraph -->
-	<p><?php esc_html_e( 'The Millionaire Intensive is free. You get the full framework for living the Corporate Life. The Millionaire Intensive serves as a foundation and introduces you to integrated life.', 'iws-blocks' ); ?></p>
+	<p><?php esc_html_e( 'The Millionaire Intensive is free, and it\'s not a teaser. You\'ll learn the framework behind Corporate Life. Think of it as your foundation. Everything else we teach builds on it.', 'iws-blocks' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:list -->
 	<ul class="wp-block-list">
 		<!-- wp:list-item -->
-		<li><?php esc_html_e( 'How to keep more of what you earn', 'iws-blocks' ); ?></li>
+		<li><?php esc_html_e( 'Keep more of what you earn', 'iws-blocks' ); ?></li>
 		<!-- /wp:list-item -->
 		<!-- wp:list-item -->
-		<li><?php esc_html_e( 'Build a team that runs next to you', 'iws-blocks' ); ?></li>
+		<li><?php esc_html_e( 'Build a team that works alongside you', 'iws-blocks' ); ?></li>
 		<!-- /wp:list-item -->
 		<!-- wp:list-item -->
-		<li><?php esc_html_e( 'Put your cash flow to work growing your wealth', 'iws-blocks' ); ?></li>
+		<li><?php esc_html_e( 'Put your cash flow to work building wealth', 'iws-blocks' ); ?></li>
 		<!-- /wp:list-item -->
 	</ul>
 	<!-- /wp:list -->
@@ -103,6 +103,10 @@ $iws_link_group_card_3 = array(
 	</div>
 	<!-- /wp:buttons -->
 	<!-- /wp:iws/feature-split -->
+
+	<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"36px"}}}} -->
+	<p style="margin-top:36px"><?php echo wp_kses_post( __( '<strong>Not ready for The Big Table yet? Most people aren\'t.</strong> You may need to make more first, and that is what our Income Acceleration programs are for: real estate, publishing, business, marketing, or wherever you want to grow.', 'iws-blocks' ) ); ?></p>
+	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"style":{"spacing":{"blockGap":"14px","margin":{"top":"18px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 	<div class="wp-block-group" style="margin-top:18px">

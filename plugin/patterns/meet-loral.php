@@ -71,7 +71,7 @@ $iws_stat_3       = array(
 			<h2 class="wp-block-heading is-style-eyebrow"><?php esc_html_e( 'Meet Loral Langemeier', 'iws-blocks' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"fontSize":"clamp(22px, 2.4vw, 27px)","lineHeight":"1.45"}}} -->
-			<p class="is-style-lead" style="font-size:clamp(22px, 2.4vw, 27px);line-height:1.45"><?php echo wp_kses_post( __( 'People call me <strong>"The Millionaire Maker"</strong> because I\'ve created more than 10,000 of them.', 'iws-blocks' ) ); ?></p>
+			<p class="is-style-lead" style="font-size:clamp(22px, 2.4vw, 27px);line-height:1.45"><?php echo wp_kses_post( __( 'I\'m a farm girl from Nebraska and a six-time <em>New York Times</em> bestselling author. People call me <strong>"The Millionaire Maker."</strong> And one thing I\'ve learned about wealth is that it isn\'t about showing off. It\'s about having options.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:group {"style":{"spacing":{"blockGap":"10px","margin":{"top":"8px","bottom":"8px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
 			<div class="wp-block-group" style="margin-top:8px;margin-bottom:8px">
@@ -81,19 +81,19 @@ $iws_stat_3       = array(
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'What\'s my secret for doing this so consistently? I teach people how to make, invest and keep money. These are all different skillsets, and no one teaches them together.', 'iws-blocks' ); ?></p>
+			<p><?php esc_html_e( 'What do I teach? Three very different skills that most people lump into one: how to make money, how to invest it and how to keep it. Learning one without the others isn\'t enough, and neither is doing it alone.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php echo wp_kses_post( __( 'My approach led me to become a 6-time <em>New York Times</em> bestselling author. But books don\'t grow wealth. Communities full of people applying the right knowledge do.', 'iws-blocks' ) ); ?></p>
+			<p><?php esc_html_e( 'Books don\'t grow wealth. People applying what they\'ve learned do. That\'s why, more than two decades ago, I created Integrated Wealth Systems and The Big Table. I started in self-development, and I still believe the less you learn, the less you\'ll grow.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'This is why, more than two decades ago, I created Integrated Wealth Systems and The Big Table, the longest-standing wealth community out there.', 'iws-blocks' ); ?></p>
+			<p><?php echo wp_kses_post( __( '<strong>Trust, to me, is simple:</strong> show up, communicate quickly and make the hard calls when they matter. I don\'t expect you to have everything figured out. My job is to meet you where you are and help you get where you want to go.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php echo wp_kses_post( __( '<strong>I believe in relationships built on trust.</strong> This means showing up for you, communicating fast and making the hard calls when they matter most. You can expect me to meet you where you are today and take you where you want to go.', 'iws-blocks' ) ); ?></p>
+			<p><?php esc_html_e( 'Money touches nearly every decision you\'ll ever make. Schools taught us algebra, but nobody taught us how to build wealth. I want you to have the knowledge, the strategies and the community to build wealth that lasts for generations.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Money touches every decision you make. Yet traditional schooling doesn\'t give you the education to make money decisions well. I give you the strategies and community to make these decisions with confidence, so you can grow your wealth for generations to come.', 'iws-blocks' ); ?></p>
+			<p><?php echo wp_kses_post( __( 'What do you want your money to do for your family? Make your money work on purpose. <strong>Not passive. Pactive:</strong> active, on purpose.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"className":"is-style-signature"} -->
 			<p class="is-style-signature"><?php esc_html_e( 'Loral', 'iws-blocks' ); ?></p>
