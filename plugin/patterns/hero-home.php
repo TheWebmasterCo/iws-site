@@ -10,7 +10,6 @@ defined( 'ABSPATH' ) || exit;
 $iws_hero_1 = array(
 	'nameplateName' => 'Loral Langemeier',
 	'nameplateRole' => 'Bestselling Author · Speaker<br>Millionaire Maker &amp; Mentor',
-	'nameplateStat' => '<strong>10,000+</strong> millionaires created',
 );
 
 // Starter images, once `wp iws media` has imported them (inc/seed-media.php).

@@ -969,11 +969,10 @@ return array(
 		'example' => array(
 			'attributes' => array(
 				'items' => array(
-					'Real estate',
-					'Oil & gas',
-					'Storage units',
-					'Cannabis',
-					'Cryptocurrency'
+					'Tax strategists',
+					'Entity specialists',
+					'Trust attorneys',
+					'Investment experts'
 				)
 			)
 		),
@@ -1064,7 +1063,7 @@ return array(
 		'title' => 'Stat',
 		'category' => 'iws',
 		'icon' => 'chart-bar',
-		'description' => 'A proof number with a short label, such as 10,000+ millionaires created.',
+		'description' => 'A proof number with a short label, such as 6× NYT bestselling author.',
 		'keywords' => array(
 			'number',
 			'proof',
@@ -1114,8 +1113,8 @@ return array(
 		),
 		'example' => array(
 			'attributes' => array(
-				'value' => '10,000+',
-				'label' => 'millionaires created'
+				'value' => '6×',
+				'label' => 'NYT bestselling author'
 			)
 		),
 		'editorScript' => 'file:./index.js',
