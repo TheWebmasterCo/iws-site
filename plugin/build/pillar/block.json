@@ -17,7 +17,8 @@
   ],
   "usesContext": [
     "iws/pillarSteps",
-    "iws/pillarIndex"
+    "iws/pillarIndex",
+    "iws/pillarShowSteps"
   ],
   "attributes": {
     "icon": {

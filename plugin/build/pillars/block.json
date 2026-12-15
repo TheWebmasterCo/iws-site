@@ -6,7 +6,7 @@
   "title": "Pillar Sequence",
   "category": "iws",
   "icon": "editor-ol",
-  "description": "Ordered pillars, each in its own full-width band with an emblem. Every band opens with a step strip that links to the others.",
+  "description": "Ordered pillars, each in its own full-width band with an emblem. Optional: a step strip in each band, and alternating the emblem side.",
   "keywords": [
     "pillars",
     "steps",
@@ -43,5 +43,18 @@
   },
   "editorScript": "file:./index.js",
   "style": "file:./style-index.css",
-  "render": "file:./render.php"
+  "render": "file:./render.php",
+  "attributes": {
+    "steps": {
+      "type": "boolean",
+      "default": false
+    },
+    "alternate": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "providesContext": {
+    "iws/pillarShowSteps": "steps"
+  }
 }

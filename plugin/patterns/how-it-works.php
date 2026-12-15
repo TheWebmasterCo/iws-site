@@ -50,7 +50,6 @@ $iws_pillar_1         = array(
 	'anchor'  => 'make-money',
 	'icon'    => 'make',
 	'short'   => __( 'Make', 'iws-blocks' ),
-	'label'   => __( 'Make Money', 'iws-blocks' ),
 	'title'   => __( 'Make it.', 'iws-blocks' ),
 	'summary' => __( 'Build income and wealth at the same time.', 'iws-blocks' ),
 );
@@ -58,7 +57,6 @@ $iws_pillar_2         = array(
 	'anchor'  => 'keep-money',
 	'icon'    => 'keep',
 	'short'   => __( 'Keep', 'iws-blocks' ),
-	'label'   => __( 'Keep Money', 'iws-blocks' ),
 	'title'   => __( 'Keep it.', 'iws-blocks' ),
 	'summary' => __( 'Know what to ask for, so your tax team can do the work.', 'iws-blocks' ),
 );
@@ -66,7 +64,6 @@ $iws_pillar_3         = array(
 	'anchor'  => 'invest-money',
 	'icon'    => 'invest',
 	'short'   => __( 'Invest', 'iws-blocks' ),
-	'label'   => __( 'Invest Money', 'iws-blocks' ),
 	'title'   => __( 'Invest it.', 'iws-blocks' ),
 	'summary' => __( 'How alternative investments work, and how to evaluate them.', 'iws-blocks' ),
 );
@@ -74,7 +71,6 @@ $iws_pillar_4         = array(
 	'anchor'  => 'team',
 	'icon'    => 'team',
 	'short'   => __( 'Team', 'iws-blocks' ),
-	'label'   => __( 'Do It with a Team', 'iws-blocks' ),
 	'title'   => __( 'Do it with a team.', 'iws-blocks' ),
 	'summary' => __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ),
 );

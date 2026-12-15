@@ -10,7 +10,9 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$iws_class = 'iws-pillars' . ( ! empty( $attributes['alternate'] ) ? ' is-alternating' : '' );
 ?>
-<ol <?php echo get_block_wrapper_attributes( array( 'class' => 'iws-pillars' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
+<ol <?php echo get_block_wrapper_attributes( array( 'class' => $iws_class ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
 	<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered inner blocks. ?>
 </ol>

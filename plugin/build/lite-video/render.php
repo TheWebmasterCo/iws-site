@@ -47,8 +47,10 @@ if ( ! empty( $attributes['posterId'] ) ) {
 
 $iws_wrapper = get_block_wrapper_attributes(
 	array(
-		'class'               => ! empty( $attributes['framed'] ) ? 'is-framed' : '',
-		'data-wp-interactive' => 'iws/lite-video',
+		'class'                      => ! empty( $attributes['framed'] ) ? 'is-framed' : '',
+		'data-wp-interactive'        => 'iws/lite-video',
+		// A Case Study Carousel stops a video that leaves the middle.
+		'data-wp-on--iws-video-stop' => 'actions.stop',
 	)
 );
 $iws_context = array(

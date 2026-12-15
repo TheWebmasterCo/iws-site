@@ -1,6 +1,83 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'case-card' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/case-card',
+		'version' => '0.1.0',
+		'title' => 'Case Study Card',
+		'category' => 'iws',
+		'icon' => 'format-video',
+		'description' => 'One case study in a Case Study Carousel: its video, and a link to the full case study.',
+		'textdomain' => 'iws-blocks',
+		'parent' => array(
+			'iws/case-carousel'
+		),
+		'allowedBlocks' => array(
+			'iws/lite-video'
+		),
+		'attributes' => array(
+			'linkText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
+	'case-carousel' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/case-carousel',
+		'version' => '0.1.0',
+		'title' => 'Case Study Carousel',
+		'category' => 'iws',
+		'icon' => 'slides',
+		'description' => 'Case study videos with one large in the middle and the others smaller at the sides. Arrows, swipe or a click on a side card brings it to the middle. Without JavaScript the cards sit in a plain grid.',
+		'keywords' => array(
+			'case study',
+			'video',
+			'carousel',
+			'slider',
+			'testimonials'
+		),
+		'textdomain' => 'iws-blocks',
+		'allowedBlocks' => array(
+			'iws/case-card'
+		),
+		'attributes' => array(
+			'moreText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'moreUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'interactivity' => true
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
 	'countdown-ticket' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -999,7 +1076,8 @@ return array(
 		),
 		'usesContext' => array(
 			'iws/pillarSteps',
-			'iws/pillarIndex'
+			'iws/pillarIndex',
+			'iws/pillarShowSteps'
 		),
 		'attributes' => array(
 			'icon' => array(
@@ -1045,7 +1123,7 @@ return array(
 		'title' => 'Pillar Sequence',
 		'category' => 'iws',
 		'icon' => 'editor-ol',
-		'description' => 'Ordered pillars, each in its own full-width band with an emblem. Every band opens with a step strip that links to the others.',
+		'description' => 'Ordered pillars, each in its own full-width band with an emblem. Optional: a step strip in each band, and alternating the emblem side.',
 		'keywords' => array(
 			'pillars',
 			'steps',
@@ -1082,6 +1160,54 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php',
+		'attributes' => array(
+			'steps' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'alternate' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'providesContext' => array(
+			'iws/pillarShowSteps' => 'steps'
+		)
+	),
+	'reach-stats' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/reach-stats',
+		'version' => '0.1.0',
+		'title' => 'Reach Stats',
+		'category' => 'iws',
+		'icon' => 'groups',
+		'description' => 'Audience figures (subscribers, followers, Big Table members) from Settings → IWS Reach, counting up as they scroll into view.',
+		'keywords' => array(
+			'followers',
+			'subscribers',
+			'stats',
+			'social',
+			'numbers'
+		),
+		'textdomain' => 'iws-blocks',
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'interactivity' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
 		'render' => 'file:./render.php'
 	),
 	'review-badge' => array(
@@ -1153,6 +1279,39 @@ return array(
 			'attributes' => array(
 				'fallbackRating' => 4.9,
 				'fallbackCount' => 110
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'reviews-feed' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/reviews-feed',
+		'version' => '0.1.0',
+		'title' => 'Reviews Feed',
+		'category' => 'iws',
+		'icon' => 'star-filled',
+		'description' => 'Shows a reviews plugin\'s feed (Business Reviews Bundle collection) in IWS styling. Until the plugin and collection are set up, the cards placed inside show instead.',
+		'keywords' => array(
+			'reviews',
+			'testimonials',
+			'google'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'shortcode' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
 			)
 		),
 		'editorScript' => 'file:./index.js',

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/case-card",
+  "version": "0.1.0",
+  "title": "Case Study Card",
+  "category": "iws",
+  "icon": "format-video",
+  "description": "One case study in a Case Study Carousel: its video, and a link to the full case study.",
+  "textdomain": "iws-blocks",
+  "parent": [
+    "iws/case-carousel"
+  ],
+  "allowedBlocks": [
+    "iws/lite-video"
+  ],
+  "attributes": {
+    "linkText": {
+      "type": "string",
+      "default": ""
+    },
+    "linkUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
