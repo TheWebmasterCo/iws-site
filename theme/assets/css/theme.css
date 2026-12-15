@@ -363,3 +363,55 @@ html {
 .has-champagne-glow-gradient-background {
 	--iws-ticket-notch: #eed8a4;
 }
+
+/* Textures (Group styles "Texture: …"). A faint tile drawn in the section's
+   text colour, fading out toward the copy so text always sits on a clean
+   surface. Pair with a background from the Color panel. */
+[class*="is-style-texture-"] {
+	position: relative;
+	isolation: isolate;
+}
+
+[class*="is-style-texture-"]::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: currentcolor;
+	opacity: var(--iws-texture-strength, 0.07);
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+	pointer-events: none;
+}
+
+.is-style-texture-blueprint::before {
+	--iws-texture-strength: 0.12;
+	-webkit-mask-image: url(../textures/blueprint.svg), radial-gradient(ellipse 85% 100% at 100% 0%, #000 0%, transparent 80%);
+	mask-image: url(../textures/blueprint.svg), radial-gradient(ellipse 85% 100% at 100% 0%, #000 0%, transparent 80%);
+	-webkit-mask-repeat: repeat, no-repeat;
+	mask-repeat: repeat, no-repeat;
+}
+
+.is-style-texture-ledger::before {
+	--iws-texture-strength: 0.08;
+	-webkit-mask-image: url(../textures/ledger.svg), linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+	mask-image: url(../textures/ledger.svg), linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+	-webkit-mask-repeat: repeat, no-repeat;
+	mask-repeat: repeat, no-repeat;
+}
+
+.is-style-texture-contour::before {
+	--iws-texture-strength: 0.09;
+	-webkit-mask-image: url(../textures/contour.svg), linear-gradient(0deg, #000 0%, transparent 55%);
+	mask-image: url(../textures/contour.svg), linear-gradient(0deg, #000 0%, transparent 55%);
+	-webkit-mask-repeat: repeat, no-repeat;
+	mask-repeat: repeat, no-repeat;
+}
+
+.is-style-texture-network::before {
+	--iws-texture-strength: 0.12;
+	-webkit-mask-image: url(../textures/network.svg), linear-gradient(90deg, #000 0%, transparent 30%, transparent 70%, #000 100%);
+	mask-image: url(../textures/network.svg), linear-gradient(90deg, #000 0%, transparent 30%, transparent 70%, #000 100%);
+	-webkit-mask-repeat: repeat, no-repeat;
+	mask-repeat: repeat, no-repeat;
+}

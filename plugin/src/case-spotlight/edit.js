@@ -7,23 +7,19 @@ import {
 } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
 
-const CARD = [
-	'iws/case-card',
+const STORY = [
+	'iws/case-story',
 	{},
 	[ [ 'iws/lite-video', { kicker: 'Watch' } ] ],
 ];
-const TEMPLATE = [ CARD, CARD, CARD ];
+const TEMPLATE = [ STORY, STORY, STORY ];
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { moreText, moreUrl } = attributes;
-	const blockProps = useBlockProps( { className: 'iws-cases' } );
+	const blockProps = useBlockProps( { className: 'iws-spot' } );
 	const innerBlocksProps = useInnerBlocksProps(
-		{ className: 'iws-cases__track' },
-		{
-			template: TEMPLATE,
-			allowedBlocks: [ 'iws/case-card' ],
-			orientation: 'horizontal',
-		}
+		{ className: 'iws-spot__list' },
+		{ template: TEMPLATE, allowedBlocks: [ 'iws/case-story' ] }
 	);
 
 	return (
@@ -46,16 +42,14 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>
-				<p className="iws-cases__hint">
+				<p className="iws-spot__hint">
 					{ __(
-						'On the site the middle card shows large and the others slide in from the sides.',
+						'On the site the names sit in a list beside one large player; choosing a name plays that story.',
 						'iws-blocks'
 					) }
 				</p>
-				<div className="iws-cases__stage">
-					<ul { ...innerBlocksProps } />
-				</div>
-				<p className="iws-cases__more">
+				<ul { ...innerBlocksProps } />
+				<p className="iws-spot__more">
 					<RichText
 						tagName="span"
 						value={ moreText }

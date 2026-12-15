@@ -168,7 +168,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/proof'             => array(
 			'title'       => __( 'Proof: client case studies', 'iws-blocks' ),
-			'description' => __( 'Case study videos in a carousel, the middle one large, with links to the full case studies, on Parchment.', 'iws-blocks' ),
+			'description' => __( 'Client stories as a list beside one large video, with links to the full case studies, on Parchment.', 'iws-blocks' ),
 		),
 		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),

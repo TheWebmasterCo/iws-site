@@ -18,8 +18,8 @@ $iws_reviews = array(
 	array( __( 'Powerful wealth coaching, team and tools. Highly recommended', 'iws-blocks' ), 'Mark F.' ),
 );
 ?>
-<!-- wp:group {"anchor":"reviews","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"28px"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
-<div id="reviews" class="wp-block-group alignfull is-style-section-cream" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"anchor":"reviews","align":"full","className":"is-style-texture-contour","backgroundColor":"cream","textColor":"bedrock","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"28px"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<div id="reviews" class="wp-block-group alignfull is-style-texture-contour has-bedrock-color has-cream-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 	<div class="wp-block-group">
 		<!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"flex","orientation":"vertical"}} -->

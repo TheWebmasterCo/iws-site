@@ -8,8 +8,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"anchor":"reach","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
-<div id="reach" class="wp-block-group alignfull is-style-section-dark" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
+<!-- wp:group {"anchor":"reach","align":"full","className":"is-style-texture-network","backgroundColor":"bedrock","textColor":"on-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<div id="reach" class="wp-block-group alignfull is-style-texture-network has-on-dark-color has-bedrock-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
 	<!-- wp:iws/reach-stats /-->
 </div>
 <!-- /wp:group -->

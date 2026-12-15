@@ -1,0 +1,203 @@
+// Case Study Spotlight. Without JavaScript: every story in a plain grid, each
+// name above its video. Enhanced (desktop): the names form a list on the left
+// and the active story's video fills the large player on the right. Enhanced
+// (phones): each story opens under its own name.
+
+.iws-spot__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 40px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.iws-story {
+	margin: 0;
+}
+
+.iws-story__head {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.iws-story__tab {
+	display: grid;
+	gap: 4px;
+	width: 100%;
+	padding: 0 0 16px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 400;
+	text-align: left;
+}
+
+.iws-story__role {
+	color: var(--wp--preset--color--gold-ink, #735e0f);
+	font-size: var(--wp--preset--font-size--x-small, 12px);
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.iws-story__name {
+	font-size: var(--wp--preset--font-size--large, 21px);
+	font-weight: 900;
+	line-height: 1.25;
+}
+
+.iws-story__summary {
+	color: var(--wp--preset--color--muted, #5f5a57);
+	font-size: var(--wp--preset--font-size--small, 15px);
+	line-height: 1.5;
+}
+
+.iws-story__panel {
+	display: grid;
+	gap: 14px;
+	align-content: start;
+
+	> * {
+		margin-block: 0;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	.wp-block-iws-lite-video {
+		box-shadow: 0 18px 36px -22px rgba(43, 40, 41, 0.5);
+	}
+}
+
+.iws-story__more,
+.iws-spot__more {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--x-small, 12px);
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+
+	a {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+}
+
+.iws-story__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.iws-spot__more {
+	margin-top: 36px;
+	font-size: var(--wp--preset--font-size--small, 15px);
+	text-align: center;
+}
+
+// Enhanced: names are real choices.
+.iws-spot.is-enhanced {
+
+	.iws-spot__list {
+		gap: 0;
+	}
+
+	.iws-story__tab {
+		position: relative;
+		padding: 20px 24px;
+		border-bottom: 1px solid var(--wp--preset--color--sandstone, #d1c39e);
+		cursor: pointer;
+		transition: background-color 0.25s ease, box-shadow 0.25s ease;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: 3px;
+			background: var(--wp--preset--color--gold, #bc9c22);
+			transform: scaleY(0);
+			transition: transform 0.3s ease;
+		}
+
+		&:hover {
+			background-color: rgba(255, 255, 255, 0.5);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp--preset--color--gold-ink, #735e0f);
+			outline-offset: -2px;
+		}
+	}
+
+	.iws-story__summary {
+		display: none;
+	}
+
+	.is-active {
+
+		.iws-story__tab {
+			border-bottom-color: transparent;
+			background-color: var(--wp--preset--color--white, #fff);
+			box-shadow: 0 10px 24px -18px rgba(43, 40, 41, 0.4);
+
+			&::before {
+				transform: scaleY(1);
+			}
+		}
+
+		.iws-story__summary {
+			display: block;
+		}
+	}
+
+	.iws-story__panel {
+		padding: 20px 0 28px;
+	}
+}
+
+@media (min-width: 900px) {
+
+	.iws-spot.is-enhanced {
+
+		.iws-spot__list {
+			grid-template-columns: minmax(280px, 4fr) 8fr;
+			grid-template-rows: repeat(var(--iws-spot-count, 3), auto) 1fr;
+			column-gap: clamp(32px, 4vw, 56px);
+		}
+
+		.iws-story {
+			display: contents;
+		}
+
+		.iws-story__head {
+			grid-column: 1;
+		}
+
+		.iws-story__panel {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			padding: 0;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iws-spot .iws-story__tab,
+	.iws-spot .iws-story__tab::before {
+		transition: none;
+	}
+}

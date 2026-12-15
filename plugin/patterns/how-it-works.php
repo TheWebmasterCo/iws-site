@@ -71,8 +71,8 @@ $iws_pillar_4       = array(
 	'summary' => __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ),
 );
 ?>
-<!-- wp:group {"anchor":"how","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
-<div id="how" class="wp-block-group alignfull is-style-section-cream" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"anchor":"how","align":"full","className":"is-style-texture-blueprint","backgroundColor":"cream","textColor":"bedrock","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<div id="how" class="wp-block-group alignfull is-style-texture-blueprint has-bedrock-color has-cream-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px"}} -->
 	<div class="wp-block-group">
 		<!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} -->

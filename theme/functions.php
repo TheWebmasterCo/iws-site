@@ -116,6 +116,24 @@ function iws_theme_register_block_styles() {
 			'label' => __( 'Stays in view', 'iws' ),
 		)
 	);
+	// Textures: a faint pattern drawn in the section's own text colour, so the
+	// same style works on light and dark backgrounds. Pick the background in
+	// the Color panel. Tiles are in assets/textures/.
+	$iws_textures = array(
+		'blueprint' => __( 'Texture: Blueprint', 'iws' ),
+		'ledger'    => __( 'Texture: Ledger', 'iws' ),
+		'contour'   => __( 'Texture: Contour', 'iws' ),
+		'network'   => __( 'Texture: Network', 'iws' ),
+	);
+	foreach ( $iws_textures as $iws_slug => $iws_label ) {
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'texture-' . $iws_slug,
+				'label' => $iws_label,
+			)
+		);
+	}
 	register_block_style(
 		'core/post-template',
 		array(
