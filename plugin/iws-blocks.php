@@ -26,6 +26,7 @@ require_once IWS_BLOCKS_DIR . '/inc/schema.php';
 require_once IWS_BLOCKS_DIR . '/inc/post-types.php';
 require_once IWS_BLOCKS_DIR . '/inc/navigation.php';
 require_once IWS_BLOCKS_DIR . '/inc/seed-media.php';
+require_once IWS_BLOCKS_DIR . '/inc/pillars.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once IWS_BLOCKS_DIR . '/inc/cli.php';

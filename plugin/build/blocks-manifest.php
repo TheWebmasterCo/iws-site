@@ -980,6 +980,110 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'pillar' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/pillar',
+		'version' => '0.1.0',
+		'title' => 'Pillar',
+		'category' => 'iws',
+		'icon' => 'flag',
+		'description' => 'One pillar in a Pillar Sequence: emblem, name, title, one-line summary and the full text.',
+		'keywords' => array(
+			'pillar',
+			'step'
+		),
+		'textdomain' => 'iws-blocks',
+		'parent' => array(
+			'iws/pillars'
+		),
+		'usesContext' => array(
+			'iws/pillarSteps',
+			'iws/pillarIndex'
+		),
+		'attributes' => array(
+			'icon' => array(
+				'type' => 'string',
+				'enum' => array(
+					'make',
+					'keep',
+					'invest',
+					'team'
+				),
+				'default' => 'make'
+			),
+			'short' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'summary' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
+	'pillars' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/pillars',
+		'version' => '0.1.0',
+		'title' => 'Pillar Sequence',
+		'category' => 'iws',
+		'icon' => 'editor-ol',
+		'description' => 'Ordered pillars, each in its own full-width band with an emblem. Every band opens with a step strip that links to the others.',
+		'keywords' => array(
+			'pillars',
+			'steps',
+			'sequence',
+			'make',
+			'keep',
+			'invest',
+			'team'
+		),
+		'textdomain' => 'iws-blocks',
+		'allowedBlocks' => array(
+			'iws/pillar'
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'full'
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'iws/pillar',
+					'attributes' => array(
+						'icon' => 'make',
+						'short' => 'Make',
+						'label' => 'Make Money',
+						'title' => 'Make it.',
+						'summary' => 'Build income and wealth at the same time.'
+					)
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'review-badge' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
