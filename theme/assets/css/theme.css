@@ -79,11 +79,76 @@ html {
 	}
 }
 
-/* Sticky site header. */
+/* Sticky site header. The template part's wrapper is flattened so the header
+   sticks for the whole page, not only inside its wrapper. */
+.wp-block-template-part:has(> .iws-site-head) {
+	display: contents;
+}
+
 .iws-site-head {
 	position: sticky;
 	top: 0;
 	z-index: 50;
+}
+
+/* Over-the-hero header. On a page that opens with the Hero block, the utility
+   bar and header sit see-through on top of the hero, and the header turns
+   solid Bedrock with its gold rule as the page scrolls. The logo starts large
+   and settles to its usual 210px. Browsers without scroll-driven animations
+   keep the solid header. */
+@supports (animation-timeline: scroll()) {
+
+	body:has(.iws-builder > .wp-block-iws-hero:first-child) {
+
+		.iws-util,
+		.iws-site-head {
+			background-color: transparent !important;
+		}
+
+		.iws-site-head {
+			border-bottom-color: transparent !important;
+		}
+
+		.iws-site-head::before {
+			content: "";
+			position: absolute;
+			inset: 0 0 -3px;
+			z-index: -1;
+			border-bottom: 3px solid var(--wp--preset--color--gold);
+			background-color: var(--wp--preset--color--bedrock);
+			opacity: 0;
+			animation: iws-head-solid linear both;
+			animation-timeline: scroll(root);
+			animation-range: 40px 160px;
+		}
+
+		/* The hero runs up behind the header; its copy stays where it was. */
+		.iws-builder > .wp-block-iws-hero:first-child {
+			margin-block-start: -240px;
+			padding-block-start: 240px;
+		}
+	}
+
+	.iws-site-head .wp-block-site-logo img {
+		transform-origin: left center;
+		animation: iws-logo-settle linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 160px;
+	}
+}
+
+@keyframes iws-head-solid {
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes iws-logo-settle {
+
+	to {
+		transform: scale(var(--iws-logo-settled, 0.75));
+	}
 }
 
 /* Utility bar above it: stacked over the sticky header so the Member Login
@@ -118,8 +183,16 @@ html {
 }
 
 .iws-site-head .wp-block-site-logo img {
-	width: clamp(120px, 30vw, 210px);
+	width: clamp(120px, 20vw, 280px);
 	height: auto;
+}
+
+/* Phones: the logo is already at its smallest; it doesn't shrink further. */
+@media (max-width: 781px) {
+
+	.iws-site-head {
+		--iws-logo-settled: 1;
+	}
 }
 
 .iws-head-cta .wp-block-button__link {

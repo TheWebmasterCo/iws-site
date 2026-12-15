@@ -1,13 +1,13 @@
 <?php
 /**
- * Pattern: How it works (why IWS is different, team diagram, Corporate Life), then the four pillars as a Pillar Sequence and the quiz band. Registered in iws-blocks.php.
+ * Pattern: How it works (why IWS is different with the Team Diagram as its centrepiece, then Corporate Life as a dark band), then the four pillars as a Pillar Sequence and the quiz band. Registered in iws-blocks.php.
  *
  * @package IWS_Blocks
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$iws_team_diagram_1   = array(
+$iws_team_diagram_1 = array(
 	'hubTitle' => __( 'One plan', 'iws-blocks' ),
 	'hubText'  => __( 'built before the year starts', 'iws-blocks' ),
 	'caption'  => __( 'One team, working from the same playbook. Timing is a tax strategy, too.', 'iws-blocks' ),
@@ -42,32 +42,28 @@ $iws_team_diagram_1   = array(
 		),
 	),
 );
-$iws_tagged_callout_1 = array(
-	'tag'   => __( 'Corporate Life: the first move', 'iws-blocks' ),
-	'style' => array( 'spacing' => array( 'margin' => array( 'top' => '56px' ) ) ),
-);
-$iws_pillar_1         = array(
+$iws_pillar_1       = array(
 	'anchor'  => 'make-money',
 	'icon'    => 'make',
 	'short'   => __( 'Make', 'iws-blocks' ),
 	'title'   => __( 'Make it.', 'iws-blocks' ),
 	'summary' => __( 'Build income and wealth at the same time.', 'iws-blocks' ),
 );
-$iws_pillar_2         = array(
+$iws_pillar_2       = array(
 	'anchor'  => 'keep-money',
 	'icon'    => 'keep',
 	'short'   => __( 'Keep', 'iws-blocks' ),
 	'title'   => __( 'Keep it.', 'iws-blocks' ),
 	'summary' => __( 'Know what to ask for, so your tax team can do the work.', 'iws-blocks' ),
 );
-$iws_pillar_3         = array(
+$iws_pillar_3       = array(
 	'anchor'  => 'invest-money',
 	'icon'    => 'invest',
 	'short'   => __( 'Invest', 'iws-blocks' ),
 	'title'   => __( 'Invest it.', 'iws-blocks' ),
 	'summary' => __( 'How alternative investments work, and how to evaluate them.', 'iws-blocks' ),
 );
-$iws_pillar_4         = array(
+$iws_pillar_4       = array(
 	'anchor'  => 'team',
 	'icon'    => 'team',
 	'short'   => __( 'Team', 'iws-blocks' ),
@@ -75,52 +71,63 @@ $iws_pillar_4         = array(
 	'summary' => __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ),
 );
 ?>
-<!-- wp:group {"anchor":"how","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"how","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
 <div id="how" class="wp-block-group alignfull is-style-section-cream" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"56px","top":"32px"}}}} -->
+	<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px"}} -->
+	<div class="wp-block-group">
+		<!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} -->
+		<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'How it works', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"textAlign":"center"} -->
+		<h2 class="wp-block-heading has-text-align-center"><?php esc_html_e( 'What makes Integrated Wealth Systems different', 'iws-blocks' ); ?></h2>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"align":"center","className":"is-style-lead"} -->
+		<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'Picture a table. You are at the head of it. Around it sit the people who touch your money.', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:iws/team-diagram <?php echo iws_blocks_attrs( $iws_team_diagram_1 ); ?> /-->
+
+	<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px"}} -->
+	<div class="wp-block-group">
+		<!-- wp:paragraph -->
+		<p><?php esc_html_e( 'You may not have a CPA, a financial advisor or an estate attorney yet. Many of our clients didn\'t when they first came to us. Nobody had ever taught them how to build a financial team, much less how to manage one.', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p><?php esc_html_e( 'But if you already have these professionals, here\'s a question: When was the last time your CPA, your financial advisor and your attorney sat in the same room talking about you? If the answer is never, you\'re not alone. You\'ve got specialists making decisions that affect one another without ever having a conversation. And every April, you may be paying the price for it.', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p><?php esc_html_e( 'No one integrates the playbook across all of these experts. I want transformation, not just information, so we build one team.', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"anchor":"corporate-life","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<div id="corporate-life" class="wp-block-group alignfull is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-center">
-		<!-- wp:column {"verticalAlignment":"center"} -->
-		<div class="wp-block-column is-vertically-aligned-center">
+		<!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
+		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
 			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'How it works', 'iws-blocks' ); ?></p>
+			<p class="is-style-eyebrow"><?php esc_html_e( 'Corporate Life: the first move', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
-			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'What makes Integrated Wealth Systems different', 'iws-blocks' ); ?></h2>
-			<!-- /wp:heading -->
-			<!-- wp:paragraph {"className":"is-style-lead"} -->
-			<p class="is-style-lead"><?php esc_html_e( 'Picture a table. You are at the head of it. Around it sit the people who touch your money.', 'iws-blocks' ); ?></p>
-			<!-- /wp:paragraph -->
-			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'You may not have a CPA, a financial advisor or an estate attorney yet. Many of our clients didn\'t when they first came to us. Nobody had ever taught them how to build a financial team, much less how to manage one.', 'iws-blocks' ); ?></p>
-			<!-- /wp:paragraph -->
-			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'But if you already have these professionals, here\'s a question: When was the last time your CPA, your financial advisor and your attorney sat in the same room talking about you? If the answer is never, you\'re not alone. You\'ve got specialists making decisions that affect one another without ever having a conversation. And every April, you may be paying the price for it.', 'iws-blocks' ); ?></p>
-			<!-- /wp:paragraph -->
-			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'No one integrates the playbook across all of these experts. I want transformation, not just information, so we build one team.', 'iws-blocks' ); ?></p>
+			<!-- wp:paragraph {"fontSize":"reading"} -->
+			<p class="has-reading-font-size"><?php esc_html_e( 'As an employee, you have limited control over how your paycheck is taxed. A legitimate operating company introduces a different set of financial opportunities, including the ability to deduct qualifying business expenses and put more of your money to work. That\'s the first move in Corporate Life, and you don\'t have to give up your paycheck to get started.', 'iws-blocks' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
-		<!-- wp:column {"verticalAlignment":"center"} -->
-		<div class="wp-block-column is-vertically-aligned-center">
-			<!-- wp:group {"className":"is-style-card","style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"20px","right":"20px"}}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group is-style-card" style="padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px">
-				<!-- wp:iws/team-diagram <?php echo iws_blocks_attrs( $iws_team_diagram_1 ); ?> /-->
-			</div>
-			<!-- /wp:group -->
+		<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
+		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
+			<!-- wp:paragraph {"className":"is-style-pull","textColor":"white","fontSize":"xx-large","style":{"typography":{"fontWeight":"900","lineHeight":"1.2"},"spacing":{"padding":{"left":"24px"}}}} -->
+			<p class="is-style-pull has-white-color has-text-color has-xx-large-font-size" style="padding-left:24px;font-weight:900;line-height:1.2"><?php esc_html_e( 'There is a sequence to all of this. Get it right and you create a domino effect. Get it wrong and you have a house of cards.', 'iws-blocks' ); ?></p>
+			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
 	</div>
 	<!-- /wp:columns -->
-
-	<!-- wp:iws/tagged-callout <?php echo iws_blocks_attrs( $iws_tagged_callout_1 ); ?> -->
-	<!-- wp:paragraph -->
-	<p><?php esc_html_e( 'As an employee, you have limited control over how your paycheck is taxed. A legitimate operating company introduces a different set of financial opportunities, including the ability to deduct qualifying business expenses and put more of your money to work. That\'s the first move in Corporate Life, and you don\'t have to give up your paycheck to get started.', 'iws-blocks' ); ?></p>
-	<!-- /wp:paragraph -->
-	<!-- wp:paragraph -->
-	<p><strong><?php esc_html_e( 'There is a sequence to all of this. Get it right and you create a domino effect. Get it wrong and you have a house of cards.', 'iws-blocks' ); ?></strong></p>
-	<!-- /wp:paragraph -->
-	<!-- /wp:iws/tagged-callout -->
 </div>
 <!-- /wp:group -->
 
