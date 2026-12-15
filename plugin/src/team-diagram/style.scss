@@ -23,6 +23,19 @@
 		}
 	}
 
+	// Light motion: the dashes drift in toward the hub, and the hub's outer
+	// ring breathes. Both stop for people who ask for reduced motion.
+	@media (prefers-reduced-motion: no-preference) {
+
+		.iws-team__lines line {
+			animation: iws-team-flow 1.8s linear infinite;
+		}
+
+		.iws-team__hub {
+			animation: iws-team-breathe 4.5s ease-in-out infinite;
+		}
+	}
+
 	.iws-team__hub {
 		position: absolute;
 		left: 50%;
@@ -105,6 +118,7 @@
 		.iws-team__hub {
 			background: var(--wp--preset--color--bedrock-deep, #2b2829);
 			box-shadow: 0 0 0 14px rgba(188, 156, 34, 0.15);
+			--iws-team-glow: rgba(188, 156, 34, 0.08);
 
 			strong {
 				color: var(--wp--preset--color--white, #fff);
@@ -159,5 +173,19 @@
 				transform: none;
 			}
 		}
+	}
+}
+
+@keyframes iws-team-flow {
+
+	to {
+		stroke-dashoffset: 10;
+	}
+}
+
+@keyframes iws-team-breathe {
+
+	50% {
+		box-shadow: 0 0 0 22px var(--iws-team-glow, rgba(241, 218, 168, 0.2));
 	}
 }

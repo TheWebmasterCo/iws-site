@@ -84,6 +84,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
   - Variations live in `theme/styles/blocks/`; the two that need more than a variation can express (Stays in view, Media cards) are registered in `functions.php` with their CSS in `theme.css`.
 - **Font sizes:** the presets include **Reading (18px)** for the mockup's larger body copy; like the small sizes it stays fixed on phones. Signature (26px) and the latest-content row headings (22px) are set in `theme.css`, because WordPress makes custom block font sizes fluid and would shrink them.
 - **Patterns:** every section is in one inserter group, **IWS Sections** (theme and plugin patterns together); whole pages, such as the homepage, are in **IWS Pages**.
+- **Header:** sticky. On any page whose content opens with the **Hero** block, the utility bar and header sit see-through over the hero and turn solid Bedrock with the gold rule as you scroll; the logo starts at 280px and settles to 210px. Nothing to switch on: start a page with the Hero to get it. Browsers without scroll-driven animations (currently Firefox) keep the solid header.
 - **Templates:** use **Builder (full width, no title)** for pages assembled from sections; the normal Page template is for text pages.
 
 ## Blocks
@@ -105,7 +106,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
 | `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |
 | `iws/feature-split` | Program spotlight in an `<article>`: copy blocks + a price/"stamp" panel, either side (Bedrock style: large gold price). Styles: Bedrock, Champagne. Optional Course schema. |
-| `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–8 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. |
+| `iws/team-diagram` | Specialists around one shared plan: a `<figure>` with a real list (3–8 items); lines are decorative SVG. Stacks into a grid on phones. Styles: On light, On dark. Light motion: the dashed lines drift in toward the hub and its ring breathes (off with reduced motion). |
 | `iws/countdown-ticket` | Deadline ticket with days left; recalculates on load (so cached pages stay right) and switches to the closed text by itself. Details are a `<dl>`, the date a `<time>`. Optional "more details" link at the bottom. Styles: Bedrock (the homepage design: notched, gold amount), Light with stub. The notches take the color of the section behind them (`--iws-ticket-notch`; set for Champagne Glow). Optional Event schema. |
 | `iws/testimonial-slider` | Member stories from **Testimonials** (all, one program, or hand-picked), swipeable with arrows. Each story is a `<figure>` + `<blockquote>`; video stories use Lite Video. Native scroll-snap; the arrows only scroll the list, and are hidden until the script runs. No review schema (see below). |
 
