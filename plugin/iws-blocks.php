@@ -27,6 +27,7 @@ require_once IWS_BLOCKS_DIR . '/inc/post-types.php';
 require_once IWS_BLOCKS_DIR . '/inc/navigation.php';
 require_once IWS_BLOCKS_DIR . '/inc/seed-media.php';
 require_once IWS_BLOCKS_DIR . '/inc/pillars.php';
+require_once IWS_BLOCKS_DIR . '/inc/reach.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once IWS_BLOCKS_DIR . '/inc/cli.php';
@@ -37,6 +38,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
  */
 function iws_blocks_deactivate() {
 	wp_clear_scheduled_hook( IWS_BLOCKS_GOOGLE_CRON );
+	wp_clear_scheduled_hook( IWS_BLOCKS_REACH_CRON );
 }
 register_deactivation_hook( __FILE__, 'iws_blocks_deactivate' );
 
@@ -55,6 +57,15 @@ function iws_blocks_register() {
 	iws_blocks_version_styles();
 
 	// Image style for menu panels: a play mark over a still that links to a video.
+	// Quote style for review cards (Reviews Feed fallback).
+	register_block_style(
+		'core/quote',
+		array(
+			'name'  => 'review',
+			'label' => __( 'Review', 'iws-blocks' ),
+		)
+	);
+
 	register_block_style(
 		'core/image',
 		array(
@@ -157,7 +168,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/proof'             => array(
 			'title'       => __( 'Proof: client case studies', 'iws-blocks' ),
-			'description' => __( 'Three client case study videos, click to play, on Parchment.', 'iws-blocks' ),
+			'description' => __( 'Case study videos in a carousel, the middle one large, with links to the full case studies, on Parchment.', 'iws-blocks' ),
 		),
 		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),
@@ -169,7 +180,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/how-it-works'      => array(
 			'title'       => __( 'How it works', 'iws-blocks' ),
-			'description' => __( 'What makes IWS different, the team diagram, Corporate Life, the four pillars and the quiz band, on Cream.', 'iws-blocks' ),
+			'description' => __( 'What makes IWS different, the team diagram and Corporate Life on Cream, then the four pillars as a Pillar Sequence and the quiz band.', 'iws-blocks' ),
 		),
 		'iws-blocks/four-pillars'      => array(
 			'title'       => __( 'Four pillars', 'iws-blocks' ),
@@ -186,6 +197,14 @@ function iws_blocks_register_patterns() {
 		'iws-blocks/meet-loral'        => array(
 			'title'       => __( 'Meet Loral', 'iws-blocks' ),
 			'description' => __( 'Portrait and video that stay in view beside Loral\'s letter, credentials and signature.', 'iws-blocks' ),
+		),
+		'iws-blocks/reach'             => array(
+			'title'       => __( 'Reach band', 'iws-blocks' ),
+			'description' => __( 'Subscriber, follower and Big Table member figures on Bedrock. Figures live under Settings → IWS Reach.', 'iws-blocks' ),
+		),
+		'iws-blocks/reviews'           => array(
+			'title'       => __( 'Client reviews', 'iws-blocks' ),
+			'description' => __( 'Heading, Google rating and the reviews feed (the reviews plugin once connected, sample cards until then), on Cream.', 'iws-blocks' ),
 		),
 		'iws-blocks/scholarship'       => array(
 			'title'       => __( 'Scholarship', 'iws-blocks' ),

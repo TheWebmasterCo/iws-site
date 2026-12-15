@@ -10,17 +10,33 @@
 	"keywords": [ "pillar", "step" ],
 	"textdomain": "iws-blocks",
 	"parent": [ "iws/pillars" ],
-	"usesContext": [ "iws/pillarSteps", "iws/pillarIndex" ],
+	"usesContext": [
+		"iws/pillarSteps",
+		"iws/pillarIndex",
+		"iws/pillarShowSteps"
+	],
 	"attributes": {
 		"icon": {
 			"type": "string",
 			"enum": [ "make", "keep", "invest", "team" ],
 			"default": "make"
 		},
-		"short": { "type": "string", "default": "" },
-		"label": { "type": "string", "default": "" },
-		"title": { "type": "string", "default": "" },
-		"summary": { "type": "string", "default": "" }
+		"short": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"summary": {
+			"type": "string",
+			"default": ""
+		}
 	},
 	"supports": {
 		"html": false,

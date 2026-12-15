@@ -1,5 +1,10 @@
 import { __ } from '@wordpress/i18n';
-import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
+import {
+	InspectorControls,
+	useBlockProps,
+	useInnerBlocksProps,
+} from '@wordpress/block-editor';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 
 const TEMPLATE = [
 	[ 'iws/pillar', { icon: 'make', short: __( 'Make', 'iws-blocks' ) } ],
@@ -8,13 +13,44 @@ const TEMPLATE = [
 	[ 'iws/pillar', { icon: 'team', short: __( 'Team', 'iws-blocks' ) } ],
 ];
 
-export default function Edit() {
-	const blockProps = useBlockProps( { className: 'iws-pillars' } );
+export default function Edit( { attributes, setAttributes } ) {
+	const { steps, alternate } = attributes;
+	const blockProps = useBlockProps( {
+		className: 'iws-pillars' + ( alternate ? ' is-alternating' : '' ),
+	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		template: TEMPLATE,
 		allowedBlocks: [ 'iws/pillar' ],
 		orientation: 'vertical',
 	} );
 
-	return <ol { ...innerBlocksProps } />;
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( 'Layout', 'iws-blocks' ) }>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Step strip in each band', 'iws-blocks' ) }
+						help={ __(
+							'Repeats a linked "01 Make · 02 Keep…" strip at the top of every pillar.',
+							'iws-blocks'
+						) }
+						checked={ steps }
+						onChange={ ( next ) =>
+							setAttributes( { steps: next } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Alternate emblem side', 'iws-blocks' ) }
+						checked={ alternate }
+						onChange={ ( next ) =>
+							setAttributes( { alternate: next } )
+						}
+					/>
+				</PanelBody>
+			</InspectorControls>
+			<ol { ...innerBlocksProps } />
+		</>
+	);
 }

@@ -24,7 +24,12 @@ const TEMPLATE = [
 	],
 ];
 
-export default function Edit( { attributes, setAttributes, clientId } ) {
+export default function Edit( {
+	attributes,
+	setAttributes,
+	clientId,
+	context,
+} ) {
 	const { icon, short, label, title, summary, anchor } = attributes;
 
 	// The strip mirrors the site: every pillar in this sequence, this one current.
@@ -90,7 +95,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</PanelBody>
 			</InspectorControls>
 			<li { ...blockProps }>
-				{ steps.length > 1 && (
+				{ context[ 'iws/pillarShowSteps' ] && steps.length > 1 && (
 					<nav
 						className="iws-pillar__steps"
 						aria-label={ sprintf(
@@ -142,7 +147,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								onChange={ ( next ) =>
 									setAttributes( { label: next } )
 								}
-								placeholder={ __( 'Make Money', 'iws-blocks' ) }
+								placeholder={
+									steps.length > 1
+										? String( index + 1 ).padStart( 2, '0' )
+										: __( 'Label', 'iws-blocks' )
+								}
 								allowedFormats={ [] }
 							/>
 							<RichText

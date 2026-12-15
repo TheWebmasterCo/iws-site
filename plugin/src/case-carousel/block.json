@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/case-carousel",
+	"version": "0.1.0",
+	"title": "Case Study Carousel",
+	"category": "iws",
+	"icon": "slides",
+	"description": "Case study videos with one large in the middle and the others smaller at the sides. Arrows, swipe or a click on a side card brings it to the middle. Without JavaScript the cards sit in a plain grid.",
+	"keywords": [ "case study", "video", "carousel", "slider", "testimonials" ],
+	"textdomain": "iws-blocks",
+	"allowedBlocks": [ "iws/case-card" ],
+	"attributes": {
+		"moreText": { "type": "string", "default": "" },
+		"moreUrl": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

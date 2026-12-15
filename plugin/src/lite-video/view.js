@@ -10,6 +10,9 @@ store( 'iws/lite-video', {
 			const context = getContext();
 			context.activeSrc = context.src;
 		},
+		stop() {
+			getContext().activeSrc = null;
+		},
 	},
 	callbacks: {
 		focusPlayer() {

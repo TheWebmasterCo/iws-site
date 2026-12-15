@@ -97,7 +97,10 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/logo-strip` | "As seen on" row. Logos are recolored to one tone; styles On light / On dark. |
 | `iws/tagged-callout` | Short statement with a label tag. Styles: Gold rule, Dark. Body is normal paragraph/list blocks. |
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
-| `iws/pillars` + `iws/pillar` | Pillar Sequence: one full-width band per pillar, alternating White and Cream, emblem side swapping. Each band opens with a step strip linking to the others (built from the sequence, so it follows reordering). Give each pillar an HTML anchor so the menu and strip can link to it; a paragraph styled Pull becomes its large Gold Ink closing line. Emblems live in `inc/pillars.php` and `src/pillar/icons.js` (keep both in step). |
+| `iws/pillars` + `iws/pillar` | Pillar Sequence: one full-width band per pillar, alternating White and Cream. Number label defaults to 01, 02… when left empty. Options on the sequence: "Step strip in each band" (links to the other pillars, built from the sequence so it follows reordering) and "Alternate emblem side"; both off by default. Give each pillar an HTML anchor so the menu can link to it; a paragraph styled Pull becomes its large Gold Ink closing line. Emblems live in `inc/pillars.php` and `src/pillar/icons.js` (keep both in step). |
+| `iws/case-carousel` + `iws/case-card` | Case Study Carousel: the middle card is large and the neighbours peek in smaller; arrows, swipe and arrow keys move it, and a side video stops when it leaves the middle. Each card holds one Lite Video and a "Read the full case study" link. The carousel ends with a "See more case studies" link (set both links in the sidebar). Without JavaScript the cards show as a plain grid. |
+| `iws/reach-stats` | Audience figures (email, Facebook, Instagram, TikTok, X, Big Table) that count up when scrolled into view. The figures are entered once under Settings → IWS Reach and are shared by every copy of the block; an email reminder goes out when they are 90 days old. Empty figures are left out. |
+| `iws/reviews-feed` | Holder for the Business Reviews Bundle plugin. Paste the plugin's shortcode in the sidebar; until it outputs something, the inner Quote blocks (style Review) show instead. Turn the plugin's own schema option off, since Rank Math owns the graph and self-serving review markup is not allowed. |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
 | `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |
@@ -145,12 +148,14 @@ The copy is the final homepage copy Loral approved ("You're Not Broke - Final", 
 |---|---|---|
 | Hero (quiz button, Google rating chip, portrait) | `iws-blocks/hero-home` | |
 | As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
-| Client case studies: three Lite Videos | `iws-blocks/proof` | `#proof` |
+| Client case studies: Case Study Carousel (three cards) and "See more case studies" | `iws-blocks/proof` | `#proof` |
 | Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
-| How it works: copy + Team Diagram (7 specialists), Corporate Life callout, four pillars, quiz band | `iws-blocks/how-it-works` | `#how` |
+| How it works: copy + Team Diagram (7 specialists), Corporate Life callout, Pillar Sequence, quiz band | `iws-blocks/how-it-works` | `#how` |
 | Programs: Millionaire Intensive Feature Split, Income Acceleration note, three Link Group Cards | `iws-blocks/programs` | `#programs` |
 | The Big Table: headline, community copy, Lite Video, apply button | `iws-blocks/video-band` | `#bigtable` |
 | Meet Loral: sticky portrait and video beside her letter | `iws-blocks/meet-loral` | `#loral` |
+| Reach: audience figures on Bedrock | `iws-blocks/reach` | `#reach` |
+| Client reviews: Reviews Feed, rating chip, link to all reviews | `iws-blocks/reviews` | `#reviews` |
 | Scholarship with the Countdown Ticket | `iws-blocks/scholarship` | `#scholarship` |
 | Latest podcast episodes and articles (Query Loops) | `iws/latest-content` (theme) | |
 | Final CTA | `iws/final-cta` (theme) | |

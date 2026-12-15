@@ -1,0 +1,82 @@
+// Reviews Feed. Fallback cards: core Quote blocks (style "Review") in a grid.
+// Live feed: the reviews plugin's markup, nudged toward IWS type and colour.
+
+.wp-block-iws-reviews-feed.is-fallback {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: var(--wp--preset--spacing--30, 22px);
+}
+
+.wp-block-iws-reviews-feed .wp-block-quote.is-style-review {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 28px;
+	border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+	border-radius: var(--wp--custom--radius--card, 10px);
+	background: var(--wp--preset--color--white, #fff);
+	color: var(--wp--preset--color--bedrock, #373335);
+
+	// Five stars, drawn in CSS: decoration on a review that is visibly 5 of 5.
+	&::before {
+		content: "★★★★★";
+		color: var(--wp--preset--color--gold, #bc9c22);
+		font-size: 18px;
+		letter-spacing: 3px;
+	}
+
+	p {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--medium, 17px);
+		line-height: 1.6;
+	}
+
+	cite {
+		margin-top: auto;
+		padding-top: 14px;
+		border-top: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		color: var(--wp--preset--color--bedrock, #373335);
+		font-size: var(--wp--preset--font-size--small, 15px);
+		font-style: normal;
+		font-weight: 700;
+	}
+
+	cite small {
+		display: block;
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: var(--wp--preset--font-size--x-small, 12px);
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+}
+
+.wp-block-iws-reviews-feed.is-live {
+	font-family: inherit;
+
+	* {
+		font-family: inherit !important;
+	}
+}
+
+// "Read all reviews" under the feed (Client reviews pattern).
+.iws-reviews-all {
+	font-size: var(--wp--preset--font-size--small, 15px);
+	font-weight: 900;
+	letter-spacing: 0.14em;
+	text-align: center;
+	text-transform: uppercase;
+
+	a {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}

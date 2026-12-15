@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/reach-stats",
+	"version": "0.1.0",
+	"title": "Reach Stats",
+	"category": "iws",
+	"icon": "groups",
+	"description": "Audience figures (subscribers, followers, Big Table members) from Settings → IWS Reach, counting up as they scroll into view.",
+	"keywords": [ "followers", "subscribers", "stats", "social", "numbers" ],
+	"textdomain": "iws-blocks",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"interactivity": true,
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

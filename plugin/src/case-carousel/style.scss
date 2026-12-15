@@ -1,0 +1,214 @@
+// Case Study Carousel. Without JavaScript: a plain grid of cards. Enhanced:
+// every card shares one grid cell; data-pos places it (0 middle, -1/1 sides).
+
+.wp-block-iws-case-carousel {
+	--iws-case-width: min(62%, 780px);
+	--iws-case-shift: 72%;
+	--iws-case-side: 0.72;
+}
+
+.iws-cases__track {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: var(--wp--preset--spacing--30, 22px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.iws-case {
+	position: relative;
+	margin: 0;
+}
+
+.iws-case__more {
+	margin: 14px 0 0;
+	font-size: var(--wp--preset--font-size--x-small, 12px);
+	font-weight: 900;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+
+	a {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}
+
+.iws-case__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.iws-case__focus {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 3px solid var(--wp--preset--color--gold, #bc9c22);
+		outline-offset: 4px;
+	}
+}
+
+.iws-cases__nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	margin-top: 24px;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.iws-cases__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--sandstone, #d1c39e);
+	border-radius: 50%;
+	background: var(--wp--preset--color--white, #fff);
+	color: var(--wp--preset--color--bedrock, #373335);
+	font-size: 20px;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--wp--preset--color--gold, #bc9c22);
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+	}
+}
+
+.iws-cases__count {
+	min-width: 4ch;
+	margin: 0;
+	color: var(--wp--preset--color--muted, #5f5a57);
+	font-size: var(--wp--preset--font-size--small, 15px);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.iws-cases__more {
+	margin: 20px 0 0;
+	font-size: var(--wp--preset--font-size--small, 15px);
+	font-weight: 900;
+	letter-spacing: 0.14em;
+	text-align: center;
+	text-transform: uppercase;
+
+	a {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}
+
+// Enhanced: side cards may run past the content width; the section clips them
+// at the screen edge instead (sideways only, so shadows stay soft).
+:has(> .wp-block-iws-case-carousel.is-enhanced) {
+	overflow-x: clip;
+}
+
+// Enhanced: centre focus.
+.iws-cases.is-enhanced {
+
+	.iws-cases__stage {
+		padding-block: 8px 16px;
+		touch-action: pan-y;
+	}
+
+	.iws-cases__track {
+		grid-template-areas: "card";
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
+
+	.iws-case {
+		grid-area: card;
+		width: var(--iws-case-width);
+		transition: transform 0.5s ease, opacity 0.5s ease;
+	}
+
+	.iws-case[data-pos="0"] {
+		z-index: 3;
+
+		.wp-block-iws-lite-video {
+			box-shadow: 0 28px 60px rgba(43, 40, 41, 0.28);
+		}
+	}
+
+	.iws-case[data-pos="-1"],
+	.iws-case[data-pos="1"] {
+		z-index: 2;
+		opacity: 0.7;
+
+		.iws-case__more {
+			visibility: hidden;
+		}
+
+		&:hover {
+			opacity: 0.9;
+		}
+	}
+
+	.iws-case[data-pos="-1"] {
+		transform: translateX(calc(var(--iws-case-shift) * -1)) scale(var(--iws-case-side));
+	}
+
+	.iws-case[data-pos="1"] {
+		transform: translateX(var(--iws-case-shift)) scale(var(--iws-case-side));
+	}
+
+	.iws-case[data-pos="far"] {
+		z-index: 1;
+		visibility: hidden;
+		opacity: 0;
+		transform: scale(0.6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iws-cases.is-enhanced .iws-case {
+		transition: none;
+	}
+}
+
+@media (max-width: 781px) {
+
+	.wp-block-iws-case-carousel {
+		--iws-case-width: 84%;
+		--iws-case-shift: 92%;
+		--iws-case-side: 0.86;
+	}
+}
+
+// Editor: a plain row, with a note on how it behaves on the site.
+.iws-cases__hint {
+	margin: 0 0 12px;
+	color: var(--wp--preset--color--muted, #5f5a57);
+	font-size: 13px;
+}

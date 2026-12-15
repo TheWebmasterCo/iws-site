@@ -19,13 +19,18 @@ $iws_summary = $attributes['summary'] ?? '';
 $iws_steps   = $block->context['iws/pillarSteps'] ?? array();
 $iws_index   = (int) ( $block->context['iws/pillarIndex'] ?? 0 );
 $iws_total   = count( $iws_steps );
+$iws_strip   = ! empty( $block->context['iws/pillarShowSteps'] ) && $iws_total > 1;
+// No label: the step number stands in, small, above the title.
+if ( '' === $iws_label && $iws_total > 1 ) {
+	$iws_label = sprintf( '%02d', $iws_index + 1 );
+}
 $iws_wrapper = array( 'class' => 'iws-pillar' );
 if ( ! empty( $attributes['anchor'] ) ) {
 	$iws_wrapper['id'] = $attributes['anchor'];
 }
 ?>
 <li <?php echo get_block_wrapper_attributes( $iws_wrapper ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?>>
-	<?php if ( $iws_total > 1 ) : ?>
+	<?php if ( $iws_strip ) : ?>
 		<nav class="iws-pillar__steps" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: this step, 2: number of steps. */ __( 'Step %1$d of %2$d', 'iws-blocks' ), $iws_index + 1, $iws_total ) ); ?>">
 			<ol>
 				<?php foreach ( $iws_steps as $iws_i => $iws_step ) : ?>
