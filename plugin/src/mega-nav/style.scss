@@ -49,7 +49,7 @@
 	background: transparent;
 	color: var(--wp--preset--color--on-dark, #e9e4de);
 	font: inherit;
-	font-size: 16.5px;
+	font-size: 17.5px;
 	font-weight: 700;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -109,7 +109,7 @@
 	}
 }
 
-// Wide panel: the full width of the header, content on the 1280px grid.
+// Wide panel: the full width of the header, content on the 1400px grid.
 // Positioned against the sticky site header, just below its gold rule.
 .iws-mnav__item.is-full > .iws-mnav__panel {
 	position: absolute;
@@ -131,7 +131,7 @@
 	}
 
 	> .iws-mnav__panel-inner {
-		max-width: 1280px;
+		max-width: 1400px;
 		margin-inline: auto;
 		padding: 36px var(--iws-mnav-pad) 32px;
 	}

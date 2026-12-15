@@ -20,7 +20,7 @@ foreach ( array( 'logo-the-view', 'logo-is', 'logo-dr-phil', 'logo-cnbc', 'logo-
 	}
 }
 ?>
-<!-- wp:group {"anchor":"seen","align":"full","backgroundColor":"bedrock-deep","textColor":"on-dark","style":{"spacing":{"padding":{"top":"22px","bottom":"22px"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"seen","align":"full","backgroundColor":"bedrock-deep","textColor":"on-dark","style":{"spacing":{"padding":{"top":"22px","bottom":"22px"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="seen" class="wp-block-group alignfull has-on-dark-color has-bedrock-deep-background-color has-text-color has-background" style="padding-top:22px;padding-bottom:22px">
 	<!-- wp:iws/logo-strip <?php echo iws_blocks_attrs( $iws_logo_strip_1 ); ?> /-->
 </div>

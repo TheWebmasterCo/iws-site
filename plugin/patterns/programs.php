@@ -48,7 +48,7 @@ $iws_link_group_card_3 = array(
 	),
 );
 ?>
-<!-- wp:group {"anchor":"programs","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"programs","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="programs" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"verticalAlignment":"bottom","style":{"spacing":{"blockGap":{"left":"56px","top":"16px"},"margin":{"bottom":"36px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-bottom" style="margin-bottom:36px">

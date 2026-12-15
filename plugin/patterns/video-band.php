@@ -20,7 +20,7 @@ if ( $iws_poster ) {
 	$iws_lite_video_1['posterUrl'] = $iws_poster['url'];
 }
 ?>
-<!-- wp:group {"anchor":"bigtable","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1024px","wideSize":"1280px"}} -->
+<!-- wp:group {"anchor":"bigtable","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1024px","wideSize":"1400px"}} -->
 <div id="bigtable" class="wp-block-group alignfull is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"verticalAlignment":"bottom","align":"wide","style":{"spacing":{"blockGap":{"left":"56px","top":"24px"}}}} -->
 	<div class="wp-block-columns alignwide are-vertically-aligned-bottom">

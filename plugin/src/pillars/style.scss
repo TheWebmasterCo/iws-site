@@ -14,7 +14,7 @@
 	box-sizing: border-box;
 	margin: 0;
 	padding-block: clamp(32px, 4vw, 48px) clamp(48px, 6vw, 72px);
-	padding-inline: max(var(--wp--style--root--padding-left, 20px), calc((100% - 1280px) / 2));
+	padding-inline: max(var(--wp--style--root--padding-left, 20px), calc((100% - 1400px) / 2));
 	background: var(--iws-pillar-band);
 	color: var(--wp--preset--color--bedrock, #373335);
 	// Land below the sticky header when a menu link or the strip jumps here.

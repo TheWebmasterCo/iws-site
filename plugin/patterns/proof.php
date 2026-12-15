@@ -41,7 +41,7 @@ for ( $iws_i = 1; $iws_i <= 3; $iws_i++ ) {
 	);
 }
 ?>
-<!-- wp:group {"anchor":"proof","align":"full","className":"is-style-section-parchment","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"32px"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"proof","align":"full","className":"is-style-section-parchment","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"32px"}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="proof" class="wp-block-group alignfull is-style-section-parchment" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:heading {"className":"is-style-eyebrow"} -->
 	<h2 class="wp-block-heading is-style-eyebrow"><?php esc_html_e( 'Client case studies', 'iws-blocks' ); ?></h2>

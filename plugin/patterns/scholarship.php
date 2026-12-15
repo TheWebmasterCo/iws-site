@@ -34,7 +34,7 @@ $iws_countdown_ticket_1 = array(
 	'closedText'  => __( 'Applications closed', 'iws-blocks' ),
 );
 ?>
-<!-- wp:group {"anchor":"scholarship","align":"full","gradient":"champagne-glow","textColor":"bedrock","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"scholarship","align":"full","gradient":"champagne-glow","textColor":"bedrock","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="scholarship" class="wp-block-group alignfull has-bedrock-color has-champagne-glow-gradient-background has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"56px","top":"36px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-center">
