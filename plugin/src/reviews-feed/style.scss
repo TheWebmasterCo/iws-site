@@ -80,3 +80,36 @@
 		text-underline-offset: 4px;
 	}
 }
+
+// Left-aligned variant, for a link under a column rather than a whole section.
+.iws-reviews-all.is-start {
+	text-align: left;
+}
+
+// Compact cards (class "is-compact" on the feed), for a narrow column beside
+// other content: tighter padding, name and source on one line.
+.wp-block-iws-reviews-feed.is-compact {
+	grid-template-columns: 1fr;
+	gap: 14px;
+
+	.wp-block-quote.is-style-review {
+		gap: 8px;
+		padding: 20px 24px;
+
+		&::before {
+			font-size: 15px;
+		}
+
+		cite {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px 10px;
+			align-items: baseline;
+			padding-top: 10px;
+		}
+
+		cite small {
+			display: inline;
+		}
+	}
+}

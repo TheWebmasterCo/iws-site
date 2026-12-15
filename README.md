@@ -102,7 +102,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/pillars` + `iws/pillar` | Pillar Sequence: one full-width band per pillar, alternating White and Cream. Number label defaults to 01, 02… when left empty. Options on the sequence: "Step strip in each band" (links to the other pillars, built from the sequence so it follows reordering) and "Alternate emblem side"; both off by default. Give each pillar an HTML anchor so the menu can link to it; a paragraph styled Pull becomes its large Gold Ink closing line. Emblems live in `inc/pillars.php` and `src/pillar/icons.js` (keep both in step). |
 | `iws/case-spotlight` + `iws/case-story` | Case Study Spotlight: client names in a list beside one large video; choosing a name plays that story (the video that was playing stops). On phones each story opens under its name. Each story has a name, an optional "who they are" label, a one-line summary, one Lite Video and a "Read the full case study" link; the spotlight ends with a "See more case studies" link (both links in the sidebar). Every story is in the HTML, and without JavaScript all of them show. |
 | `iws/reach-stats` | Audience figures (email, Facebook, Instagram, TikTok, X, Big Table) that count up when scrolled into view. The figures are entered once under Settings → IWS Reach and are shared by every copy of the block; an email reminder goes out when they are 90 days old. Empty figures are left out. |
-| `iws/reviews-feed` | Holder for the Business Reviews Bundle plugin. Paste the plugin's shortcode in the sidebar; until it outputs something, the inner Quote blocks (style Review) show instead. Turn the plugin's own schema option off, since Rank Math owns the graph and self-serving review markup is not allowed. |
+| `iws/reviews-feed` | Holder for the Business Reviews Bundle plugin. Paste the plugin's shortcode in the sidebar; until it outputs something, the inner Quote blocks (style Review) show instead. Turn the plugin's own schema option off, since Rank Math owns the graph and self-serving review markup is not allowed. Add the class `is-compact` for a single column of tighter cards beside other content (as in the Proof section). |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
 | `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |
@@ -150,20 +150,19 @@ The copy is the final homepage copy Loral approved ("You're Not Broke - Final", 
 |---|---|---|
 | Hero (quiz button, Google rating chip, portrait) | `iws-blocks/hero-home` | |
 | As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
-| Client case studies: Case Study Spotlight (three stories) and "See more case studies" | `iws-blocks/proof` | `#proof` |
+| Client proof: featured client video beside the Google rating and compact reviews, "See more client stories" and "Read all reviews" | `iws-blocks/proof` | `#proof` |
 | Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
 | How it works: centred intro, large Team Diagram (7 specialists), body copy; Corporate Life on Bedrock with the domino line as a Pull quote; Pillar Sequence; quiz band | `iws-blocks/how-it-works` | `#how`, `#corporate-life`, `#pillars` |
 | Programs: Millionaire Intensive Feature Split, Income Acceleration note, three Link Group Cards | `iws-blocks/programs` | `#programs` |
 | The Big Table: headline, community copy, Lite Video, apply button | `iws-blocks/video-band` | `#bigtable` |
 | Meet Loral: sticky portrait and video beside her letter | `iws-blocks/meet-loral` | `#loral` |
 | Reach: audience figures on Bedrock | `iws-blocks/reach` | `#reach` |
-| Client reviews: Reviews Feed, rating chip, link to all reviews | `iws-blocks/reviews` | `#reviews` |
 | Scholarship with the Countdown Ticket | `iws-blocks/scholarship` | `#scholarship` |
 | Latest podcast episodes and articles (Query Loops) | `iws/latest-content` (theme) | |
 | Final CTA | `iws/final-cta` (theme) | |
 | Disclaimer fine print | `iws-blocks/disclaimer` | `#disclaimer` |
 
-Also available: `iws-blocks/four-pillars` (heading + the four numbered cards, for program pages), `iws-blocks/stats-row`, and the theme's `iws/section-heading`.
+Also available: `iws-blocks/reviews` (the reviews band on its own), `iws-blocks/four-pillars` (heading + the four numbered cards, for program pages), `iws-blocks/stats-row`, and the theme's `iws/section-heading`.
 
 The menu's links (`/#how`, `/#programs`, `/#proof`, `/#seen`, `/#loral`) point at these anchors.
 

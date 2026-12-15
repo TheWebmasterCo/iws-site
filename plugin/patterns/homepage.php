@@ -20,7 +20,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:pattern {"slug":"iws-blocks/video-band"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/meet-loral"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/reach"} /-->
-<!-- wp:pattern {"slug":"iws-blocks/reviews"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/scholarship"} /-->
 <!-- wp:pattern {"slug":"iws/latest-content"} /-->
 <!-- wp:pattern {"slug":"iws/final-cta"} /-->
