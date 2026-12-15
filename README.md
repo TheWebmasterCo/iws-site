@@ -150,7 +150,7 @@ The copy is the final homepage copy Loral approved ("You're Not Broke - Final", 
 | As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
 | Client case studies: Case Study Carousel (three cards) and "See more case studies" | `iws-blocks/proof` | `#proof` |
 | Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
-| How it works: copy + Team Diagram (7 specialists), Corporate Life callout, Pillar Sequence, quiz band | `iws-blocks/how-it-works` | `#how` |
+| How it works: centred intro, large Team Diagram (7 specialists), body copy; Corporate Life on Bedrock with the domino line as a Pull quote; Pillar Sequence; quiz band | `iws-blocks/how-it-works` | `#how`, `#corporate-life`, `#pillars` |
 | Programs: Millionaire Intensive Feature Split, Income Acceleration note, three Link Group Cards | `iws-blocks/programs` | `#programs` |
 | The Big Table: headline, community copy, Lite Video, apply button | `iws-blocks/video-band` | `#bigtable` |
 | Meet Loral: sticky portrait and video beside her letter | `iws-blocks/meet-loral` | `#loral` |
