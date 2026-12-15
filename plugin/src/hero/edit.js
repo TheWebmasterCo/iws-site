@@ -30,7 +30,7 @@ const TEMPLATE = [
 		{
 			level: 1,
 			content: __(
-				'Build the financial architecture that cuts your taxes and <mark class="has-inline-color has-gold-color" style="background-color:rgba(0,0,0,0)">compounds your wealth.</mark>',
+				'You\'re not broke. You\'re just <mark class="has-inline-color has-gold-color" style="background-color:rgba(0,0,0,0)">beautifully taxed.</mark>',
 				'iws-blocks'
 			),
 		},
@@ -230,7 +230,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										setAttributes( { nameplateStat: next } )
 									}
 									placeholder={ __(
-										'10,000+ millionaires created',
+										'Short proof line',
 										'iws-blocks'
 									) }
 									allowedFormats={ [ 'core/bold' ] }

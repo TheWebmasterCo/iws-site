@@ -25,7 +25,7 @@
 		"layout": false
 	},
 	"example": {
-		"attributes": { "items": [ "Real estate", "Oil & gas", "Storage units", "Cannabis", "Cryptocurrency" ] }
+		"attributes": { "items": [ "Tax strategists", "Entity specialists", "Trust attorneys", "Investment experts" ] }
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

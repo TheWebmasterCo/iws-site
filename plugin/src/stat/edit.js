@@ -12,7 +12,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				className="iws-stat__value"
 				value={ value }
 				onChange={ ( next ) => setAttributes( { value: next } ) }
-				placeholder={ __( '10,000+', 'iws-blocks' ) }
+				placeholder={ __( '6×', 'iws-blocks' ) }
 				allowedFormats={ [] }
 			/>
 			<RichText

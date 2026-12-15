@@ -23,11 +23,6 @@ $iws_lite_video_1 = array(
 	'title'  => __( 'Meet Loral', 'iws-blocks' ),
 	'kicker' => __( 'Video', 'iws-blocks' ),
 );
-$iws_stat_1       = array(
-	'value'     => '10,000+',
-	'label'     => __( 'millionaires created', 'iws-blocks' ),
-	'className' => 'is-style-underline',
-);
 $iws_stat_2       = array(
 	'value'     => '6×',
 	'label'     => __( '<em>NYT</em> bestselling author', 'iws-blocks' ),
@@ -73,9 +68,8 @@ $iws_stat_3       = array(
 			<!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"fontSize":"clamp(22px, 2.4vw, 27px)","lineHeight":"1.45"}}} -->
 			<p class="is-style-lead" style="font-size:clamp(22px, 2.4vw, 27px);line-height:1.45"><?php echo wp_kses_post( __( 'I\'m a farm girl from Nebraska and a six-time <em>New York Times</em> bestselling author. People call me <strong>"The Millionaire Maker."</strong> And one thing I\'ve learned about wealth is that it isn\'t about showing off. It\'s about having options.', 'iws-blocks' ) ); ?></p>
 			<!-- /wp:paragraph -->
-			<!-- wp:group {"style":{"spacing":{"blockGap":"10px","margin":{"top":"8px","bottom":"8px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
+			<!-- wp:group {"style":{"spacing":{"blockGap":"10px","margin":{"top":"8px","bottom":"8px"}}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":null}} -->
 			<div class="wp-block-group" style="margin-top:8px;margin-bottom:8px">
-				<!-- wp:iws/stat <?php echo iws_blocks_attrs( $iws_stat_1 ); ?> /-->
 				<!-- wp:iws/stat <?php echo iws_blocks_attrs( $iws_stat_2 ); ?> /-->
 				<!-- wp:iws/stat <?php echo iws_blocks_attrs( $iws_stat_3 ); ?> /-->
 			</div>
