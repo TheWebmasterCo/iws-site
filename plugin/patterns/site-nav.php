@@ -112,7 +112,7 @@ $iws_link( __( '04 · Do It with a Team', 'iws-blocks' ), '/#team', __( 'One coo
 <p><?php esc_html_e( 'A legitimate operating company of your own, without giving up your paycheck.', 'iws-blocks' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"iws-mnav-more"} -->
-<p class="iws-mnav-more"><a href="/#how"><?php esc_html_e( 'See how it works', 'iws-blocks' ); ?></a></p>
+<p class="iws-mnav-more"><a href="/#corporate-life"><?php esc_html_e( 'See how it works', 'iws-blocks' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
