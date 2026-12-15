@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/pillar",
+	"version": "0.1.0",
+	"title": "Pillar",
+	"category": "iws",
+	"icon": "flag",
+	"description": "One pillar in a Pillar Sequence: emblem, name, title, one-line summary and the full text.",
+	"keywords": [ "pillar", "step" ],
+	"textdomain": "iws-blocks",
+	"parent": [ "iws/pillars" ],
+	"usesContext": [ "iws/pillarSteps", "iws/pillarIndex" ],
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"enum": [ "make", "keep", "invest", "team" ],
+			"default": "make"
+		},
+		"short": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"summary": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

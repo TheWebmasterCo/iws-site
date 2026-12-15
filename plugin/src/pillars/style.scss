@@ -1,0 +1,262 @@
+// Pillar Sequence and its Pillars: one full-width band per pillar, alternating
+// White and Cream, the emblem side swapping each time. Every band opens with a
+// step strip that links to the others.
+
+.wp-block-iws-pillars {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wp-block-iws-pillar {
+	--iws-pillar-band: var(--wp--preset--color--white, #fff);
+	--iws-pillar-disc: var(--wp--preset--color--cream, #f7f2e6);
+
+	box-sizing: border-box;
+	margin: 0;
+	padding-block: clamp(32px, 4vw, 48px) clamp(48px, 6vw, 72px);
+	padding-inline: max(var(--wp--style--root--padding-left, 20px), calc((100% - 1280px) / 2));
+	background: var(--iws-pillar-band);
+	color: var(--wp--preset--color--bedrock, #373335);
+	// Land below the sticky header when a menu link or the strip jumps here.
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 110px);
+
+	&:nth-child(even) {
+		--iws-pillar-band: var(--wp--preset--color--cream, #f7f2e6);
+		--iws-pillar-disc: var(--wp--preset--color--white, #fff);
+	}
+}
+
+// Step strip.
+.iws-pillar__steps {
+	margin-bottom: clamp(28px, 4vw, 44px);
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		padding-top: 10px;
+		border-top: 2px solid var(--wp--preset--color--sandstone, #d1c39e);
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	li.is-done {
+		border-top-color: var(--wp--preset--color--gold, #bc9c22);
+	}
+
+	li.is-current {
+		padding-top: 8px;
+		border-top: 4px solid var(--wp--preset--color--gold, #bc9c22);
+		color: var(--wp--preset--color--bedrock, #373335);
+		font-weight: 900;
+	}
+
+	a,
+	li > span {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+	}
+
+	.iws-pillar-icon {
+		flex: none;
+		color: var(--wp--preset--color--gray, #8b8b8b);
+	}
+
+	li.is-current .iws-pillar-icon,
+	a:hover .iws-pillar-icon {
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+	}
+}
+
+// Band content.
+.iws-pillar__inner {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(40px, 7vw, 96px);
+	align-items: center;
+}
+
+.wp-block-iws-pillar:nth-child(even) .iws-pillar__head {
+	order: 2;
+}
+
+.iws-pillar__head {
+	display: grid;
+	grid-template-columns: 170px 1fr;
+	gap: 40px;
+	align-items: center;
+}
+
+.iws-pillar__emblem {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 170px;
+	height: 170px;
+	border: 2px solid var(--wp--preset--color--sandstone, #d1c39e);
+	border-radius: 50%;
+	background: var(--iws-pillar-disc);
+	color: var(--wp--preset--color--gold-ink, #735e0f);
+
+	.iws-pillar-icon {
+		width: 54%;
+		height: auto;
+	}
+}
+
+.iws-pillar__words {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	> * {
+		margin: 0;
+	}
+}
+
+.iws-pillar__label {
+	color: var(--wp--preset--color--gold-ink, #735e0f);
+	font-size: var(--wp--preset--font-size--x-small, 12px);
+	font-weight: 900;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.iws-pillar__title {
+	font-size: var(--wp--preset--font-size--xx-large, 42px);
+	font-weight: 900;
+	line-height: 1.05;
+}
+
+.iws-pillar__summary {
+	font-size: var(--wp--preset--font-size--large, 21px);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.iws-pillar__body {
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-top: 20px;
+	}
+
+	p {
+		color: var(--wp--preset--color--muted, #5f5a57);
+		font-size: var(--wp--preset--font-size--reading, 18px);
+		line-height: 1.7;
+	}
+
+	// The pillar's closing line, set large in Gold Ink.
+	p.is-style-pull {
+		padding: 18px 0 0;
+		border: 0;
+		border-top: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		color: var(--wp--preset--color--gold-ink, #735e0f);
+		font-size: var(--wp--preset--font-size--x-large, 30px);
+		font-weight: 900;
+		line-height: 1.25;
+	}
+}
+
+// Arriving from a link: the emblem rings once in gold.
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-iws-pillar:target .iws-pillar__emblem {
+		animation: iws-pillar-arrive 1.6s ease-out 1;
+	}
+}
+
+@keyframes iws-pillar-arrive {
+
+	0% {
+		box-shadow: 0 0 0 0 var(--wp--preset--color--gold, #bc9c22);
+	}
+
+	100% {
+		box-shadow: 0 0 0 18px transparent;
+	}
+}
+
+// Tablets and phones: one column, the emblem smaller and always first.
+@media (max-width: 781px) {
+
+	.iws-pillar__inner {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+
+	.wp-block-iws-pillar:nth-child(even) .iws-pillar__head {
+		order: 0;
+	}
+
+	.iws-pillar__head {
+		grid-template-columns: 88px 1fr;
+		gap: 20px;
+	}
+
+	.iws-pillar__emblem {
+		width: 88px;
+		height: 88px;
+	}
+
+	.iws-pillar__title {
+		font-size: var(--wp--preset--font-size--x-large, 30px);
+	}
+
+	.iws-pillar__body p.is-style-pull {
+		font-size: var(--wp--preset--font-size--large, 21px);
+	}
+}
+
+// Narrow phones: the strip keeps every icon but only names the current step.
+@media (max-width: 599px) {
+
+	.iws-pillar__steps li:not(.is-current) a > span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	// The current step gets the room to keep its name on one line.
+	.iws-pillar__steps ol {
+		display: flex;
+	}
+
+	.iws-pillar__steps li {
+		flex: 1 1 0;
+	}
+
+	.iws-pillar__steps li.is-current {
+		flex-grow: 2.4;
+		font-size: 12px;
+		letter-spacing: 0.1em;
+		white-space: nowrap;
+	}
+}

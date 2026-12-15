@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/pillars",
+	"version": "0.1.0",
+	"title": "Pillar Sequence",
+	"category": "iws",
+	"icon": "editor-ol",
+	"description": "Ordered pillars, each in its own full-width band with an emblem. Every band opens with a step strip that links to the others.",
+	"keywords": [
+		"pillars",
+		"steps",
+		"sequence",
+		"make",
+		"keep",
+		"invest",
+		"team"
+	],
+	"textdomain": "iws-blocks",
+	"allowedBlocks": [ "iws/pillar" ],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full" ]
+	},
+	"example": {
+		"innerBlocks": [
+			{
+				"name": "iws/pillar",
+				"attributes": {
+					"icon": "make",
+					"short": "Make",
+					"label": "Make Money",
+					"title": "Make it.",
+					"summary": "Build income and wealth at the same time."
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

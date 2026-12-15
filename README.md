@@ -97,6 +97,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
 | `iws/logo-strip` | "As seen on" row. Logos are recolored to one tone; styles On light / On dark. |
 | `iws/tagged-callout` | Short statement with a label tag. Styles: Gold rule, Dark. Body is normal paragraph/list blocks. |
 | `iws/numbered-card` | "01 · Label" + title + text. Numbers itself on insert. Styles: Card, Plain. |
+| `iws/pillars` + `iws/pillar` | Pillar Sequence: one full-width band per pillar, alternating White and Cream, emblem side swapping. Each band opens with a step strip linking to the others (built from the sequence, so it follows reordering). Give each pillar an HTML anchor so the menu and strip can link to it; a paragraph styled Pull becomes its large Gold Ink closing line. Emblems live in `inc/pillars.php` and `src/pillar/icons.js` (keep both in step). |
 | `iws/pill-rail` | Row of tags (e.g. asset classes). Styles: On light, On dark; follows text alignment. |
 | `iws/cta-card` | Boxed call to action (label, heading, text, stat chips, one button) in an `<aside>`. Styles: Bedrock, White, Champagne. Optional "stay in view while scrolling" (off on phones). |
 | `iws/link-group-card` | A group name (real heading, level selectable) and its links with one-line descriptions. Links are typed in, or come from **Programs** with a chosen goal (each with a published program page, in their set order). Styles: Card (each link in a Cream box), Plain. |

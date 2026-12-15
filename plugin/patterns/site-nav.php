@@ -91,10 +91,10 @@ $iws_image      = array(
 <div class="wp-block-column" style="flex-basis:50%"><!-- wp:group {"style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"14rem"}} -->
 <div class="wp-block-group">
 <?php
-$iws_link( __( '01 · Make Money', 'iws-blocks' ), '/#how', __( 'Build income and wealth at the same time.', 'iws-blocks' ), $iws_tile );
-$iws_link( __( '02 · Keep Money', 'iws-blocks' ), '/#how', __( 'Know what to ask for, so your tax team can do the work.', 'iws-blocks' ), $iws_tile );
-$iws_link( __( '03 · Invest Money', 'iws-blocks' ), '/#how', __( 'How alternative investments work, and how to evaluate them.', 'iws-blocks' ), $iws_tile );
-$iws_link( __( '04 · Do It with a Team', 'iws-blocks' ), '/#how', __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ), $iws_tile );
+$iws_link( __( '01 · Make Money', 'iws-blocks' ), '/#make-money', __( 'Build income and wealth at the same time.', 'iws-blocks' ), $iws_tile );
+$iws_link( __( '02 · Keep Money', 'iws-blocks' ), '/#keep-money', __( 'Know what to ask for, so your tax team can do the work.', 'iws-blocks' ), $iws_tile );
+$iws_link( __( '03 · Invest Money', 'iws-blocks' ), '/#invest-money', __( 'How alternative investments work, and how to evaluate them.', 'iws-blocks' ), $iws_tile );
+$iws_link( __( '04 · Do It with a Team', 'iws-blocks' ), '/#team', __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ), $iws_tile );
 ?>
 </div>
 <!-- /wp:group --></div>
