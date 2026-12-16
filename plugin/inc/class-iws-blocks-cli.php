@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI command class: `wp iws homepage` and `wp iws media`.
+ * WP-CLI command class: `wp iws homepage`, `wp iws media` and `wp iws events`.
  *
  * @package IWS_Blocks
  */
@@ -231,5 +231,43 @@ class IWS_Blocks_CLI {
 			wp_delete_file( $tmp );
 		}
 		return $id;
+	}
+
+	/**
+	 * Refresh the stored upcoming events from the events feed (Settings → IWS Events), or load them from a file.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--file=<path>]
+	 * : Load events from a saved feed response (JSON from /wp-json/tribe/events/v1/events) instead of fetching.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp iws events
+	 *     wp iws events --file=events.json
+	 *
+	 * @param array $args       Positional arguments (unused).
+	 * @param array $assoc_args Flags.
+	 */
+	public function events( $args, $assoc_args ) {
+		$file = WP_CLI\Utils\get_flag_value( $assoc_args, 'file', '' );
+		if ( $file ) {
+			$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file given on the command line.
+			if ( ! is_array( $data ) ) {
+				WP_CLI::error( 'Could not read events JSON from ' . $file );
+			}
+			$count = iws_blocks_events_store( $data['events'] ?? $data, 'file: ' . basename( $file ) );
+			WP_CLI::success( sprintf( 'Stored %d events from %s.', $count, $file ) );
+			return;
+		}
+		if ( iws_blocks_events_local() ) {
+			WP_CLI::success( 'The Events Calendar runs on this site; the block reads it directly.' );
+			return;
+		}
+		$result = iws_blocks_events_refresh();
+		if ( is_wp_error( $result ) ) {
+			WP_CLI::error( $result->get_error_message() );
+		}
+		WP_CLI::success( sprintf( 'Stored %d events from %s.', $result, iws_blocks_events_feed_url() ) );
 	}
 }

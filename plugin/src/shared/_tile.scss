@@ -1,0 +1,32 @@
+// Icon tile shared by Program Mark, Upcoming Events and anything else that
+// shows a program's symbol: Bedrock rounded square, one gold line icon.
+.iws-tile {
+	--iws-tile: 48px;
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: var(--iws-tile);
+	height: var(--iws-tile);
+	border-radius: calc(var(--iws-tile) * 0.24);
+	background: var(--wp--preset--color--bedrock, #373335);
+	box-shadow: inset 0 0 0 1px rgba(188, 156, 34, 0.35);
+
+	svg {
+		width: 66%;
+		height: 66%;
+		fill: none;
+		stroke: var(--wp--preset--color--gold, #bc9c22);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.dot {
+		fill: var(--wp--preset--color--gold, #bc9c22);
+		stroke: none;
+	}
+
+	.soft {
+		opacity: 0.45;
+	}
+}

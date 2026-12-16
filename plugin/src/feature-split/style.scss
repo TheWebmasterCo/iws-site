@@ -139,6 +139,61 @@
 		}
 	}
 
+	// Ticket: white copy side, a Parchment stub behind a perforated line with
+	// two punched notches. --iws-ticket-notch matches the section background.
+	&.is-style-ticket {
+		--iws-ticket-notch: var(--wp--preset--color--white, #fff);
+		border: 1px solid var(--wp--preset--color--parchment, #ece3ce);
+		border-radius: 20px;
+		background: var(--wp--preset--color--white, #fff);
+		box-shadow: 0 24px 48px -30px rgba(43, 40, 41, 0.45);
+		color: var(--wp--preset--color--bedrock, #373335);
+
+		.iws-split__copy {
+			padding: clamp(28px, 4vw, 52px);
+		}
+
+		.iws-split__top,
+		.iws-split__bottom {
+			color: var(--wp--preset--color--gold-ink, #735e0f);
+			font-size: 13px;
+		}
+
+		.iws-split__value {
+			color: var(--wp--preset--color--bedrock, #373335);
+		}
+
+		.iws-split__stamp {
+			position: relative;
+			border-left: 2px dashed var(--wp--preset--color--sandstone, #d1c39e);
+			background: var(--wp--preset--color--parchment, #ece3ce);
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				left: -15px;
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				background: var(--iws-ticket-notch);
+			}
+
+			&::before {
+				top: -15px;
+			}
+
+			&::after {
+				bottom: -15px;
+			}
+		}
+	}
+
+	.has-cream-background-color &.is-style-ticket,
+	.is-style-section-cream &.is-style-ticket {
+		--iws-ticket-notch: var(--wp--preset--color--cream, #f7f2e6);
+	}
+
 	&.is-stamp-left .iws-split__stamp {
 		border-right: inherit;
 		border-left: 0;
@@ -161,8 +216,18 @@
 
 		&.is-style-dark .iws-split__stamp,
 		&:not([class*="is-style-"]) .iws-split__stamp,
-		&.is-style-champagne .iws-split__stamp {
+		&.is-style-champagne .iws-split__stamp,
+		&.is-style-ticket .iws-split__stamp {
 			border-left: 0;
+		}
+
+		&.is-style-ticket .iws-split__stamp {
+			border-bottom: 2px dashed var(--wp--preset--color--sandstone, #d1c39e);
+
+			&::before,
+			&::after {
+				content: none;
+			}
 		}
 
 		.iws-split__value {

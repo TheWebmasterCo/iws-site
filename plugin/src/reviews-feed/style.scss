@@ -43,6 +43,22 @@
 		font-weight: 700;
 	}
 
+	.iws-reviews__avatar {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		margin-right: 12px;
+		border-radius: 50%;
+		background: var(--wp--preset--color--sandstone, #d1c39e);
+		color: var(--wp--preset--color--bedrock, #373335);
+		font-size: 14px;
+		font-weight: 900;
+		letter-spacing: 0.04em;
+		vertical-align: middle;
+	}
+
 	cite small {
 		display: block;
 		color: var(--wp--preset--color--muted, #5f5a57);
@@ -104,8 +120,12 @@
 			display: flex;
 			flex-wrap: wrap;
 			gap: 4px 10px;
-			align-items: baseline;
-			padding-top: 10px;
+			align-items: center;
+			padding-top: 12px;
+		}
+
+		.iws-reviews__avatar {
+			margin-right: 2px;
 		}
 
 		cite small {

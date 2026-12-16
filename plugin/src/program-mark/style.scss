@@ -1,0 +1,86 @@
+@use "../shared/tile";
+
+// Program Mark: icon tile, lockup (tile, thin rule, stacked name with a gold
+// bar) or chip. Wordmark sizes follow the tile through --iws-mark-scale.
+.wp-block-iws-program-mark {
+	--iws-mark-ink: var(--wp--preset--color--bedrock, #373335);
+	--iws-mark-sub: var(--wp--preset--color--gold-ink, #735e0f);
+	--iws-mark-rule: var(--wp--preset--color--sandstone, #d1c39e);
+
+	&.is-style-dark {
+		--iws-mark-ink: var(--wp--preset--color--white, #fff);
+		--iws-mark-sub: var(--wp--preset--color--champagne, #f1daa8);
+		--iws-mark-rule: var(--wp--preset--color--muted, #5f5a57);
+	}
+
+	.iws-mark {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(22px * var(--iws-mark-scale, 1));
+		color: var(--iws-mark-ink);
+		font-family: var(--wp--preset--font-family--lato, Lato, sans-serif);
+		text-decoration: none;
+	}
+
+	a.iws-mark:focus-visible {
+		outline: 2px solid var(--iws-mark-sub);
+		outline-offset: 4px;
+		border-radius: 6px;
+	}
+
+	&.is-layout-chip .iws-mark {
+		gap: 12px;
+	}
+
+	.iws-mark__name {
+		font-size: var(--wp--preset--font-size--medium, 18px);
+		font-weight: 700;
+		line-height: 1.25;
+	}
+
+	.iws-mark__sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+
+	.iws-mark__word {
+		display: inline-flex;
+		flex-direction: column;
+		gap: calc(8px * var(--iws-mark-scale, 1));
+		padding-left: calc(22px * var(--iws-mark-scale, 1));
+		border-left: 1px solid var(--iws-mark-rule);
+		line-height: 1;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.iws-mark__top {
+		color: var(--iws-mark-sub);
+		font-size: calc(13px * var(--iws-mark-scale, 1));
+		font-weight: 700;
+		letter-spacing: 0.34em;
+	}
+
+	.iws-mark__main {
+		font-size: calc(34px * var(--iws-mark-scale, 1));
+		font-weight: 900;
+		line-height: 0.95;
+		letter-spacing: 0.02em;
+	}
+
+	.iws-mark__bar {
+		height: max(2px, calc(3px * var(--iws-mark-scale, 1)));
+		background: var(--wp--preset--gradient--gold-metal, linear-gradient(to right, #ad9d79 0%, #c1a06b 3%, #ffe6be 30%, #e5c189 48%, #e2bd81 56%, #feeac9 74%, #dcbd8e 89%, #b28439 100%));
+	}
+
+	.iws-mark__bottom {
+		font-size: calc(20px * var(--iws-mark-scale, 1));
+		font-weight: 300;
+		letter-spacing: 0.42em;
+	}
+}

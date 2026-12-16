@@ -39,6 +39,12 @@ $iws_item_how      = array(
 	'label' => __( 'How It Works', 'iws-blocks' ),
 	'url'   => '/#how',
 );
+$iws_next_tmi      = array(
+	'layout'    => 'line',
+	'program'   => 'tmi',
+	'lineLabel' => __( 'Next live', 'iws-blocks' ),
+	'className' => 'is-style-dark',
+);
 $iws_item_programs = array(
 	'label' => __( 'Programs', 'iws-blocks' ),
 	'url'   => '/#programs',
@@ -175,6 +181,7 @@ $iws_link( __( 'Apply or book a call', 'iws-blocks' ), '/the-big-table/', __( 'T
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'The framework behind Corporate Life. Everything else we teach builds on it.', 'iws-blocks' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:iws/upcoming-events <?php echo iws_blocks_attrs( $iws_next_tmi ); ?> /-->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-red"} -->
 <div class="wp-block-button is-style-red"><a class="wp-block-button__link wp-element-button" href="/the-millionaire-intensive/"><?php esc_html_e( 'Join free', 'iws-blocks' ); ?></a></div>

@@ -17,6 +17,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:pattern {"slug":"iws-blocks/quiz-architecture"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/how-it-works"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/programs"} /-->
+<!-- wp:pattern {"slug":"iws-blocks/upcoming-events"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/video-band"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/meet-loral"} /-->
 <!-- wp:pattern {"slug":"iws-blocks/reach"} /-->

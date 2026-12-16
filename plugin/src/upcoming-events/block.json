@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/upcoming-events",
+	"version": "0.1.0",
+	"title": "Upcoming Events",
+	"category": "iws",
+	"icon": "calendar-alt",
+	"description": "The next events from the calendar, each with its program's mark, date, time and link. Or one line: the next date for a program. Refreshed hourly; members-only events stay out.",
+	"keywords": [ "events", "calendar", "upcoming", "schedule", "next", "live" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"layout": { "type": "string", "default": "cards", "enum": [ "cards", "line" ] },
+		"count": { "type": "number", "default": 4 },
+		"program": { "type": "string", "default": "" },
+		"showMembers": { "type": "boolean", "default": false },
+		"lineLabel": { "type": "string", "default": "Next live" },
+		"moreText": { "type": "string", "default": "See the full calendar" },
+		"moreUrl": { "type": "string", "default": "/events/" }
+	},
+	"styles": [
+		{ "name": "light", "label": "On light", "isDefault": true },
+		{ "name": "dark", "label": "On dark" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -2,9 +2,10 @@
 /**
  * Pattern: Client proof, placed under the hero. Registered in iws-blocks.php.
  *
- * One section for everything clients say: Alex Ford's testimonial video and a
- * line from it, beside the Google rating and reviews. Set his video's URL in
- * the block sidebar; the poster comes from `wp iws media`. The
+ * One section for everything clients say: a Case Study Spotlight in its reel
+ * style (Alex Ford's video and a line from it, with more client videos as
+ * thumbnails underneath), beside the Google rating and reviews. Set each
+ * video's URL in the block sidebar; posters come from `wp iws media`. The
  * Reviews Feed shows the reviews plugin's collection once its shortcode is
  * set; until then the three real Google reviews below show. Keep the
  * plugin's own schema option off.
@@ -14,17 +15,39 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Featured: Alex Ford, Big Table member (approved by the owner, 2026-12-16).
-// The URL is a placeholder until his video's link is set in the block sidebar.
-$iws_video  = array(
-	'url'    => 'https://vimeo.com/388363824',
-	'title'  => 'Alex Ford',
-	'kicker' => __( 'Big Table member', 'iws-blocks' ),
+// Featured: Alex Ford, Big Table member (approved by the owner, 2026-12-16),
+// then three more client videos from the live site. Every URL is a placeholder
+// until the real links are set in the block sidebar.
+$iws_placeholder = 'https://vimeo.com/388363824';
+$iws_stories     = array(
+	array(
+		'story' => array( 'name' => 'Alex Ford' ),
+		'video' => array(
+			'url'    => $iws_placeholder,
+			'title'  => 'Alex Ford',
+			'kicker' => __( 'Big Table member', 'iws-blocks' ),
+		),
+		'media' => 'alex-ford-poster',
+		'quote' => __( '“I was trapped in a cycle that was inescapable… I’m grateful for Loral.”', 'iws-blocks' ),
+	),
 );
-$iws_poster = iws_blocks_seed_media( 'alex-ford-poster' );
-if ( $iws_poster ) {
-	$iws_video['posterId']  = $iws_poster['id'];
-	$iws_video['posterUrl'] = $iws_poster['url'];
+foreach ( array( 2, 3, 4 ) as $iws_n ) {
+	$iws_stories[] = array(
+		'story' => array( 'name' => __( 'Client story', 'iws-blocks' ) ),
+		'video' => array(
+			'url'   => $iws_placeholder,
+			'title' => __( 'Client story', 'iws-blocks' ),
+		),
+		'media' => 'testimonial-' . $iws_n . '-poster',
+		'quote' => '',
+	);
+}
+foreach ( $iws_stories as $iws_i => $iws_story ) {
+	$iws_poster = iws_blocks_seed_media( $iws_story['media'] );
+	if ( $iws_poster ) {
+		$iws_stories[ $iws_i ]['video']['posterId']  = $iws_poster['id'];
+		$iws_stories[ $iws_i ]['video']['posterUrl'] = $iws_poster['url'];
+	}
 }
 $iws_reviews = array(
 	array( __( 'I recently joined the Big Table and it\'s worth the time and money. Loral is the real deal. She is approachable, actually gives you her personal cell phone number so you can reach out to ask questions.', 'iws-blocks' ), 'Steven M.' ),
@@ -54,12 +77,20 @@ $iws_reviews = array(
 	<div class="wp-block-columns are-vertically-aligned-center">
 		<!-- wp:column {"verticalAlignment":"center","width":"58%","style":{"spacing":{"blockGap":"20px"}}} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
-			<!-- wp:iws/lite-video <?php echo iws_blocks_attrs( $iws_video ); ?> /-->
+			<!-- wp:iws/case-spotlight {"className":"is-style-reel"} -->
+			<?php foreach ( $iws_stories as $iws_story ) : ?>
+			<!-- wp:iws/case-story <?php echo iws_blocks_attrs( $iws_story['story'] ); ?> -->
+			<!-- wp:iws/lite-video <?php echo iws_blocks_attrs( $iws_story['video'] ); ?> /-->
+				<?php if ( $iws_story['quote'] ) : ?>
 			<!-- wp:paragraph {"className":"is-style-pull"} -->
-			<p class="is-style-pull"><?php esc_html_e( '“I was trapped in a cycle that was inescapable… I’m grateful for Loral.”', 'iws-blocks' ); ?></p>
+			<p class="is-style-pull"><?php echo esc_html( $iws_story['quote'] ); ?></p>
 			<!-- /wp:paragraph -->
+			<?php endif; ?>
+			<!-- /wp:iws/case-story -->
+			<?php endforeach; ?>
+			<!-- /wp:iws/case-spotlight -->
 			<!-- wp:paragraph {"className":"iws-reviews-all is-start"} -->
-			<p class="iws-reviews-all is-start"><a href="/case-studies/"><?php esc_html_e( 'See more client stories', 'iws-blocks' ); ?> <span aria-hidden="true">→</span></a></p>
+			<p class="iws-reviews-all is-start"><a href="/case-studies/"><?php esc_html_e( 'See all stories', 'iws-blocks' ); ?> <span aria-hidden="true">→</span></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

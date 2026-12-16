@@ -135,6 +135,14 @@ function iws_theme_register_block_styles() {
 		);
 	}
 	register_block_style(
+		'core/list',
+		array(
+			'name'  => 'tiles',
+			'label' => __( 'Numbered tiles', 'iws' ),
+		)
+	);
+
+	register_block_style(
 		'core/post-template',
 		array(
 			'name'  => 'media-cards',

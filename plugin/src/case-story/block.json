@@ -6,10 +6,10 @@
 	"title": "Case Study Story",
 	"category": "iws",
 	"icon": "format-video",
-	"description": "One client story in a Case Study Spotlight: who they are, a one-line summary, their video and a link to the full case study.",
+	"description": "One client story in a Case Study Spotlight: who they are, a one-line summary, their video, an optional line from it and a link to the full case study.",
 	"textdomain": "iws-blocks",
 	"parent": [ "iws/case-spotlight" ],
-	"allowedBlocks": [ "iws/lite-video" ],
+	"allowedBlocks": [ "iws/lite-video", "core/paragraph" ],
 	"attributes": {
 		"name": { "type": "string", "default": "" },
 		"role": { "type": "string", "default": "" },

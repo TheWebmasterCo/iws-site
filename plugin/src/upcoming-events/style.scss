@@ -1,0 +1,187 @@
+@use "../shared/tile";
+
+// Upcoming Events. Cards: a row of event cards, each with a calendar-leaf
+// date and the program's tile; the whole card is clickable through the title
+// link. Line: "Next live  Thu, Dec 3 · 10 AM–3 PM PT".
+.wp-block-iws-upcoming-events {
+	--iws-ev-ink: var(--wp--preset--color--bedrock, #373335);
+	--iws-ev-sub: var(--wp--preset--color--gold-ink, #735e0f);
+	--iws-ev-muted: var(--wp--preset--color--muted, #5f5a57);
+	--iws-ev-card: var(--wp--preset--color--white, #fff);
+	--iws-ev-line: var(--wp--preset--color--parchment, #ece3ce);
+
+	&.is-style-dark {
+		--iws-ev-ink: var(--wp--preset--color--white, #fff);
+		--iws-ev-sub: var(--wp--preset--color--champagne, #f1daa8);
+		--iws-ev-muted: var(--wp--preset--color--on-dark-muted, #bdb7b1);
+		--iws-ev-card: rgba(255, 255, 255, 0.04);
+		--iws-ev-line: rgba(241, 218, 168, 0.2);
+	}
+
+	color: var(--iws-ev-ink);
+}
+
+.iws-events__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.iws-event__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 22px 24px 24px;
+	border: 1px solid var(--iws-ev-line);
+	border-radius: 14px;
+	background: var(--iws-ev-card);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+	&:hover {
+		box-shadow: 0 18px 32px -24px rgba(43, 40, 41, 0.5);
+		transform: translateY(-2px);
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--iws-ev-sub);
+		outline-offset: 2px;
+	}
+
+	> p,
+	> h3 {
+		margin: 0;
+	}
+}
+
+.iws-event__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.iws-event__date {
+	display: grid;
+	justify-items: start;
+	line-height: 1;
+}
+
+.iws-event__month {
+	color: var(--iws-ev-sub);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.iws-event__day {
+	margin-top: 4px;
+	font-size: 40px;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+}
+
+.iws-event__program {
+	color: var(--iws-ev-sub);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.iws-event__title {
+	font-size: 20px;
+	font-weight: 900;
+	line-height: 1.25;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		// The whole card is the link's target.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+}
+
+.iws-event__meta {
+	color: var(--iws-ev-muted);
+	font-size: var(--wp--preset--font-size--small, 16px);
+	line-height: 1.5;
+}
+
+.iws-events__more {
+	margin: 24px 0 0;
+	font-size: var(--wp--preset--font-size--small, 16px);
+	font-weight: 700;
+
+	a {
+		color: var(--iws-ev-sub);
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+}
+
+.wp-block-iws-upcoming-events.is-layout-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	margin-bottom: 0;
+	font-size: var(--wp--preset--font-size--small, 16px);
+
+	.iws-events__label {
+		color: var(--iws-ev-sub);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	a {
+		color: inherit;
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-color: var(--iws-ev-sub);
+		text-underline-offset: 4px;
+	}
+}
+
+.iws-events__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iws-event__card {
+		transition: none;
+
+		&:hover {
+			transform: none;
+		}
+	}
+}

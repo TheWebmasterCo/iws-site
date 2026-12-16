@@ -13,6 +13,7 @@
 		"stampTop": { "type": "string", "default": "" },
 		"stampValue": { "type": "string", "default": "" },
 		"stampBottom": { "type": "string", "default": "" },
+		"nextProgram": { "type": "string", "default": "" },
 		"stampSide": { "type": "string", "default": "right", "enum": [ "left", "right" ] },
 		"schemaType": { "type": "string", "default": "none", "enum": [ "none", "Course" ] },
 		"schemaName": { "type": "string", "default": "" },
@@ -21,7 +22,8 @@
 	},
 	"styles": [
 		{ "name": "dark", "label": "Bedrock", "isDefault": true },
-		{ "name": "champagne", "label": "Champagne" }
+		{ "name": "champagne", "label": "Champagne" },
+		{ "name": "ticket", "label": "Ticket (white, cream stub)" }
 	],
 	"supports": {
 		"html": false,

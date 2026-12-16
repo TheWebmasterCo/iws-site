@@ -44,6 +44,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		stampValue,
 		stampBottom,
 		stampSide,
+		nextProgram,
 		schemaType,
 		schemaName,
 		schemaDescription,
@@ -81,6 +82,32 @@ export default function Edit( { attributes, setAttributes } ) {
 						] }
 						onChange={ ( next ) =>
 							setAttributes( { stampSide: next } )
+						}
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Show the next date for', 'iws-blocks' ) }
+						help={ __(
+							'While the calendar has an upcoming date, it replaces the small top label ("Next live: Dec 3").',
+							'iws-blocks'
+						) }
+						value={ nextProgram }
+						options={ [
+							{ label: __( 'Nothing', 'iws-blocks' ), value: '' },
+							{
+								label: 'The Millionaire Intensive',
+								value: 'tmi',
+							},
+							{ label: 'Fast Cash Coaching', value: 'fast-cash' },
+							{
+								label: 'Money Acceleration Coaching',
+								value: 'money-acceleration',
+							},
+							{ label: 'Gen W', value: 'gen-w' },
+						] }
+						onChange={ ( next ) =>
+							setAttributes( { nextProgram: next } )
 						}
 					/>
 				</PanelBody>

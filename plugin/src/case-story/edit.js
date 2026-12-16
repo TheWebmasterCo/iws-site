@@ -16,8 +16,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		{ className: 'iws-story__panel' },
 		{
 			template: TEMPLATE,
-			templateLock: 'all',
-			allowedBlocks: [ 'iws/lite-video' ],
+			templateLock: false,
+			allowedBlocks: [ 'iws/lite-video', 'core/paragraph' ],
 		}
 	);
 	const text = ( key, placeholder, className, tagName = 'span' ) => (

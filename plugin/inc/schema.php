@@ -32,6 +32,7 @@ function iws_blocks_schema_handlers() {
 		'iws/lite-video'       => 'iws_blocks_schema_lite_video',
 		'iws/feature-split'    => 'iws_blocks_schema_feature_split',
 		'iws/countdown-ticket' => 'iws_blocks_schema_countdown_ticket',
+		'iws/upcoming-events'  => 'iws_blocks_schema_upcoming_events',
 	);
 
 	/**
@@ -353,4 +354,59 @@ function iws_blocks_schema_countdown_ticket( $attributes, $post ) {
 		$node['description'] = wp_strip_all_tags( $attributes['eventDescription'] );
 	}
 	return array( $node );
+}
+
+/**
+ * Upcoming Events → one Event per event the block shows. The block's attributes
+ * decide which stored events are listed; an event without a place or an online
+ * link has no location, so it gets no node.
+ *
+ * @param array   $attributes Block attributes.
+ * @param WP_Post $post       Current post (unused).
+ * @return array[]
+ */
+function iws_blocks_schema_upcoming_events( $attributes, $post ) {
+	unset( $post );
+	$line   = 'line' === ( $attributes['layout'] ?? 'cards' );
+	$events = iws_blocks_events_upcoming(
+		array(
+			'count'   => $line ? 1 : (int) ( $attributes['count'] ?? 4 ),
+			'program' => (string) ( $attributes['program'] ?? '' ),
+			'members' => ! empty( $attributes['showMembers'] ),
+		)
+	);
+	$nodes  = array();
+	foreach ( $events as $event ) {
+		if ( '' === $event['title'] || '' === $event['url'] || ( ! $event['online'] && '' === $event['place'] ) ) {
+			continue;
+		}
+		$node = array(
+			'@type'               => 'Event',
+			'@id'                 => $event['url'] . '#event',
+			'name'                => $event['title'],
+			'url'                 => $event['url'],
+			'startDate'           => iws_blocks_events_time( $event )->format( DATE_ATOM ),
+			'eventStatus'         => 'https://schema.org/EventScheduled',
+			'eventAttendanceMode' => $event['online'] ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+			'location'            => $event['online']
+				? array(
+					'@type' => 'VirtualLocation',
+					'url'   => $event['url'],
+				)
+				: array(
+					'@type'   => 'Place',
+					'name'    => $event['place'],
+					'address' => $event['address'] ? $event['address'] : $event['place'],
+				),
+			'organizer'           => iws_blocks_schema_organization_ref(),
+		);
+		if ( $event['end'] ) {
+			$node['endDate'] = iws_blocks_events_time( $event, true )->format( DATE_ATOM );
+		}
+		if ( $event['summary'] ) {
+			$node['description'] = $event['summary'];
+		}
+		$nodes[] = $node;
+	}
+	return $nodes;
 }

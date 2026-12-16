@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "iws/program-mark",
+	"version": "0.1.0",
+	"title": "Program Mark",
+	"category": "iws",
+	"icon": "awards",
+	"description": "A program's mark: its icon tile, the full lockup with the stacked name, or a small chip for lists and calendars. Names and icons come from one shared program list.",
+	"keywords": [ "program", "logo", "mark", "icon", "badge", "millionaire intensive", "big table" ],
+	"textdomain": "iws-blocks",
+	"attributes": {
+		"program": { "type": "string", "default": "tmi" },
+		"layout": { "type": "string", "default": "lockup", "enum": [ "tile", "lockup", "chip" ] },
+		"size": { "type": "number", "default": 72 },
+		"linkToProgram": { "type": "boolean", "default": false }
+	},
+	"styles": [
+		{ "name": "light", "label": "On light", "isDefault": true },
+		{ "name": "dark", "label": "On dark" }
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": true }
+	},
+	"example": {
+		"attributes": { "program": "tmi", "layout": "lockup" }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

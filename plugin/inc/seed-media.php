@@ -35,57 +35,72 @@ function iws_blocks_seed_media_manifest() {
 	$live = 'https://integratedwealthsystems.com/wp-content/uploads/';
 
 	return array(
-		'loral-portrait'    => array(
+		'loral-portrait'       => array(
 			'url'   => $live . '2026/07/loral-front-comp.png',
 			'title' => 'Loral Langemeier portrait',
 			'alt'   => __( 'Loral Langemeier, founder of Integrated Wealth Systems', 'iws-blocks' ),
 		),
-		'hero-texture'      => array(
+		'hero-texture'         => array(
 			'file'  => 'assets/seed/hero-texture.webp',
 			'title' => 'Hero texture',
 			'alt'   => '',
 		),
-		'bigtable-poster'   => array(
+		'bigtable-poster'      => array(
 			'url'   => $live . '2024/09/VS-WhyJoinTheBigTablefromLoralLangemeieronVimeo-207.jpg',
 			'title' => 'The Big Table video poster',
 			'alt'   => '',
 		),
-		'alex-ford-poster'  => array(
+		'alex-ford-poster'     => array(
 			'url'   => $live . '2026/08/alex-ford-testimonial-sm.webp',
 			'title' => 'Alex Ford testimonial poster',
 			'alt'   => '',
 		),
-		'site-logo'         => array(
+		'testimonial-2-poster' => array(
+			'url'   => $live . '2026/08/testimonial-2-sm.webp',
+			'title' => 'Client testimonial 2 poster',
+			'alt'   => '',
+		),
+		'testimonial-3-poster' => array(
+			'url'   => $live . '2026/08/testimonial-3-sm.webp',
+			'title' => 'Client testimonial 3 poster',
+			'alt'   => '',
+		),
+		'testimonial-4-poster' => array(
+			'url'   => $live . '2026/08/testimonial-4-sm.webp',
+			'title' => 'Client testimonial 4 poster',
+			'alt'   => '',
+		),
+		'site-logo'            => array(
 			'url'   => $live . '2024/07/iws-new-logo.png',
 			'title' => 'Integrated Wealth Systems logo',
 			'alt'   => __( 'Integrated Wealth Systems', 'iws-blocks' ),
 		),
-		'logo-the-view'     => array(
+		'logo-the-view'        => array(
 			'file'  => 'assets/seed/logo-the-view.png',
 			'title' => 'The View logo',
 			'alt'   => 'The View',
 		),
-		'logo-is'           => array(
+		'logo-is'              => array(
 			'file'  => 'assets/seed/logo-is.png',
 			'title' => 'IS logo',
 			'alt'   => 'IS',
 		),
-		'logo-dr-phil'      => array(
+		'logo-dr-phil'         => array(
 			'file'  => 'assets/seed/logo-dr-phil.png',
 			'title' => 'Dr. Phil logo',
 			'alt'   => 'Dr. Phil',
 		),
-		'logo-cnbc'         => array(
+		'logo-cnbc'            => array(
 			'file'  => 'assets/seed/logo-cnbc.png',
 			'title' => 'CNBC logo',
 			'alt'   => 'CNBC',
 		),
-		'logo-fox-business' => array(
+		'logo-fox-business'    => array(
 			'file'  => 'assets/seed/logo-fox-business.png',
 			'title' => 'Fox Business logo',
 			'alt'   => 'Fox Business',
 		),
-		'logo-forbes'       => array(
+		'logo-forbes'          => array(
 			'file'  => 'assets/seed/logo-forbes.png',
 			'title' => 'Forbes logo',
 			'alt'   => 'Forbes',
