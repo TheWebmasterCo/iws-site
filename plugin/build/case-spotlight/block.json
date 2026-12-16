@@ -28,6 +28,17 @@
       "default": ""
     }
   },
+  "styles": [
+    {
+      "name": "list",
+      "label": "List beside video",
+      "isDefault": true
+    },
+    {
+      "name": "reel",
+      "label": "Video with thumbnails below"
+    }
+  ],
   "supports": {
     "html": false,
     "anchor": true,

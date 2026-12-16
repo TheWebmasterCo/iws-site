@@ -31,6 +31,17 @@ return array(
 				'default' => ''
 			)
 		),
+		'styles' => array(
+			array(
+				'name' => 'list',
+				'label' => 'List beside video',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'reel',
+				'label' => 'Video with thumbnails below'
+			)
+		),
 		'supports' => array(
 			'html' => false,
 			'anchor' => true,
@@ -54,13 +65,14 @@ return array(
 		'title' => 'Case Study Story',
 		'category' => 'iws',
 		'icon' => 'format-video',
-		'description' => 'One client story in a Case Study Spotlight: who they are, a one-line summary, their video and a link to the full case study.',
+		'description' => 'One client story in a Case Study Spotlight: who they are, a one-line summary, their video, an optional line from it and a link to the full case study.',
 		'textdomain' => 'iws-blocks',
 		'parent' => array(
 			'iws/case-spotlight'
 		),
 		'allowedBlocks' => array(
-			'iws/lite-video'
+			'iws/lite-video',
+			'core/paragraph'
 		),
 		'attributes' => array(
 			'name' => array(
@@ -342,6 +354,10 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'nextProgram' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'stampSide' => array(
 				'type' => 'string',
 				'default' => 'right',
@@ -380,6 +396,10 @@ return array(
 			array(
 				'name' => 'champagne',
 				'label' => 'Champagne'
+			),
+			array(
+				'name' => 'ticket',
+				'label' => 'Ticket (white, cream stub)'
 			)
 		),
 		'supports' => array(
@@ -1188,6 +1208,76 @@ return array(
 			'iws/pillarShowSteps' => 'steps'
 		)
 	),
+	'program-mark' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/program-mark',
+		'version' => '0.1.0',
+		'title' => 'Program Mark',
+		'category' => 'iws',
+		'icon' => 'awards',
+		'description' => 'A program\'s mark: its icon tile, the full lockup with the stacked name, or a small chip for lists and calendars. Names and icons come from one shared program list.',
+		'keywords' => array(
+			'program',
+			'logo',
+			'mark',
+			'icon',
+			'badge',
+			'millionaire intensive',
+			'big table'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'program' => array(
+				'type' => 'string',
+				'default' => 'tmi'
+			),
+			'layout' => array(
+				'type' => 'string',
+				'default' => 'lockup',
+				'enum' => array(
+					'tile',
+					'lockup',
+					'chip'
+				)
+			),
+			'size' => array(
+				'type' => 'number',
+				'default' => 72
+			),
+			'linkToProgram' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'light',
+				'label' => 'On light',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'dark',
+				'label' => 'On dark'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'program' => 'tmi',
+				'layout' => 'lockup'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'reach-stats' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -1615,6 +1705,83 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css',
 		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
+	'upcoming-events' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/upcoming-events',
+		'version' => '0.1.0',
+		'title' => 'Upcoming Events',
+		'category' => 'iws',
+		'icon' => 'calendar-alt',
+		'description' => 'The next events from the calendar, each with its program\'s mark, date, time and link. Or one line: the next date for a program. Refreshed hourly; members-only events stay out.',
+		'keywords' => array(
+			'events',
+			'calendar',
+			'upcoming',
+			'schedule',
+			'next',
+			'live'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'layout' => array(
+				'type' => 'string',
+				'default' => 'cards',
+				'enum' => array(
+					'cards',
+					'line'
+				)
+			),
+			'count' => array(
+				'type' => 'number',
+				'default' => 4
+			),
+			'program' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'showMembers' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'lineLabel' => array(
+				'type' => 'string',
+				'default' => 'Next live'
+			),
+			'moreText' => array(
+				'type' => 'string',
+				'default' => 'See the full calendar'
+			),
+			'moreUrl' => array(
+				'type' => 'string',
+				'default' => '/events/'
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'light',
+				'label' => 'On light',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'dark',
+				'label' => 'On dark'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	)
 );

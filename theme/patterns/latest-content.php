@@ -13,7 +13,7 @@
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"40px"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"40px"}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div class="wp-block-group alignfull is-style-section-cream" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">

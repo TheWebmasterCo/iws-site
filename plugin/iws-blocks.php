@@ -28,6 +28,8 @@ require_once IWS_BLOCKS_DIR . '/inc/navigation.php';
 require_once IWS_BLOCKS_DIR . '/inc/seed-media.php';
 require_once IWS_BLOCKS_DIR . '/inc/pillars.php';
 require_once IWS_BLOCKS_DIR . '/inc/reach.php';
+require_once IWS_BLOCKS_DIR . '/inc/program-marks.php';
+require_once IWS_BLOCKS_DIR . '/inc/events.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once IWS_BLOCKS_DIR . '/inc/cli.php';
@@ -39,6 +41,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 function iws_blocks_deactivate() {
 	wp_clear_scheduled_hook( IWS_BLOCKS_GOOGLE_CRON );
 	wp_clear_scheduled_hook( IWS_BLOCKS_REACH_CRON );
+	wp_clear_scheduled_hook( IWS_BLOCKS_EVENTS_CRON );
 }
 register_deactivation_hook( __FILE__, 'iws_blocks_deactivate' );
 
@@ -168,7 +171,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/proof'             => array(
 			'title'       => __( 'Proof: client stories and reviews', 'iws-blocks' ),
-			'description' => __( 'A featured client video beside the Google rating and reviews, with links to more stories and all reviews, on Parchment.', 'iws-blocks' ),
+			'description' => __( 'Client videos (one large, more as thumbnails) beside the Google rating and reviews, with links to all stories and all reviews, on Parchment.', 'iws-blocks' ),
 		),
 		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),
@@ -176,7 +179,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/quiz-architecture' => array(
 			'title'       => __( 'Financial architecture + quiz card', 'iws-blocks' ),
-			'description' => __( 'Why making more isn\'t enough, beside the quiz card that stays in view while scrolling.', 'iws-blocks' ),
+			'description' => __( 'Why making more isn\'t enough in three beats, the four traps as numbered tiles, then the quiz as a full-width Bedrock band.', 'iws-blocks' ),
 		),
 		'iws-blocks/how-it-works'      => array(
 			'title'       => __( 'How it works', 'iws-blocks' ),
@@ -189,6 +192,10 @@ function iws_blocks_register_patterns() {
 		'iws-blocks/programs'          => array(
 			'title'       => __( 'Programs by goal', 'iws-blocks' ),
 			'description' => __( 'The Millionaire Intensive spotlight, then programs grouped by goal.', 'iws-blocks' ),
+		),
+		'iws-blocks/upcoming-events'   => array(
+			'title'       => __( 'Upcoming events', 'iws-blocks' ),
+			'description' => __( 'The next four public events from the calendar, with program marks and a link to the full calendar, on Cream.', 'iws-blocks' ),
 		),
 		'iws-blocks/video-band'        => array(
 			'title'       => __( 'The Big Table video band', 'iws-blocks' ),

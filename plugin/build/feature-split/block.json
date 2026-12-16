@@ -29,6 +29,10 @@
       "type": "string",
       "default": ""
     },
+    "nextProgram": {
+      "type": "string",
+      "default": ""
+    },
     "stampSide": {
       "type": "string",
       "default": "right",
@@ -67,6 +71,10 @@
     {
       "name": "champagne",
       "label": "Champagne"
+    },
+    {
+      "name": "ticket",
+      "label": "Ticket (white, cream stub)"
     }
   ],
   "supports": {

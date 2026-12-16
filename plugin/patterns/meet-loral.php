@@ -34,7 +34,7 @@ $iws_stat_3       = array(
 	'className' => 'is-style-underline',
 );
 ?>
-<!-- wp:group {"anchor":"loral","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"loral","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="loral" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"36px"}}}} -->
 	<div class="wp-block-columns">

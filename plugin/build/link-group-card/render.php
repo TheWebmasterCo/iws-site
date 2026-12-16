@@ -49,11 +49,17 @@ if ( $iws_id ) {
 	<ul class="iws-links__list">
 		<?php foreach ( $iws_links as $iws_link ) : ?>
 			<li class="iws-links__item">
-				<a class="iws-links__a" href="<?php echo esc_url( $iws_link['url'] ); ?>"<?php echo ! empty( $iws_link['opensInNewTab'] ) ? ' target="_blank" rel="noopener"' : ''; ?>>
-					<strong><?php echo wp_kses_post( $iws_link['label'] ); ?></strong>
-					<?php if ( ! empty( $iws_link['description'] ) ) : ?>
-						<small><?php echo wp_kses_post( $iws_link['description'] ); ?></small>
+				<?php $iws_mark = ! empty( $iws_link['mark'] ) ? iws_blocks_program_mark( $iws_link['mark'] ) : null; ?>
+				<a class="iws-links__a<?php echo $iws_mark ? ' has-mark' : ''; ?>" href="<?php echo esc_url( $iws_link['url'] ); ?>"<?php echo ! empty( $iws_link['opensInNewTab'] ) ? ' target="_blank" rel="noopener"' : ''; ?>>
+					<?php if ( $iws_mark ) : ?>
+						<?php echo iws_blocks_program_tile( $iws_mark['icon'], 44 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup. ?>
 					<?php endif; ?>
+					<span class="iws-links__text">
+						<strong><?php echo wp_kses_post( $iws_link['label'] ); ?></strong>
+						<?php if ( ! empty( $iws_link['description'] ) ) : ?>
+							<small><?php echo wp_kses_post( $iws_link['description'] ); ?></small>
+						<?php endif; ?>
+					</span>
 				</a>
 			</li>
 		<?php endforeach; ?>

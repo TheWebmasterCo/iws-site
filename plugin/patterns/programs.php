@@ -8,6 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 
 $iws_feature_split_1   = array(
+	'className'   => 'is-style-ticket',
+	'nextProgram' => 'tmi',
 	'stampTop'    => __( 'Learn it live', 'iws-blocks' ),
 	'stampValue'  => '$0',
 	'stampBottom' => __( 'The foundation', 'iws-blocks' ),
@@ -17,11 +19,13 @@ $iws_link_group_card_1 = array(
 	'links'   => array(
 		array(
 			'label'       => __( 'Fast Cash Coaching', 'iws-blocks' ),
+			'mark'        => 'fast-cash',
 			'description' => __( 'Mentoring program', 'iws-blocks' ),
 			'url'         => '/fast-cash-coaching/',
 		),
 		array(
 			'label'       => __( 'Money Acceleration Coaching', 'iws-blocks' ),
+			'mark'        => 'money-acceleration',
 			'description' => __( '3, 6 and 12-month coaching', 'iws-blocks' ),
 			'url'         => '/money-acceleration-coaching/',
 		),
@@ -32,6 +36,7 @@ $iws_link_group_card_2 = array(
 	'links'   => array(
 		array(
 			'label'       => __( 'The Millionaire Intensive', 'iws-blocks' ),
+			'mark'        => 'tmi',
 			'description' => __( 'Free. The full Corporate Life framework', 'iws-blocks' ),
 			'url'         => '/the-millionaire-intensive/',
 		),
@@ -42,13 +47,14 @@ $iws_link_group_card_3 = array(
 	'links'   => array(
 		array(
 			'label'       => __( 'Gen W', 'iws-blocks' ),
+			'mark'        => 'gen-w',
 			'description' => __( 'Building generational wealth', 'iws-blocks' ),
 			'url'         => '/genw/',
 		),
 	),
 );
 ?>
-<!-- wp:group {"anchor":"programs","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"programs","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="programs" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"verticalAlignment":"bottom","style":{"spacing":{"blockGap":{"left":"56px","top":"16px"},"margin":{"bottom":"36px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-bottom" style="margin-bottom:36px">
@@ -73,12 +79,21 @@ $iws_link_group_card_3 = array(
 	<!-- /wp:columns -->
 
 	<!-- wp:iws/feature-split <?php echo iws_blocks_attrs( $iws_feature_split_1 ); ?> -->
-	<!-- wp:paragraph {"className":"is-style-badge"} -->
-	<p class="is-style-badge"><?php esc_html_e( 'Free · Start here', 'iws-blocks' ); ?></p>
-	<!-- /wp:paragraph -->
-	<!-- wp:heading {"level":3} -->
-	<h3 class="wp-block-heading"><?php esc_html_e( 'The Millionaire Intensive', 'iws-blocks' ); ?></h3>
-	<!-- /wp:heading -->
+	<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+	<div class="wp-block-group">
+		<!-- wp:iws/program-mark {"program":"tmi","layout":"tile","size":76} /-->
+		<!-- wp:group {"style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+		<div class="wp-block-group">
+			<!-- wp:paragraph {"className":"is-style-badge"} -->
+			<p class="is-style-badge"><?php esc_html_e( 'Free · Start here', 'iws-blocks' ); ?></p>
+			<!-- /wp:paragraph -->
+			<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0"}}}} -->
+			<h3 class="wp-block-heading" style="margin-top:0"><?php esc_html_e( 'The Millionaire Intensive', 'iws-blocks' ); ?></h3>
+			<!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
 	<!-- wp:paragraph -->
 	<p><?php esc_html_e( 'The Millionaire Intensive is free, and it\'s not a teaser. You\'ll learn the framework behind Corporate Life. Think of it as your foundation. Everything else we teach builds on it.', 'iws-blocks' ); ?></p>
 	<!-- /wp:paragraph -->
