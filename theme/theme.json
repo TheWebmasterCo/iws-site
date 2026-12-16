@@ -6,7 +6,7 @@
 		"useRootPaddingAwareAlignments": true,
 		"layout": {
 			"contentSize": "760px",
-			"wideSize": "1280px"
+			"wideSize": "1400px"
 		},
 		"color": {
 			"custom": false,
@@ -64,12 +64,12 @@
 			],
 			"fontSizes": [
 				{ "slug": "x-small", "name": "Label", "size": "12px", "fluid": false },
-				{ "slug": "small", "name": "Small", "size": "15px", "fluid": false },
-				{ "slug": "medium", "name": "Body", "size": "17px", "fluid": false },
-				{ "slug": "reading", "name": "Reading", "size": "18px", "fluid": false },
-				{ "slug": "large", "name": "Lead", "size": "21px", "fluid": { "min": "18px", "max": "21px" } },
+				{ "slug": "small", "name": "Small", "size": "16px", "fluid": false },
+				{ "slug": "medium", "name": "Body", "size": "18px", "fluid": false },
+				{ "slug": "reading", "name": "Reading", "size": "19px", "fluid": false },
+				{ "slug": "large", "name": "Lead", "size": "23px", "fluid": { "min": "19px", "max": "23px" } },
 				{ "slug": "x-large", "name": "Heading 3", "size": "30px", "fluid": { "min": "22px", "max": "30px" } },
-				{ "slug": "xx-large", "name": "Heading 2", "size": "42px", "fluid": { "min": "28px", "max": "42px" } },
+				{ "slug": "xx-large", "name": "Heading 2", "size": "46px", "fluid": { "min": "28px", "max": "46px" } },
 				{ "slug": "display", "name": "Display", "size": "62px", "fluid": { "min": "36px", "max": "62px" } }
 			]
 		},
@@ -94,7 +94,7 @@
 			]
 		},
 		"custom": {
-			"radius": { "small": "3px", "base": "6px", "card": "10px" },
+			"radius": { "small": "3px", "base": "6px", "card": "10px", "button": "999px" },
 			"transition": { "grow": "transform .3s, box-shadow .3s" }
 		},
 		"blocks": {
@@ -115,7 +115,7 @@
 		},
 		"spacing": {
 			"blockGap": "var:preset|spacing|30",
-			"padding": { "left": "20px", "right": "20px" }
+			"padding": { "left": "clamp(20px, 4vw, 72px)", "right": "clamp(20px, 4vw, 72px)" }
 		},
 		"elements": {
 			"link": {
@@ -131,8 +131,8 @@
 			"h4": { "typography": { "fontSize": "17px", "lineHeight": "1.3" } },
 			"button": {
 				"color": { "gradient": "var:preset|gradient|gold-metal", "text": "#2b2729" },
-				"border": { "radius": "3px", "width": "0" },
-				"spacing": { "padding": { "top": "20px", "bottom": "20px", "left": "20px", "right": "20px" } },
+				"border": { "radius": "999px", "width": "0" },
+				"spacing": { "padding": { "top": "20px", "bottom": "20px", "left": "32px", "right": "32px" } },
 				"typography": { "fontSize": "15px", "fontWeight": "700", "letterSpacing": "0.14em", "textTransform": "uppercase", "lineHeight": "1.2" }
 			},
 			"caption": {

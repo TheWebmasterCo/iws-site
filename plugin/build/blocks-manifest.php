@@ -1,58 +1,25 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
-	'case-card' => array(
+	'case-spotlight' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'name' => 'iws/case-card',
+		'name' => 'iws/case-spotlight',
 		'version' => '0.1.0',
-		'title' => 'Case Study Card',
+		'title' => 'Case Study Spotlight',
 		'category' => 'iws',
-		'icon' => 'format-video',
-		'description' => 'One case study in a Case Study Carousel: its video, and a link to the full case study.',
-		'textdomain' => 'iws-blocks',
-		'parent' => array(
-			'iws/case-carousel'
-		),
-		'allowedBlocks' => array(
-			'iws/lite-video'
-		),
-		'attributes' => array(
-			'linkText' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'linkUrl' => array(
-				'type' => 'string',
-				'default' => ''
-			)
-		),
-		'supports' => array(
-			'html' => false,
-			'reusable' => false
-		),
-		'editorScript' => 'file:./index.js',
-		'render' => 'file:./render.php'
-	),
-	'case-carousel' => array(
-		'$schema' => 'https://schemas.wp.org/trunk/block.json',
-		'apiVersion' => 3,
-		'name' => 'iws/case-carousel',
-		'version' => '0.1.0',
-		'title' => 'Case Study Carousel',
-		'category' => 'iws',
-		'icon' => 'slides',
-		'description' => 'Case study videos with one large in the middle and the others smaller at the sides. Arrows, swipe or a click on a side card brings it to the middle. Without JavaScript the cards sit in a plain grid.',
+		'icon' => 'excerpt-view',
+		'description' => 'Client stories as a list beside one large video. Choosing a client plays their story in the large player; on phones each story opens under its name. Without JavaScript every story shows in full.',
 		'keywords' => array(
 			'case study',
 			'video',
-			'carousel',
-			'slider',
-			'testimonials'
+			'testimonials',
+			'stories',
+			'clients'
 		),
 		'textdomain' => 'iws-blocks',
 		'allowedBlocks' => array(
-			'iws/case-card'
+			'iws/case-story'
 		),
 		'attributes' => array(
 			'moreText' => array(
@@ -74,8 +41,54 @@ return array(
 			'interactivity' => true
 		),
 		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
+	'case-story' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/case-story',
+		'version' => '0.1.0',
+		'title' => 'Case Study Story',
+		'category' => 'iws',
+		'icon' => 'format-video',
+		'description' => 'One client story in a Case Study Spotlight: who they are, a one-line summary, their video and a link to the full case study.',
+		'textdomain' => 'iws-blocks',
+		'parent' => array(
+			'iws/case-spotlight'
+		),
+		'allowedBlocks' => array(
+			'iws/lite-video'
+		),
+		'attributes' => array(
+			'name' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'role' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'summary' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php'
 	),
 	'countdown-ticket' => array(

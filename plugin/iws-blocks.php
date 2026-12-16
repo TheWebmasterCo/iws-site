@@ -167,8 +167,8 @@ function iws_blocks_register_patterns() {
 			'description' => __( 'Dark band of press logos, placed right under the hero.', 'iws-blocks' ),
 		),
 		'iws-blocks/proof'             => array(
-			'title'       => __( 'Proof: client case studies', 'iws-blocks' ),
-			'description' => __( 'Case study videos in a carousel, the middle one large, with links to the full case studies, on Parchment.', 'iws-blocks' ),
+			'title'       => __( 'Proof: client stories and reviews', 'iws-blocks' ),
+			'description' => __( 'A featured client video beside the Google rating and reviews, with links to more stories and all reviews, on Parchment.', 'iws-blocks' ),
 		),
 		'iws-blocks/stats-row'         => array(
 			'title'       => __( 'Stats row (4 tiles)', 'iws-blocks' ),

@@ -71,8 +71,8 @@ $iws_pillar_4       = array(
 	'summary' => __( 'One coordinated team, working from the same playbook.', 'iws-blocks' ),
 );
 ?>
-<!-- wp:group {"anchor":"how","align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
-<div id="how" class="wp-block-group alignfull is-style-section-cream" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"anchor":"how","align":"full","className":"is-style-texture-blueprint","backgroundColor":"cream","textColor":"bedrock","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
+<div id="how" class="wp-block-group alignfull is-style-texture-blueprint has-bedrock-color has-cream-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px"}} -->
 	<div class="wp-block-group">
 		<!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} -->
@@ -105,7 +105,7 @@ $iws_pillar_4       = array(
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"corporate-life","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"corporate-life","align":"full","className":"is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="corporate-life" class="wp-block-group alignfull is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 	<div class="wp-block-columns are-vertically-aligned-center">
@@ -131,7 +131,7 @@ $iws_pillar_4       = array(
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"pillars","align":"full","backgroundColor":"white","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"anchor":"pillars","align":"full","backgroundColor":"white","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div id="pillars" class="wp-block-group alignfull has-white-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--30)">
 	<!-- wp:heading {"textAlign":"center"} -->
 	<h2 class="wp-block-heading has-text-align-center"><?php esc_html_e( 'Make it. Keep it. Invest it. Do it with a team.', 'iws-blocks' ); ?></h2>
@@ -165,7 +165,7 @@ $iws_pillar_4       = array(
 	<!-- /wp:iws/pillar -->
 <!-- /wp:iws/pillars -->
 
-<!-- wp:group {"align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
+<!-- wp:group {"align":"full","className":"is-style-section-cream","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
 <div class="wp-block-group alignfull is-style-section-cream" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"className":"is-style-section-dark","style":{"border":{"radius":"10px"},"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group is-style-section-dark" style="border-radius:10px;margin-top:0;padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">

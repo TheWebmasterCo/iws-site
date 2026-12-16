@@ -1,22 +1,22 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "iws/case-carousel",
+  "name": "iws/case-spotlight",
   "version": "0.1.0",
-  "title": "Case Study Carousel",
+  "title": "Case Study Spotlight",
   "category": "iws",
-  "icon": "slides",
-  "description": "Case study videos with one large in the middle and the others smaller at the sides. Arrows, swipe or a click on a side card brings it to the middle. Without JavaScript the cards sit in a plain grid.",
+  "icon": "excerpt-view",
+  "description": "Client stories as a list beside one large video. Choosing a client plays their story in the large player; on phones each story opens under its name. Without JavaScript every story shows in full.",
   "keywords": [
     "case study",
     "video",
-    "carousel",
-    "slider",
-    "testimonials"
+    "testimonials",
+    "stories",
+    "clients"
   ],
   "textdomain": "iws-blocks",
   "allowedBlocks": [
-    "iws/case-card"
+    "iws/case-story"
   ],
   "attributes": {
     "moreText": {
@@ -38,6 +38,7 @@
     "interactivity": true
   },
   "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
   "viewScriptModule": "file:./view.js",
   "render": "file:./render.php"
