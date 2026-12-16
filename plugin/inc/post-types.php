@@ -1,6 +1,6 @@
 <?php
 /**
- * Testimonial and Program content types.
+ * Testimonial, Program and Podcast content types.
  *
  * Entered once in wp-admin and reused by blocks, so a quote or a program's name
  * and price is changed in one place. Neither has its own public page: testimonials
@@ -156,6 +156,57 @@ function iws_blocks_register_post_types() {
 	}
 }
 add_action( 'init', 'iws_blocks_register_post_types' );
+
+/**
+ * Podcast episodes: public, with their own archive at /podcast/ (the menu's
+ * Podcast link and the Latest content pattern already point there). Episodes
+ * share Categories and Tags with articles, as on the current site. Content
+ * comes over from the current site with the IWS Content Sync plugin; the old
+ * /podcasts/<slug>/ addresses get redirects at launch (`wp iws-sync redirects`).
+ */
+function iws_blocks_register_podcast() {
+	register_post_type(
+		'podcast',
+		array(
+			'labels'        => array(
+				'name'               => __( 'Podcasts', 'iws-blocks' ),
+				'singular_name'      => __( 'Podcast episode', 'iws-blocks' ),
+				'add_new_item'       => __( 'Add episode', 'iws-blocks' ),
+				'edit_item'          => __( 'Edit episode', 'iws-blocks' ),
+				'view_item'          => __( 'View episode', 'iws-blocks' ),
+				'all_items'          => __( 'All episodes', 'iws-blocks' ),
+				'search_items'       => __( 'Search episodes', 'iws-blocks' ),
+				'not_found'          => __( 'No episodes yet.', 'iws-blocks' ),
+				'not_found_in_trash' => __( 'No episodes in the trash.', 'iws-blocks' ),
+			),
+			'public'        => true,
+			'show_in_rest'  => true,
+			'has_archive'   => 'podcast',
+			'rewrite'       => array(
+				'slug'       => 'podcast',
+				'with_front' => false,
+			),
+			'menu_icon'     => 'dashicons-microphone',
+			'menu_position' => 6,
+			'supports'      => array( 'title', 'editor', 'excerpt', 'author', 'thumbnail', 'custom-fields', 'revisions', 'comments' ),
+			'taxonomies'    => array( 'category', 'post_tag' ),
+		)
+	);
+}
+add_action( 'init', 'iws_blocks_register_podcast' );
+
+/**
+ * Refresh permalinks once after an update adds a public post type, so its
+ * addresses work without a trip to Settings → Permalinks.
+ */
+function iws_blocks_maybe_flush_rewrites() {
+	$version = 'podcast-1';
+	if ( get_option( 'iws_blocks_rewrites' ) !== $version ) {
+		flush_rewrite_rules( false );
+		update_option( 'iws_blocks_rewrites', $version );
+	}
+}
+add_action( 'init', 'iws_blocks_maybe_flush_rewrites', 99 );
 
 /**
  * Sanitize one field value by its type.

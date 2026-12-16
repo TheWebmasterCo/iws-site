@@ -11,7 +11,7 @@
 		"build": "wp-scripts build --webpack-src-dir=plugin/src --output-path=plugin/build --blocks-manifest --experimental-modules",
 		"start": "wp-scripts start --webpack-src-dir=plugin/src --output-path=plugin/build --blocks-manifest --experimental-modules",
 		"fonts": "node bin/copy-fonts.mjs",
-		"lint:js": "wp-scripts lint-js plugin/src bin",
+		"lint:js": "wp-scripts lint-js plugin/src sync/assets bin",
 		"lint:css": "wp-scripts lint-style \"plugin/src/**/*.scss\" \"theme/assets/css/**/*.css\"",
 		"lint:php": "composer run lint",
 		"lint": "npm run lint:js && npm run lint:css && npm run lint:php",

@@ -4,6 +4,7 @@
 
 	<file>./theme</file>
 	<file>./plugin</file>
+	<file>./sync</file>
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
@@ -24,6 +25,7 @@
 			<property name="text_domain" type="array">
 				<element value="iws"/>
 				<element value="iws-blocks"/>
+				<element value="iws-sync"/>
 			</property>
 		</properties>
 	</rule>
@@ -35,6 +37,9 @@
 				<element value="iws_blocks"/>
 				<element value="IWS_THEME"/>
 				<element value="IWS_BLOCKS"/>
+				<element value="iws_sync"/>
+				<element value="IWS_Sync"/>
+				<element value="IWS_SYNC"/>
 			</property>
 		</properties>
 	</rule>
