@@ -261,7 +261,8 @@ function iws_sync_source_ids( WP_REST_Request $request ) {
  * @return string '' when none.
  */
 function iws_sync_source_builder( $post_id ) {
-	if ( 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true ) ) {
+	$data = (string) get_post_meta( $post_id, '_elementor_data', true );
+	if ( 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true ) && '' !== $data && '[]' !== $data ) {
 		return 'elementor';
 	}
 	if ( get_post_meta( $post_id, 'tcb_editor_enabled', true ) ) {

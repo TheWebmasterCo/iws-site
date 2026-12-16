@@ -31,6 +31,7 @@ function iws_sync_defaults() {
 		),
 		'tax_map'      => array(),
 		'content_mode' => 'raw',
+		'clean_markup' => true,
 		'copy_images'  => true,
 		'keep_local'   => true,
 		'schedule'     => '',

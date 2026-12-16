@@ -196,7 +196,9 @@ wp iws homepage --status=draft     # or without --status to publish it as the fr
 What it does:
 
 - Live `post` → `post`, live `podcasts` → `podcast` (registered by IWS Blocks, archive at `/podcast/`). Editable under "What goes where".
-- Title, content, excerpt, slug, status (drafts, private and scheduled too), dates, author (matched by login), categories and tags (created if missing), featured image and images in the content (copied into the Media Library once), custom fields. Yoast titles/descriptions become Rank Math fields. Elementor/Thrive/OptimizePress posts come over as rendered HTML.
+- Title, content, excerpt, slug, status (drafts, private and scheduled too), dates, author (matched by login), categories and tags (created if missing), featured image and images in the content (copied into the Media Library once), custom fields. Yoast titles/descriptions become Rank Math fields.
+- **No builder code comes over.** Block-editor content is kept as blocks (only its Classic chunks are cleaned). Anything else, including Elementor/Thrive/OptimizePress pages, is cleaned down to plain headings, paragraphs, lists, links, images, tables and embeds: no classes, inline styles, scripts, forms or builder shortcodes. Builder data fields (`_elementor_data`, `tve_*` …) are never copied.
+- The podcast player (the Captivate embed in the live "Podcast Codes" field) is saved as `iws_podcast_player` and shown above the episode text on `/podcast/<slug>/`.
 - Each copy remembers its source, so a resync updates it in place. A post edited on the new site after its last sync is **kept** unless you tick "Overwrite posts edited here" (`--force`).
 - `wp iws-sync prune [--trash]` lists (or trashes) copies whose live post was deleted.
 - `wp iws-sync redirects` prints old → new URLs (e.g. `/podcasts/x/` → `/podcast/x/`) for the redirect plugin at launch.

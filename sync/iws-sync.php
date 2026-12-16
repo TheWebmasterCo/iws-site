@@ -24,6 +24,7 @@ define( 'IWS_SYNC_URL', plugin_dir_url( __FILE__ ) );
 require_once IWS_SYNC_DIR . '/inc/settings.php';
 require_once IWS_SYNC_DIR . '/inc/source.php';
 require_once IWS_SYNC_DIR . '/inc/client.php';
+require_once IWS_SYNC_DIR . '/inc/clean.php';
 require_once IWS_SYNC_DIR . '/inc/importer.php';
 require_once IWS_SYNC_DIR . '/inc/runner.php';
 require_once IWS_SYNC_DIR . '/inc/admin.php';

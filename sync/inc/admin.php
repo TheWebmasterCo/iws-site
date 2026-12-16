@@ -127,6 +127,7 @@ function iws_sync_handle_save() {
 		'type_map'     => iws_sync_parse_map( (string) ( $in['type_map'] ?? '' ) ),
 		'tax_map'      => iws_sync_parse_map( (string) ( $in['tax_map'] ?? '' ) ),
 		'content_mode' => 'rendered' === ( $in['content_mode'] ?? '' ) ? 'rendered' : 'raw',
+		'clean_markup' => ! empty( $in['clean_markup'] ),
 		'copy_images'  => ! empty( $in['copy_images'] ),
 		'keep_local'   => ! empty( $in['keep_local'] ),
 		'schedule'     => in_array( $in['schedule'] ?? '', array( 'hourly', 'twicedaily', 'daily' ), true ) ? $in['schedule'] : '',
@@ -231,8 +232,9 @@ function iws_sync_render_page() {
 						<fieldset>
 							<label><input type="radio" name="content_mode" value="raw" <?php checked( 'raw', $s['content_mode'] ); ?>> <?php esc_html_e( 'As written in the editor (recommended)', 'iws-sync' ); ?></label><br>
 							<label><input type="radio" name="content_mode" value="rendered" <?php checked( 'rendered', $s['content_mode'] ); ?>> <?php esc_html_e( 'As the live site shows it (shortcodes expanded)', 'iws-sync' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Posts built with Elementor, Thrive or OptimizePress always come over as shown, since their editor content is not usable here.', 'iws-sync' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Posts built with Elementor, Thrive or OptimizePress always come over as shown, since their editor content is not usable here, and are then cleaned (below).', 'iws-sync' ); ?></p>
 						</fieldset>
+						<p><label><input type="checkbox" name="clean_markup" value="1" <?php checked( $s['clean_markup'] ); ?>> <?php esc_html_e( 'Strip page-builder markup (Thrive, Elementor, OptimizePress): keep only clean text, headings, lists, links, images and video embeds', 'iws-sync' ); ?></label></p>
 						<p><label><input type="checkbox" name="copy_images" value="1" <?php checked( $s['copy_images'] ); ?>> <?php esc_html_e( 'Copy featured images and images in the content into this site\'s Media Library', 'iws-sync' ); ?></label></p>
 						<p><label><input type="checkbox" name="keep_local" value="1" <?php checked( $s['keep_local'] ); ?>> <?php esc_html_e( 'Keep changes made on this site (a post edited here is not overwritten by a later sync)', 'iws-sync' ); ?></label></p>
 					</td>

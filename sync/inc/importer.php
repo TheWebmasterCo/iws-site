@@ -99,8 +99,15 @@ function iws_sync_import_item( array $item, $type, array $opts ) {
 	kses_remove_filters();
 
 	$content = (string) $item['content'];
-	if ( ( 'rendered' === ( $opts['content_mode'] ?? 'raw' ) || '' !== (string) $item['builder'] ) && null !== $item['content_rendered'] ) {
+	// Block-editor content is always used as written, even when a builder's
+	// flag is left over from someone once opening it in Elementor or Thrive.
+	$is_blocks = str_contains( $content, '<!-- wp:' );
+	if ( ! $is_blocks && ( 'rendered' === ( $opts['content_mode'] ?? 'raw' ) || '' !== (string) $item['builder'] ) && null !== $item['content_rendered'] ) {
 		$content = (string) $item['content_rendered'];
+	}
+
+	if ( ! empty( $opts['clean_markup'] ) ) {
+		$content = iws_sync_clean_content( $content );
 	}
 
 	$status = in_array( $item['status'], array( 'publish', 'future', 'draft', 'pending', 'private' ), true ) ? $item['status'] : 'draft';
@@ -109,7 +116,7 @@ function iws_sync_import_item( array $item, $type, array $opts ) {
 		'post_type'      => $type,
 		'post_title'     => (string) $item['title'],
 		'post_content'   => $content,
-		'post_excerpt'   => (string) $item['excerpt'],
+		'post_excerpt'   => empty( $opts['clean_markup'] ) ? (string) $item['excerpt'] : trim( wp_strip_all_tags( iws_sync_strip_builder_shortcodes( (string) $item['excerpt'] ) ) ),
 		'post_status'    => $status,
 		'post_password'  => (string) $item['password'],
 		'post_name'      => (string) $item['slug'],
@@ -147,6 +154,13 @@ function iws_sync_import_item( array $item, $type, array $opts ) {
 		foreach ( $values as $value ) {
 			add_post_meta( $post_id, $key, wp_slash( $value ) );
 		}
+	}
+
+	// Podcast player: the live site keeps a Captivate embed (with inline
+	// styles) in a custom field. Keep just its player address.
+	$player = iws_sync_find_player( (array) $item['meta'] );
+	if ( '' !== $player ) {
+		update_post_meta( $post_id, 'iws_podcast_player', $player );
 	}
 
 	// Images.
@@ -499,4 +513,30 @@ function iws_sync_localize_images( $content, $host, $post_id ) {
  */
 function iws_sync_original_url( $url ) {
 	return (string) preg_replace( '/-\d+x\d+(?=\.[a-z0-9]+$)/i', '', $url );
+}
+
+/**
+ * The podcast player address in a post's custom fields: the src of an embed
+ * iframe, or a bare player URL.
+ *
+ * @param array $meta Key => list of values.
+ * @return string '' when none.
+ */
+function iws_sync_find_player( array $meta ) {
+	$hosts = 'player\.captivate\.fm|[a-z0-9.-]*libsyn\.com|[a-z0-9.-]*buzzsprout\.com|open\.spotify\.com|embed\.podcasts\.apple\.com|[a-z0-9.-]*podbean\.com|player\.simplecast\.com|share\.transistor\.fm';
+	foreach ( $meta as $key => $values ) {
+		if ( 'iws_podcast_player' === $key ) {
+			continue;
+		}
+		foreach ( (array) $values as $value ) {
+			if ( ! is_string( $value ) ) {
+				continue;
+			}
+			if ( preg_match( '#<iframe\b[^>]*\bsrc=["\']((?:https?:)?//(?:' . $hosts . ')/[^"\']+)#i', $value, $m )
+				|| preg_match( '#^\s*(https?://(?:' . $hosts . ')/\S+)\s*$#i', $value, $m ) ) {
+				return esc_url_raw( str_starts_with( $m[1], '//' ) ? 'https:' . $m[1] : $m[1], array( 'https' ) );
+			}
+		}
+	}
+	return '';
 }
