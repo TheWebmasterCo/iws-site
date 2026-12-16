@@ -76,7 +76,7 @@ All brand values live in `theme/theme.json` and come from the IWS Brand Sheet:
   - **Gold Ink `#735E0F`**: the gold for small text on light backgrounds. Legacy Gold on white is only 2.65:1, which fails WCAG AA; Gold Ink passes on white (6.29:1), Cream and Parchment. Use Legacy Gold for text only on Bedrock (4.69:1).
   - **Cream `#F7F2E6`**: a softer warm surface between White and Parchment for alternating sections. Parchment stays the default warm surface.
 - **Type:** Lato only (300 / 400 / 400 italic / 700 / 900), self-hosted from `theme/assets/fonts/lato`. Run `npm run fonts` to refresh it.
-- **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color.
+- **Buttons:** the metallic gold gradient is the default and primary button. **Red** is a button style for secondary actions. Hover always grows by 4%; the fill never changes color. All buttons are pills (radius 999px, 20px × 32px padding; approved by Patrick, 2026-12-16, in place of the sheet's ~3px).
 - **Block styles** (picked in the block's Styles panel; no class names to remember):
   - Groups: section backgrounds *Bedrock (dark)*, *Parchment*, *Cream* and *Card*; *Stays in view* (sticks beside long copy on desktop, such as Meet Loral's portrait; its column must not be top-aligned).
   - Paragraphs: *Eyebrow* (also for headings: a section whose visible title is a small label, such as Meet Loral, still gets its H2), *Lead*, *Pull* (gold rule, bold), *Signature*, *Badge* (gold label such as "Free · Start here"), *Highlight* (a soft box for one key line; tinted on dark sections and cards).
