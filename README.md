@@ -150,7 +150,7 @@ The copy is the final homepage copy Loral approved ("You're Not Broke - Final", 
 |---|---|---|
 | Hero (quiz button, Google rating chip, portrait) | `iws-blocks/hero-home` | |
 | As seen on (press logos on Bedrock Deep) | `iws-blocks/seen-band` | `#seen` |
-| Client proof: featured client video beside the Google rating and compact reviews, "See more client stories" and "Read all reviews" | `iws-blocks/proof` | `#proof` |
+| Client proof: Alex Ford's testimonial video with a line from it, beside the Google rating and compact reviews, "See more client stories" and "Read all reviews" | `iws-blocks/proof` | `#proof` |
 | Financial architecture + sticky quiz CTA Card | `iws-blocks/quiz-architecture` | `#quiz` (card) |
 | How it works: centred intro, large Team Diagram (7 specialists), body copy; Corporate Life on Bedrock with the domino line as a Pull quote; Pillar Sequence; quiz band | `iws-blocks/how-it-works` | `#how`, `#corporate-life`, `#pillars` |
 | Programs: Millionaire Intensive Feature Split, Income Acceleration note, three Link Group Cards | `iws-blocks/programs` | `#programs` |

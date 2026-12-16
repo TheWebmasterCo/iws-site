@@ -50,6 +50,11 @@ function iws_blocks_seed_media_manifest() {
 			'title' => 'The Big Table video poster',
 			'alt'   => '',
 		),
+		'alex-ford-poster'  => array(
+			'url'   => $live . '2026/08/alex-ford-testimonial-sm.webp',
+			'title' => 'Alex Ford testimonial poster',
+			'alt'   => '',
+		),
 		'site-logo'         => array(
 			'url'   => $live . '2024/07/iws-new-logo.png',
 			'title' => 'Integrated Wealth Systems logo',
