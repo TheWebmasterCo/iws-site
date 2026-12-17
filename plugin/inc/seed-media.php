@@ -28,6 +28,7 @@ const IWS_BLOCKS_SEED_MEDIA_OPTION = 'iws_blocks_seed_media';
  *   assets/press/*.svg), rendered to 240px-tall PNGs so they stay sharp on
  *   high-density screens. The Media Library takes PNGs; SVG uploads stay off.
  * - The hero texture exists only in the approved mockup.
+ * - The scholarship photo is a stock photo Patrick supplied (check its licence).
  *
  * @return array<string, array{url?: string, file?: string, title: string, alt: string}>
  */
@@ -43,6 +44,11 @@ function iws_blocks_seed_media_manifest() {
 		'hero-texture'         => array(
 			'file'  => 'assets/seed/hero-texture.webp',
 			'title' => 'Hero texture',
+			'alt'   => '',
+		),
+		'scholarship-photo'    => array(
+			'file'  => 'assets/seed/scholarship-graduates.webp',
+			'title' => 'Graduates holding diplomas',
 			'alt'   => '',
 		),
 		'bigtable-poster'      => array(

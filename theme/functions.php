@@ -134,6 +134,15 @@ function iws_theme_register_block_styles() {
 			)
 		);
 	}
+	// A photo that darkens slightly and fades into Cream on its right edge
+	// (bottom edge on phones). Set the photo in the Background panel.
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'photo-fade',
+			'label' => __( 'Photo fade', 'iws' ),
+		)
+	);
 	register_block_style(
 		'core/list',
 		array(

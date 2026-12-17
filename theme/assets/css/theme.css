@@ -490,3 +490,55 @@ html {
 	font-weight: 900;
 	letter-spacing: 0.14em;
 }
+
+/*
+ * Photo fade (core/group style): a light Bedrock wash over the Background
+ * photo, fading into Cream on the right edge, or the bottom edge once
+ * columns stack. Content stays above both layers.
+ */
+.wp-block-group.is-style-photo-fade {
+	position: relative;
+	isolation: isolate;
+	height: 100%;
+	min-height: 600px;
+}
+
+.wp-block-group.is-style-photo-fade::before,
+.wp-block-group.is-style-photo-fade::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.wp-block-group.is-style-photo-fade::before {
+	background: linear-gradient(180deg, rgba(43, 40, 41, 0.1) 30%, rgba(43, 40, 41, 0.45) 100%);
+}
+
+.wp-block-group.is-style-photo-fade::after {
+	background: linear-gradient(90deg, transparent 62%, var(--wp--preset--color--cream) 100%);
+}
+
+.iws-scholarship > .wp-block-column:first-child {
+	align-self: stretch;
+}
+
+@media (max-width: 781px) {
+
+	.wp-block-group.is-style-photo-fade {
+		min-height: 380px;
+	}
+
+	.wp-block-group.is-style-photo-fade::after {
+		background: linear-gradient(180deg, transparent 70%, var(--wp--preset--color--cream) 100%);
+	}
+}
+
+@media (max-width: 600px) {
+
+	.wp-block-group.is-style-photo-fade {
+		padding-right: 20px !important;
+		padding-left: 20px !important;
+	}
+}
