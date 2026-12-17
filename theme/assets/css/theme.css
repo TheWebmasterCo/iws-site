@@ -180,6 +180,24 @@ html {
 	pointer-events: none;
 }
 
+/* Top bar: the Calendar Strip on the left, phone and Member Login on the
+   right. Once the menu collapses (1160px), those two live in the full-page
+   menu, so the strip has the bar to itself. */
+.iws-util .wp-block-iws-events-strip {
+	flex: 1 1 auto;
+}
+
+.iws-util__contact {
+	flex: none;
+}
+
+@media (max-width: 1160px) {
+
+	.iws-util__contact {
+		display: none !important;
+	}
+}
+
 /* The full-page menu (Mega Nav, phones) covers the utility bar too. */
 .iws-mnav-open .iws-site-head {
 	z-index: 100;
