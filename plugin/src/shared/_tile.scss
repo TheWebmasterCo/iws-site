@@ -30,3 +30,17 @@
 		opacity: 0.45;
 	}
 }
+
+// Gold tile: the destination (The Big Table) in a row of Bedrock tiles.
+.iws-tile.is-gold {
+	background: var(--wp--preset--gradient--gold-metal, #bc9c22);
+	box-shadow: none;
+
+	svg {
+		stroke: var(--wp--preset--color--bedrock-deep, #2b2829);
+	}
+
+	.dot {
+		fill: var(--wp--preset--color--bedrock-deep, #2b2829);
+	}
+}
