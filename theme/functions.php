@@ -26,6 +26,7 @@ function iws_theme_asset_version( $file ) {
 }
 
 require_once __DIR__ . '/inc/performance.php';
+require_once __DIR__ . '/inc/latest-placeholders.php';
 
 /**
  * Theme supports and editor styles.

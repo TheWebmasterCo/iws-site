@@ -140,7 +140,7 @@ $iws_cal_icon = '<svg class="iws-estrip__icon" width="16" height="16" viewBox="0
 								<?php endif; ?>
 							</span>
 							<?php if ( $iws_event['members'] ) : ?>
-								<span class="iws-estrip__tag"><?php esc_html_e( 'Members', 'iws-blocks' ); ?></span>
+								<span class="iws-estrip__tag"><?php esc_html_e( 'Big Table members', 'iws-blocks' ); ?></span>
 							<?php elseif ( $iws_next && $iws_event['id'] === $iws_next['id'] && $iws_event['start'] === $iws_next['start'] ) : ?>
 								<span class="iws-estrip__tag is-next"><?php echo $iws_next['start'] <= $iws_now ? esc_html( $attributes['liveLabel'] ?? '' ) : esc_html__( 'Next', 'iws-blocks' ); ?></span>
 							<?php endif; ?>
