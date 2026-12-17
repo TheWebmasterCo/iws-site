@@ -215,7 +215,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/scholarship'       => array(
 			'title'       => __( 'Scholarship', 'iws-blocks' ),
-			'description' => __( 'The Loral Langemeier Scholarship with its deadline ticket, on Champagne Glow.', 'iws-blocks' ),
+			'description' => __( 'The Loral Langemeier Scholarship: the 2026 recipient over a photo that fades into Cream, the copy with one Apply button, and a share bar.', 'iws-blocks' ),
 		),
 		'iws-blocks/site-nav'          => array(
 			'title'       => __( 'Site menu (Mega Nav)', 'iws-blocks' ),

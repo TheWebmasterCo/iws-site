@@ -26,6 +26,7 @@ function iws_theme_asset_version( $file ) {
 }
 
 require_once __DIR__ . '/inc/performance.php';
+require_once __DIR__ . '/inc/latest-placeholders.php';
 
 /**
  * Theme supports and editor styles.
@@ -134,6 +135,15 @@ function iws_theme_register_block_styles() {
 			)
 		);
 	}
+	// A photo that darkens slightly and fades into Cream on its right edge
+	// (bottom edge on phones). Set the photo in the Background panel.
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'photo-fade',
+			'label' => __( 'Photo fade', 'iws' ),
+		)
+	);
 	register_block_style(
 		'core/list',
 		array(
