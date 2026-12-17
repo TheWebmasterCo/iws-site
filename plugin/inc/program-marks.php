@@ -142,16 +142,18 @@ function iws_blocks_program_icon_paths() {
  * An icon tile: a Bedrock rounded square with one gold line icon. Decorative,
  * so it is hidden from screen readers; the name always appears beside it.
  *
- * @param string $icon Icon key (a program's "icon", or "event").
- * @param int    $size Tile size in pixels.
+ * @param string $icon    Icon key (a program's "icon", or "event").
+ * @param int    $size    Tile size in pixels.
+ * @param string $variant '' (Bedrock tile, gold line) or 'gold' (metallic gold tile, dark line).
  * @return string Markup.
  */
-function iws_blocks_program_tile( $icon, $size = 48 ) {
+function iws_blocks_program_tile( $icon, $size = 48, $variant = '' ) {
 	$paths = iws_blocks_program_icon_paths();
 	$inner = $paths[ $icon ] ?? $paths['event'];
 	return sprintf(
-		'<span class="iws-tile" style="--iws-tile:%1$dpx" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">%2$s</svg></span>',
+		'<span class="iws-tile%3$s" style="--iws-tile:%1$dpx" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">%2$s</svg></span>',
 		max( 16, (int) $size ),
-		$inner // Fixed markup from iws_blocks_program_icon_paths().
+		$inner, // Fixed markup from iws_blocks_program_icon_paths().
+		'gold' === $variant ? ' is-gold' : ''
 	);
 }

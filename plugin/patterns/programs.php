@@ -7,51 +7,51 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$iws_feature_split_1   = array(
+$iws_feature_split_1 = array(
 	'className'   => 'is-style-ticket',
 	'nextProgram' => 'tmi',
 	'stampTop'    => __( 'Learn it live', 'iws-blocks' ),
 	'stampValue'  => '$0',
 	'stampBottom' => __( 'The foundation', 'iws-blocks' ),
 );
-$iws_link_group_card_1 = array(
-	'heading' => __( 'Make more money', 'iws-blocks' ),
-	'links'   => array(
+$iws_program_path    = array(
+	'items'           => array(
 		array(
-			'label'       => __( 'Fast Cash Coaching', 'iws-blocks' ),
+			'mark'        => 'tmi',
+			'label'       => __( 'Learn it live', 'iws-blocks' ),
+			'title'       => __( 'The Millionaire Intensive', 'iws-blocks' ),
+			'description' => __( 'Free. The full Corporate Life framework', 'iws-blocks' ),
+			'url'         => '/the-millionaire-intensive/',
+		),
+		array(
 			'mark'        => 'fast-cash',
+			'label'       => __( 'Income Acceleration', 'iws-blocks' ),
+			'title'       => __( 'Fast Cash Coaching', 'iws-blocks' ),
 			'description' => __( 'Mentoring program', 'iws-blocks' ),
 			'url'         => '/fast-cash-coaching/',
 		),
 		array(
-			'label'       => __( 'Money Acceleration Coaching', 'iws-blocks' ),
 			'mark'        => 'money-acceleration',
+			'label'       => __( 'Income Acceleration', 'iws-blocks' ),
+			'title'       => __( 'Money Acceleration Coaching', 'iws-blocks' ),
 			'description' => __( '3, 6 and 12-month coaching', 'iws-blocks' ),
 			'url'         => '/money-acceleration-coaching/',
 		),
-	),
-);
-$iws_link_group_card_2 = array(
-	'heading' => __( 'Learn it live', 'iws-blocks' ),
-	'links'   => array(
 		array(
-			'label'       => __( 'The Millionaire Intensive', 'iws-blocks' ),
-			'mark'        => 'tmi',
-			'description' => __( 'Free. The full Corporate Life framework', 'iws-blocks' ),
-			'url'         => '/the-millionaire-intensive/',
-		),
-	),
-);
-$iws_link_group_card_3 = array(
-	'heading' => __( 'Next generation', 'iws-blocks' ),
-	'links'   => array(
-		array(
-			'label'       => __( 'Gen W', 'iws-blocks' ),
 			'mark'        => 'gen-w',
+			'label'       => __( 'Next generation', 'iws-blocks' ),
+			'title'       => __( 'Gen W', 'iws-blocks' ),
 			'description' => __( 'Building generational wealth', 'iws-blocks' ),
 			'url'         => '/genw/',
 		),
 	),
+	'linkText'        => __( 'Learn more', 'iws-blocks' ),
+	'destMark'        => 'big-table',
+	'destLabel'       => __( 'The destination', 'iws-blocks' ),
+	'destTitle'       => __( 'The Big Table', 'iws-blocks' ),
+	'destDescription' => __( 'A global community of business owners', 'iws-blocks' ),
+	'destUrl'         => '/the-big-table/',
+	'destLinkText'    => __( 'Apply or book a call', 'iws-blocks' ),
 );
 ?>
 <!-- wp:group {"anchor":"programs","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1400px"}} -->
@@ -119,16 +119,17 @@ $iws_link_group_card_3 = array(
 	<!-- /wp:buttons -->
 	<!-- /wp:iws/feature-split -->
 
-	<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"36px"}}}} -->
-	<p style="margin-top:36px"><?php echo wp_kses_post( __( '<strong>Not ready for The Big Table yet? Most people aren\'t.</strong> You may need to make more first, and that is what our Income Acceleration programs are for: real estate, publishing, business, marketing, or wherever you want to grow.', 'iws-blocks' ) ); ?></p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:group {"style":{"spacing":{"blockGap":"14px","margin":{"top":"18px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
-	<div class="wp-block-group" style="margin-top:18px">
-		<!-- wp:iws/link-group-card <?php echo iws_blocks_attrs( $iws_link_group_card_1 ); ?> /-->
-		<!-- wp:iws/link-group-card <?php echo iws_blocks_attrs( $iws_link_group_card_2 ); ?> /-->
-		<!-- wp:iws/link-group-card <?php echo iws_blocks_attrs( $iws_link_group_card_3 ); ?> /-->
+	<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":"12px"}},"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+	<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--60)">
+		<!-- wp:heading {"level":3,"fontSize":"xx-large"} -->
+		<h3 class="wp-block-heading has-xx-large-font-size"><?php esc_html_e( 'Not ready for The Big Table yet? Most people aren\'t.', 'iws-blocks' ); ?></h3>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"className":"is-style-lead","textColor":"muted"} -->
+		<p class="is-style-lead has-muted-color has-text-color"><?php esc_html_e( 'You may need to make more first, and that is what our Income Acceleration programs are for: real estate, publishing, business, marketing, or wherever you want to grow.', 'iws-blocks' ); ?></p>
+		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
+
+	<!-- wp:iws/program-path <?php echo iws_blocks_attrs( $iws_program_path ); ?> /-->
 </div>
 <!-- /wp:group -->

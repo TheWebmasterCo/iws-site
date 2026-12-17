@@ -191,7 +191,7 @@ function iws_blocks_register_patterns() {
 		),
 		'iws-blocks/programs'          => array(
 			'title'       => __( 'Programs by goal', 'iws-blocks' ),
-			'description' => __( 'The Millionaire Intensive spotlight, then programs grouped by goal.', 'iws-blocks' ),
+			'description' => __( 'The Millionaire Intensive ticket, then "Not ready for The Big Table yet?" with a Program Path of four programs leading to The Big Table.', 'iws-blocks' ),
 		),
 		'iws-blocks/upcoming-events'   => array(
 			'title'       => __( 'Upcoming events', 'iws-blocks' ),

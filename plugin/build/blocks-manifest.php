@@ -1340,6 +1340,117 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'program-path' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/program-path',
+		'version' => '0.1.0',
+		'title' => 'Program Path',
+		'category' => 'iws',
+		'icon' => 'networking',
+		'description' => 'Several programs as cards on the left, with gold lines that meet at one destination card on the right (such as The Big Table). No order implied: every card is its own link.',
+		'keywords' => array(
+			'programs',
+			'path',
+			'big table',
+			'destination',
+			'cards'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'items' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'object',
+					'properties' => array(
+						'mark' => array(
+							'type' => 'string'
+						),
+						'label' => array(
+							'type' => 'string'
+						),
+						'title' => array(
+							'type' => 'string'
+						),
+						'description' => array(
+							'type' => 'string'
+						),
+						'url' => array(
+							'type' => 'string'
+						)
+					)
+				)
+			),
+			'linkText' => array(
+				'type' => 'string',
+				'default' => 'Learn more'
+			),
+			'destMark' => array(
+				'type' => 'string',
+				'default' => 'big-table'
+			),
+			'destLabel' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'destTitle' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'destDescription' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'destUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'destLinkText' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'items' => array(
+					array(
+						'mark' => 'tmi',
+						'label' => 'Learn it live',
+						'title' => 'The Millionaire Intensive',
+						'description' => 'Free. The full Corporate Life framework',
+						'url' => '#'
+					),
+					array(
+						'mark' => 'fast-cash',
+						'label' => 'Income Acceleration',
+						'title' => 'Fast Cash Coaching',
+						'description' => 'Mentoring program',
+						'url' => '#'
+					)
+				),
+				'destTitle' => 'The Big Table',
+				'destDescription' => 'A global community of business owners',
+				'destUrl' => '#',
+				'destLinkText' => 'Apply or book a call'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'reach-stats' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
