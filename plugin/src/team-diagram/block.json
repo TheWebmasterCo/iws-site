@@ -32,7 +32,8 @@
 	},
 	"styles": [
 		{ "name": "on-light", "label": "On light", "isDefault": true },
-		{ "name": "on-dark", "label": "On dark" }
+		{ "name": "on-dark", "label": "On dark" },
+		{ "name": "spotlight", "label": "Spotlight (large, dark hub)" }
 	],
 	"supports": {
 		"html": false,

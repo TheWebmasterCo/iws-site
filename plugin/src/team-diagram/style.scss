@@ -140,6 +140,93 @@
 		}
 	}
 
+	// Spotlight: the big, high-contrast version for a section's centerpiece.
+	// Wider stage, a Bedrock hub with a gold ring and glow, gold spokes and
+	// larger specialist cards.
+	&.is-style-spotlight {
+
+		.iws-team__stage {
+			max-width: 1240px;
+			aspect-ratio: 1.85 / 1;
+			min-height: 520px;
+		}
+
+		.iws-team__lines line {
+			stroke: var(--wp--preset--color--gold, #bc9c22);
+			stroke-width: 2.5;
+			stroke-dasharray: 6 8;
+			opacity: 0.75;
+		}
+
+		.iws-team__hub {
+			--iws-team-glow: rgba(188, 156, 34, 0.22);
+			width: clamp(200px, 24%, 290px);
+			padding: 28px;
+			border: 3px solid var(--wp--preset--color--gold, #bc9c22);
+			background: radial-gradient(circle at 50% 35%, #4a4547, var(--wp--preset--color--bedrock-deep, #2b2829) 70%);
+			box-shadow: 0 0 0 16px rgba(188, 156, 34, 0.14), 0 30px 60px -20px rgba(43, 40, 41, 0.55);
+
+			strong {
+				color: var(--wp--preset--color--white, #fff);
+				font-size: clamp(26px, 2.8vw, 38px);
+			}
+
+			span {
+				margin-top: 6px;
+				color: var(--wp--preset--color--champagne, #f1daa8);
+				font-size: clamp(14px, 1.2vw, 16px);
+			}
+		}
+
+		.iws-team__nodes {
+
+			li {
+				max-width: 230px;
+				padding: 18px 26px;
+				border-color: var(--wp--preset--color--sandstone, #d1c39e);
+				border-top: 3px solid var(--wp--preset--color--gold, #bc9c22);
+				border-radius: 12px;
+				box-shadow: 0 18px 36px -18px rgba(55, 51, 53, 0.35);
+			}
+
+			strong {
+				font-size: clamp(16px, 1.4vw, 19px);
+				font-weight: 900;
+			}
+		}
+
+		.iws-team__caption {
+			margin-top: 28px;
+			color: var(--wp--preset--color--bedrock, #373335);
+			font-size: var(--wp--preset--font-size--large, 21px);
+			font-weight: 700;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+
+			.iws-team__hub {
+				animation-name: iws-team-breathe-spotlight;
+			}
+		}
+
+		@media (max-width: 600px) {
+
+			.iws-team__stage {
+				min-height: 0;
+				aspect-ratio: auto;
+			}
+
+			.iws-team__hub {
+				width: 190px;
+			}
+
+			.iws-team__nodes li {
+				max-width: none;
+				padding: 14px 16px;
+			}
+		}
+	}
+
 	// Phones: hub on top, specialists as a two-column grid; lines hidden.
 	@media (max-width: 600px) {
 
@@ -187,5 +274,12 @@
 
 	50% {
 		box-shadow: 0 0 0 22px var(--iws-team-glow, rgba(241, 218, 168, 0.2));
+	}
+}
+
+@keyframes iws-team-breathe-spotlight {
+
+	50% {
+		box-shadow: 0 0 0 26px var(--iws-team-glow, rgba(188, 156, 34, 0.22)), 0 30px 60px -20px rgba(43, 40, 41, 0.55);
 	}
 }
