@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "iws/events-strip",
+  "version": "0.1.0",
+  "title": "Calendar Strip",
+  "category": "iws",
+  "icon": "calendar-alt",
+  "description": "For the top bar: a \"This week\" button that opens the week's live sessions, and the next live event beside it. Reads the same hourly calendar feed as Upcoming Events.",
+  "keywords": [
+    "events",
+    "calendar",
+    "this week",
+    "next live",
+    "header",
+    "top bar"
+  ],
+  "textdomain": "iws-blocks",
+  "attributes": {
+    "buttonText": {
+      "type": "string",
+      "default": "This week"
+    },
+    "heading": {
+      "type": "string",
+      "default": "This week, live"
+    },
+    "nextLabel": {
+      "type": "string",
+      "default": "Next live"
+    },
+    "liveLabel": {
+      "type": "string",
+      "default": "Live now"
+    },
+    "count": {
+      "type": "number",
+      "default": 6
+    },
+    "showMembers": {
+      "type": "boolean",
+      "default": true
+    },
+    "moreText": {
+      "type": "string",
+      "default": "See upcoming dates"
+    },
+    "moreUrl": {
+      "type": "string",
+      "default": "/events/"
+    }
+  },
+  "supports": {
+    "html": false,
+    "interactivity": true,
+    "multiple": false
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -323,6 +323,68 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'events-strip' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'iws/events-strip',
+		'version' => '0.1.0',
+		'title' => 'Calendar Strip',
+		'category' => 'iws',
+		'icon' => 'calendar-alt',
+		'description' => 'For the top bar: a "This week" button that opens the week\'s live sessions, and the next live event beside it. Reads the same hourly calendar feed as Upcoming Events.',
+		'keywords' => array(
+			'events',
+			'calendar',
+			'this week',
+			'next live',
+			'header',
+			'top bar'
+		),
+		'textdomain' => 'iws-blocks',
+		'attributes' => array(
+			'buttonText' => array(
+				'type' => 'string',
+				'default' => 'This week'
+			),
+			'heading' => array(
+				'type' => 'string',
+				'default' => 'This week, live'
+			),
+			'nextLabel' => array(
+				'type' => 'string',
+				'default' => 'Next live'
+			),
+			'liveLabel' => array(
+				'type' => 'string',
+				'default' => 'Live now'
+			),
+			'count' => array(
+				'type' => 'number',
+				'default' => 6
+			),
+			'showMembers' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'moreText' => array(
+				'type' => 'string',
+				'default' => 'See upcoming dates'
+			),
+			'moreUrl' => array(
+				'type' => 'string',
+				'default' => '/events/'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'interactivity' => true,
+			'multiple' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScriptModule' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
 	'feature-split' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
