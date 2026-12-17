@@ -91,8 +91,9 @@ html {
 	z-index: 50;
 }
 
-/* Over-the-hero header. On a page that opens with the Hero block, the utility
-   bar and header sit see-through on top of the hero, and the header turns
+/* Over-the-hero header. On a page that opens with the Hero block, the header
+   sits see-through on top of the hero (the utility bar, with the Calendar
+   Strip, stays solid so it reads as its own bar), and the header turns
    solid Bedrock with its gold rule as the page scrolls. The logo starts large
    and settles to its usual 210px. Browsers without scroll-driven animations
    keep the solid header. */
@@ -100,7 +101,6 @@ html {
 
 	body:has(.iws-builder > .wp-block-iws-hero:first-child) {
 
-		.iws-util,
 		.iws-site-head {
 			background-color: transparent !important;
 		}
@@ -156,6 +156,7 @@ html {
 .iws-util {
 	position: relative;
 	z-index: 51;
+	border-bottom: 1px solid rgba(188, 156, 34, 0.45);
 }
 
 /* Member Login: a small outlined pill, since members use it every day. */

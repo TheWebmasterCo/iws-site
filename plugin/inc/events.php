@@ -92,6 +92,42 @@ function iws_blocks_events_clean_title( $title ) {
 }
 
 /**
+ * An event's time zone as a zone name. The live calendar sends a fixed offset
+ * ("UTC-8") rather than a name, which would print as "GMT-0800"; US offsets map
+ * to their zone, so times read "4 PM PT".
+ *
+ * @param string $tz Zone from the feed: a name like America/Los_Angeles, or UTC±N.
+ * @return string Zone name, or '' to use the site's.
+ */
+function iws_blocks_events_zone( $tz ) {
+	$tz = trim( $tz );
+	if ( in_array( $tz, timezone_identifiers_list(), true ) ) {
+		return $tz;
+	}
+	/**
+	 * Filter the zone used for a fixed UTC offset from the calendar feed.
+	 *
+	 * @param array<string,string> $zones Offset in hours => zone name.
+	 */
+	$zones = apply_filters(
+		'iws_blocks_events_offset_zones',
+		array(
+			'-10' => 'Pacific/Honolulu',
+			'-9'  => 'America/Anchorage',
+			'-8'  => 'America/Los_Angeles',
+			'-7'  => 'America/Denver',
+			'-6'  => 'America/Chicago',
+			'-5'  => 'America/New_York',
+		)
+	);
+	if ( preg_match( '/^UTC([+-]\d{1,2})(?::?00)?$/i', $tz, $m ) ) {
+		$hours = (string) (int) $m[1];
+		return $zones[ $hours ] ?? '';
+	}
+	return '';
+}
+
+/**
  * Turn one event from The Events Calendar (REST shape) into the stored shape.
  *
  * @param array $raw Event from the TEC v1 REST API.
@@ -116,7 +152,7 @@ function iws_blocks_events_normalize( $raw ) {
 	$place   = trim( (string) ( $venue['venue'] ?? '' ) );
 	$address = trim( implode( ', ', array_filter( array( $venue['address'] ?? '', $venue['city'] ?? '', $venue['state'] ?? $venue['province'] ?? '', $venue['country'] ?? '' ) ) ) );
 	$online  = (bool) preg_match( '/\b(zoom|virtual|online|webinar|livestream)\b/i', $text );
-	$tz      = (string) ( $raw['timezone'] ?? '' );
+	$tz      = iws_blocks_events_zone( (string) ( $raw['timezone'] ?? '' ) );
 
 	return array(
 		'id'      => (int) ( $raw['id'] ?? 0 ),
@@ -125,7 +161,7 @@ function iws_blocks_events_normalize( $raw ) {
 		'start'   => $start->getTimestamp(),
 		'end'     => $end ? $end->getTimestamp() : 0,
 		'allDay'  => ! empty( $raw['all_day'] ),
-		'tz'      => in_array( $tz, timezone_identifiers_list(), true ) ? $tz : '',
+		'tz'      => $tz,
 		'program' => $program,
 		'members' => ( $info && ! empty( $info['members'] ) ) || (bool) preg_match( '/\bmembers?[\s-]+only\b/i', $text ),
 		'online'  => $online && '' === $place,
