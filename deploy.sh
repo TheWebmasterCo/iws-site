@@ -96,6 +96,12 @@ swap_in "$REPO_DIR/theme" "$THEMES_DIR/iws"
 echo "Deploying plugin -> $PLUGINS_DIR/iws-blocks ..."
 swap_in "$REPO_DIR/plugin" "$PLUGINS_DIR/iws-blocks"
 
+# Temporary content sync from the old live site (remove after launch).
+if [ -d "$REPO_DIR/sync" ]; then
+	echo "Deploying sync plugin -> $PLUGINS_DIR/iws-sync ..."
+	swap_in "$REPO_DIR/sync" "$PLUGINS_DIR/iws-sync"
+fi
+
 if [ "${IWS_ACTIVATE:-0}" = "1" ] && command -v wp >/dev/null 2>&1; then
 	echo "Activating..."
 	wp --path="$WEBROOT" plugin activate iws-blocks --quiet && echo "  IWS Blocks active."

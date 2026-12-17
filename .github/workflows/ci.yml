@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
   # On main only, after checks pass: publish a deployable `release` branch
-  # (theme + plugin with compiled blocks + deploy.sh) and installable zips.
+  # (theme + plugin with compiled blocks + sync plugin + deploy.sh) and installable zips.
   release:
     needs: checks
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -61,6 +61,7 @@ jobs:
           mkdir -p "$out/plugin"
           cp -r theme "$out/theme"
           cp -r plugin/iws-blocks.php plugin/inc plugin/patterns plugin/assets plugin/build "$out/plugin/"
+          cp -r sync "$out/sync"
           cp deploy.sh .gitattributes "$out/"
           chmod +x "$out/deploy.sh"
           cat > "$out/README.md" <<EOF
@@ -105,6 +106,7 @@ jobs:
           cd "$RUNNER_TEMP/release"
           cp -r theme iws && zip -qr "$RUNNER_TEMP/iws.zip" iws
           cp -r plugin iws-blocks && zip -qr "$RUNNER_TEMP/iws-blocks.zip" iws-blocks
+          cp -r sync iws-sync && zip -qr "$RUNNER_TEMP/iws-sync.zip" iws-sync
 
       - uses: actions/upload-artifact@v4
         with:
@@ -112,4 +114,5 @@ jobs:
           path: |
             ${{ runner.temp }}/iws.zip
             ${{ runner.temp }}/iws-blocks.zip
+            ${{ runner.temp }}/iws-sync.zip
           retention-days: 30

@@ -5,7 +5,8 @@ Block theme and custom blocks for **Integrated Wealth Systems**: a clean rebuild
 | Folder | Installs to | What it holds |
 |---|---|---|
 | `theme/` | `wp-content/themes/iws` | Presentation: `theme.json` brand tokens, templates, template parts, core-block patterns, block style variations, self-hosted Lato |
-| `plugin/` | `wp-content/plugins/iws-blocks` | Content features: custom blocks, patterns that use them, (later) post types. Kept out of the theme so pages keep working if the theme ever changes |
+| `plugin/` | `wp-content/plugins/iws-blocks` | Content features: custom blocks, patterns that use them, post types (Podcast, Testimonial, Program). Kept out of the theme so pages keep working if the theme ever changes |
+| `sync/` | `wp-content/plugins/iws-sync` | **Temporary.** IWS Content Sync: copies posts and podcasts from the current live site and keeps them in step until launch. Remove from both sites after launch |
 
 Requires WordPress 6.8+ (tested on 7.1) and PHP 8.1+.
 
@@ -183,3 +184,23 @@ wp iws homepage --status=draft     # or without --status to publish it as the fr
 
 **After building it, add in the editor:** the Meet Loral video URL, and the three client case study videos. The case studies hold a placeholder Vimeo link until the new videos are ready: select each one and set its URL, title and poster in the sidebar. The Testimonial Slider is no longer on the homepage, but stays available for other pages (wp-admin → Testimonials). Sections whose content isn't there yet show nothing on the site rather than placeholders. The podcast row shows a link to the podcast page until the `podcast` post type exists (it comes with the content import).
 
+
+## Content sync from the live site (temporary)
+
+`sync/` is a small plugin installed on **both** sites until launch.
+
+1. **Live site:** upload `iws-sync.zip` (Plugins → Add New → Upload), activate, then Settings → IWS Content Sync → **Turn sharing on** and copy the key. Sharing is read-only; it adds no front-end code.
+2. **New site:** Settings → IWS Content Sync, paste the key, **Test connection**, then **Sync new and changed**. Or on the server: `wp iws-sync connect --key=…` then `wp iws-sync run`.
+3. **Resync any time:** the same button (or `wp iws-sync run`) pulls only what was added or changed on the live site since the last run. Automatic hourly/daily pulls can be turned on in the settings.
+
+What it does:
+
+- Live `post` → `post`, live `podcasts` → `podcast` (registered by IWS Blocks, archive at `/podcast/`). Editable under "What goes where".
+- Title, content, excerpt, slug, status (drafts, private and scheduled too), dates, author (matched by login), categories and tags (created if missing), featured image and images in the content (copied into the Media Library once), custom fields. Yoast titles/descriptions become Rank Math fields.
+- **No builder code comes over.** Block-editor content is kept as blocks (only its Classic chunks are cleaned). Anything else, including Elementor/Thrive/OptimizePress pages, is cleaned down to plain headings, paragraphs, lists, links, images, tables and embeds: no classes, inline styles, scripts, forms or builder shortcodes. Builder data fields (`_elementor_data`, `tve_*` …) are never copied.
+- The podcast player (the Captivate embed in the live "Podcast Codes" field) is saved as `iws_podcast_player` and shown above the episode text on `/podcast/<slug>/`.
+- Each copy remembers its source, so a resync updates it in place. A post edited on the new site after its last sync is **kept** unless you tick "Overwrite posts edited here" (`--force`).
+- `wp iws-sync prune [--trash]` lists (or trashes) copies whose live post was deleted.
+- `wp iws-sync redirects` prints old → new URLs (e.g. `/podcasts/x/` → `/podcast/x/`) for the redirect plugin at launch.
+
+At launch: run a last sync, export redirects, turn sharing off on the old site, and deactivate/delete the plugin on both.
