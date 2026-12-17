@@ -70,6 +70,10 @@
     {
       "name": "on-dark",
       "label": "On dark"
+    },
+    {
+      "name": "spotlight",
+      "label": "Spotlight (large, dark hub)"
     }
   ],
   "supports": {

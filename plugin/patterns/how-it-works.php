@@ -8,10 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 
 $iws_team_diagram_1 = array(
-	'hubTitle' => __( 'One plan', 'iws-blocks' ),
-	'hubText'  => __( 'built before the year starts', 'iws-blocks' ),
-	'caption'  => __( 'One team, working from the same playbook. Timing is a tax strategy, too.', 'iws-blocks' ),
-	'nodes'    => array(
+	'className' => 'is-style-spotlight',
+	'hubTitle'  => __( 'One plan', 'iws-blocks' ),
+	'hubText'   => __( 'built before the year starts', 'iws-blocks' ),
+	'caption'   => __( 'One team, working from the same playbook. Timing is a tax strategy, too.', 'iws-blocks' ),
+	'nodes'     => array(
 		array(
 			'title' => __( 'Tax strategists', 'iws-blocks' ),
 			'sub'   => '',

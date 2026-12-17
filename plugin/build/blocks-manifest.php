@@ -1682,6 +1682,10 @@ return array(
 			array(
 				'name' => 'on-dark',
 				'label' => 'On dark'
+			),
+			array(
+				'name' => 'spotlight',
+				'label' => 'Spotlight (large, dark hub)'
 			)
 		),
 		'supports' => array(
