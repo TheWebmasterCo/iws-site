@@ -158,6 +158,28 @@ html {
 	z-index: 51;
 }
 
+/* Member Login: a small outlined pill, since members use it every day. */
+.iws-util .wp-block-navigation-submenu > .wp-block-navigation-item__content {
+	padding: 4px 30px 4px 14px;
+	border: 1px solid rgba(241, 218, 168, 0.55);
+	border-radius: 999px;
+	color: var(--wp--preset--color--on-dark);
+	font-weight: 700;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.iws-util .wp-block-navigation-submenu > .wp-block-navigation-item__content:hover,
+.iws-util .wp-block-navigation-submenu > .wp-block-navigation-item__content:focus-visible {
+	border-color: var(--wp--preset--color--champagne);
+	color: var(--wp--preset--color--white);
+}
+
+.iws-util .wp-block-navigation-submenu > .wp-block-navigation__submenu-icon {
+	margin-left: -26px;
+	padding-right: 12px;
+	pointer-events: none;
+}
+
 /* The full-page menu (Mega Nav, phones) covers the utility bar too. */
 .iws-mnav-open .iws-site-head {
 	z-index: 100;

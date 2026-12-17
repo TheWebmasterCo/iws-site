@@ -41,8 +41,8 @@ if ( $iws_texture ) {
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->
-	<!-- wp:paragraph {"textColor":"on-dark-muted","style":{"typography":{"fontSize":"14px"},"layout":{"selfStretch":"fixed","flexSize":"340px"}}} -->
-	<p class="has-on-dark-muted-color has-text-color" style="font-size:14px"><?php echo wp_kses_post( __( '<strong><mark class="has-inline-color has-champagne-color" style="background-color:rgba(0,0,0,0)">Two minutes.</mark></strong> You\'ll get a short video on your result, and an invitation to walk through your gaps with our team.', 'iws-blocks' ) ); ?></p>
+	<!-- wp:paragraph {"textColor":"on-dark","style":{"typography":{"fontSize":"14px"},"layout":{"selfStretch":"fixed","flexSize":"340px"}}} -->
+	<p class="has-on-dark-color has-text-color" style="font-size:14px"><?php echo wp_kses_post( __( '<strong><mark class="has-inline-color has-champagne-color" style="background-color:rgba(0,0,0,0)">Two minutes.</mark></strong> You\'ll get a short video on your result, and an invitation to walk through your gaps with our team.', 'iws-blocks' ) ); ?></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
