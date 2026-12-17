@@ -54,9 +54,16 @@
 	color: inherit;
 	text-decoration: none;
 
+	// Brighter, not the site's dark link hover: this sits on Bedrock Deep.
+	&:hover,
+	&:focus-visible {
+		color: var(--wp--preset--color--white, #fff);
+	}
+
 	&:hover .iws-estrip__what strong,
 	&:focus-visible .iws-estrip__what strong {
 		text-decoration: underline;
+		text-decoration-color: var(--wp--preset--color--gold, #bc9c22);
 		text-underline-offset: 3px;
 	}
 }
@@ -148,6 +155,7 @@
 	&:hover,
 	&:focus-visible {
 		background: var(--wp--preset--color--cream, #f7f2e6);
+		color: var(--wp--preset--color--bedrock-deep, #2b2829);
 	}
 
 	&:hover .iws-estrip__title {
@@ -222,6 +230,7 @@
 
 	&:hover,
 	&:focus-visible {
+		color: var(--wp--preset--color--bedrock-deep, #2b2829);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

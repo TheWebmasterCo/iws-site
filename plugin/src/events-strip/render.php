@@ -69,16 +69,24 @@ $iws_wrapper = get_block_wrapper_attributes(
 	)
 );
 
+$iws_context = array(
+	'open'    => false,
+	'byHover' => false,
+);
+
 $iws_cal_icon = '<svg class="iws-estrip__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 ?>
-<div <?php echo $iws_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?> <?php echo wp_interactivity_data_wp_context( array( 'open' => false ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes context JSON. ?>
+<div <?php echo $iws_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?> <?php echo wp_interactivity_data_wp_context( $iws_context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes context JSON. ?>
 	data-wp-on-document--keydown="callbacks.onKeydown"
 	data-wp-on-document--click="callbacks.onDocumentClick"
+	data-wp-on--mouseenter="actions.stay"
+	data-wp-on--mouseleave="actions.hoverOut"
 	data-wp-class--is-open="context.open">
 	<?php if ( $iws_list ) : ?>
 		<button type="button" class="iws-estrip__toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $iws_panel ); ?>"
 			data-wp-bind--aria-expanded="context.open"
-			data-wp-on--click="actions.toggle">
+			data-wp-on--click="actions.toggle"
+			data-wp-on--mouseenter="actions.hoverIn">
 			<?php echo $iws_cal_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup. ?>
 			<span><?php echo esc_html( $iws_button ); ?></span>
 			<svg class="iws-estrip__chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
